@@ -1,0 +1,3170 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>DARKWEBARMY — MARAUDER-AI</title>
+  <style>
+    :root {
+      --bg: #050508;
+      --panel: #0b0d14;
+      --panel-2: #111420;
+      --red: #ff1736;
+      --red-2: #ff3b57;
+      --red-glow: 0 0 10px rgba(255, 23, 54, 0.8), 0 0 24px rgba(255, 23, 54, 0.45);
+      --border: #33111c;
+      --text: #f5f7fc;
+      --muted: #9aa2b8;
+      --gold: #ffcc33;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 23, 54, 0.18), transparent 45%),
+        linear-gradient(180deg, #040407 0%, #08090f 100%);
+      color: var(--text);
+      font-family: 'Segoe UI', Roboto, Consolas, monospace;
+      overflow-x: hidden;
+      padding-bottom: 74px;
+    }
+
+    .top-ribbon {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #090307 0%, #16050c 55%, #07080d 100%);
+      border-bottom: 2px solid var(--red);
+      box-shadow: 0 8px 30px rgba(255, 23, 54, 0.28);
+      padding: 10px 16px 14px;
+    }
+
+    .tor-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    .tor-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 12, 18, 0.95);
+      border: 1px solid var(--red);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 23, 54, 0.3);
+    }
+
+    .tor-box input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+
+    .tor-box select {
+      width: auto;
+      background: #141724;
+      color: #fff;
+      border: 1px solid #421725;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .ribbon-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) 150px;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .skull-box {
+      position: relative;
+      width: 100%;
+      height: 108px;
+      border: 2px solid var(--red);
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 50% 85%, rgba(255, 95, 0, 0.35), transparent 65%),
+        linear-gradient(180deg, #12060b 0%, #090a10 100%);
+      box-shadow: 0 0 18px rgba(255, 23, 54, 0.4), inset 0 0 16px rgba(255, 80, 0, 0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .skull-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      display: none;
+    }
+
+    .skull-box .content-layer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .skull-emoji { font-size: 36px; line-height: 1.05; filter: drop-shadow(0 0 8px #ff1736); }
+    .flame-emoji { font-size: 14px; letter-spacing: 2px; line-height: 1.1; }
+    .slot-label { font-size: 10px; font-weight: 800; color: #ffb3be; letter-spacing: 0.5px; }
+
+    .brand-center {
+      min-width: 0;
+      text-align: center;
+      padding: 4px 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: clamp(26px, 4.3vw, 50px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--red-2);
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(255, 23, 54, 0.9), 0 0 24px rgba(180, 0, 28, 0.75), 2px 2px 0 #000;
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff99a8;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .user-status-strip {
+      margin-top: 6px;
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #e6ebf7;
+      background: rgba(18, 21, 34, 0.9);
+      border: 1px solid #381520;
+      border-radius: 5px;
+      padding: 3px 10px;
+    }
+
+    .nav-bar {
+      width: 100%;
+      background: #090b11;
+      border-bottom: 1px solid var(--border);
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+    }
+
+    .nav-btn {
+      background: linear-gradient(180deg, #181b28 0%, #0d1018 100%);
+      color: #fff;
+      border: 1px solid #3b1521;
+      border-radius: 6px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: linear-gradient(180deg, #ff1736 0%, #960017 100%);
+      border-color: #ff6b81;
+      box-shadow: var(--red-glow);
+    }
+
+    .main-wrap {
+      width: 100%;
+      padding: 14px;
+    }
+
+    .toast-bar {
+      display: none;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--red);
+      background: rgba(255, 23, 54, 0.16);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .grid-3 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .panel {
+      min-width: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--red-2);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #261018;
+    }
+
+    .wallet-box {
+      background: #08090e;
+      border: 1px dashed #4a1827;
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 11px;
+      color: #ffd8e0;
+      word-break: break-all;
+      margin-bottom: 7px;
+    }
+
+    .field { margin-bottom: 9px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #07080d;
+      color: #fff;
+      border: 1px solid #301720;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 8px rgba(255, 23, 54, 0.35);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      background: linear-gradient(180deg, #ff1736 0%, #960017 100%);
+      color: #fff;
+      border: 1px solid #ff5e77;
+      border-radius: 6px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover { filter: brightness(1.12); box-shadow: var(--red-glow); }
+    .btn-dark { background: #161924; border: 1px solid #391722; color: #eef1f8; }
+    .btn-gold { background: linear-gradient(180deg, #ffcc33 0%, #b58308 100%); color: #050507; border-color: #ffe37a; }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .media-card {
+      background: var(--panel-2);
+      border: 1px solid #2d141d;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .media-card img, .media-card video {
+      width: 100%;
+      max-height: 155px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #000;
+    }
+
+    .forum-card {
+      background: var(--panel-2);
+      border: 1px solid #2d141d;
+      border-left: 3px solid var(--red);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+    }
+
+    .forum-desc {
+      font-size: 12px;
+      color: #c5cbe0;
+      padding-bottom: 5px;
+      margin-bottom: 5px;
+      border-bottom: 1px dashed #2b1821;
+    }
+
+    .forum-q { font-size: 13px; font-weight: 800; color: #fff; }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(2, 3, 7, 0.9);
+      z-index: 100;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-bg.open { display: flex; align-items: flex-start; justify-content: center; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 1200px;
+      background: #0b0d14;
+      border: 2px solid var(--red);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px auto;
+      box-shadow: 0 0 36px rgba(255, 23, 54, 0.35);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #2b121b;
+    }
+
+    .close-x {
+      background: #1c1016;
+      color: #ff6b81;
+      border: 1px solid var(--red);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .ai-banner {
+      background: linear-gradient(90deg, #17040a 0%, #2b0612 50%, #17040a 100%);
+      border: 1px solid var(--red);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .ai-banner h2 {
+      font-size: clamp(16px, 2.4vw, 22px);
+      font-weight: 900;
+      color: var(--red-2);
+      letter-spacing: 1.5px;
+      text-shadow: var(--red-glow);
+    }
+
+    .kraken-pill {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: #090a10;
+      border: 1px solid #ff546e;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .models-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .model-btn {
+      background: #19080e;
+      color: #ff4560;
+      border: 1px solid var(--red);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .model-btn.active { background: var(--red); color: #fff; box-shadow: var(--red-glow); }
+
+    .chat-box {
+      background: #06070c;
+      border: 1px solid #2a121a;
+      border-radius: 8px;
+      height: 260px;
+      overflow-y: auto;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .chat-line { padding: 7px 9px; border-radius: 6px; margin-bottom: 8px; white-space: pre-wrap; }
+    .chat-line.u { background: #141824; border-left: 3px solid #8fa0c9; }
+    .chat-line.b { background: #1a0910; border-left: 3px solid var(--red); }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .sim-card {
+      position: relative;
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 165px;
+      background: linear-gradient(135deg, #1b060e 0%, #0b0d15 55%, #2b0915 100%);
+      border: 1px solid #ff2e4e;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sim-card img.bg-pic {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .sim-card > * { position: relative; z-index: 2; }
+
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: rgba(8, 9, 14, 0.96);
+      border-top: 2px solid var(--red);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 90;
+    }
+
+    .darenie-btn {
+      background: linear-gradient(90deg, #ff1736, #ff6a00);
+      color: #fff;
+      border: 1px solid #ffd46e;
+      border-radius: 6px;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(255, 23, 54, 0.65);
+    }
+
+    @media (max-width: 1024px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .ribbon-grid { grid-template-columns: 76px minmax(0, 1fr) 76px; gap: 6px; }
+      .skull-box { height: 78px; }
+      .skull-emoji { font-size: 24px; }
+      .flame-emoji { font-size: 10px; }
+    }
+  
+    #buttonPageView {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: #07090f;
+      overflow-y: auto;
+      padding: 18px;
+    }
+    #buttonPageView.open { display: block; }
+    .page-view-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: #0b0d14;
+      border: 2px solid var(--red, #ff1736);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 0 36px rgba(255, 23, 54, 0.28);
+    }
+    .page-view-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #2b121b;
+    }
+    .page-view-title { margin: 0; font-size: 20px; color: #fff; }
+
+  
+    .pro-dash-wrap { margin-top: 14px; border: 1px solid #351420; border-radius: 10px; background: #090b12; padding: 12px; }
+    .pro-dash-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .pro-dash-tab { background: #141824; color: #e6ebf5; border: 1px solid #3b1521; border-radius: 6px; padding: 7px 12px; font-weight: 800; cursor: pointer; font-size: 12px; }
+    .pro-dash-tab.active { background: #ff1736; color: #fff; border-color: #ff4d65; box-shadow: 0 0 14px rgba(255, 23, 54, 0.45); }
+    .pro-dash-pane { display: none; }
+    .pro-dash-pane.active { display: block; }
+    .pro-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .pro-kpi-card { background: #0f131f; border: 1px solid #281520; border-radius: 8px; padding: 10px; }
+    .pro-kpi-val { font-size: 20px; font-weight: 900; color: #ff3b56; }
+    .pro-kpi-lbl { font-size: 11px; color: #a7b1c8; margin-top: 2px; }
+    .pro-log-box { max-height: 240px; overflow-y: auto; background: #06080d; border: 1px solid #22131b; border-radius: 8px; padding: 8px; font-family: monospace; font-size: 12px; }
+    .pro-log-row { padding: 5px 6px; border-bottom: 1px solid #151926; display: flex; justify-content: space-between; gap: 8px; }
+    .pro-row-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .pro-row-form input, .pro-row-form select { background: #0d111b; color: #fff; border: 1px solid #2e1824; border-radius: 6px; padding: 7px 9px; font-size: 12px; }
+    .pro-badge-ok { color: #38d996; font-weight: 800; }
+    .pro-badge-warn { color: #ff5c72; font-weight: 800; }
+
+  
+    .mkt-section { margin: 14px auto; max-width: 1180px; background: #0b0d14; border: 1px solid #351420; border-radius: 10px; padding: 14px; }
+    .mkt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
+    .mkt-card { background: #0f131f; border: 1px solid #2b1522; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .mkt-card img { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; background: #07090f; }
+    .mkt-price { color: #38d996; font-weight: 900; font-size: 15px; }
+    .mkt-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 8px; }
+    .mkt-form-grid input, .mkt-form-grid select, .mkt-form-grid textarea { background: #080b12; color: #fff; border: 1px solid #2e1824; border-radius: 6px; padding: 7px 9px; font-size: 12px; }
+
+  
+    .ribbon-grid .skull-box {
+      position: relative;
+      overflow: hidden;
+    }
+    .ribbon-grid .skull-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-height: none !important;
+      object-fit: cover;
+      opacity: 1 !important;
+      z-index: 4;
+      border-radius: inherit;
+    }
+    .ribbon-grid .skull-box.has-photo .content-layer {
+      display: none !important;
+    }
+
+  
+    .admiral-under-name-slot {
+      margin-top: 8px;
+      min-height: 54px;
+      border-radius: 8px;
+      border: 1px dashed rgba(255, 23, 54, 0.35);
+      background-size: cover;
+      background-position: center;
+      display: none;
+    }
+    .admiral-under-name-slot.has-img {
+      display: block;
+    }
+    .admiral-back-box-bg {
+      background-size: cover !important;
+      background-position: center !important;
+    }
+
+  
+    .admiral-center-slot {
+      display: none;
+      width: 110px;
+      height: 68px;
+      margin: 6px auto;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 23, 54, 0.55);
+      background: #090c14;
+    }
+    .admiral-center-slot.has-photo {
+      display: block;
+    }
+    .admiral-center-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .admiral-ribbon-bg-active {
+      background-repeat: no-repeat !important;
+      background-size: cover !important;
+      background-position: center !important;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="top-ribbon">
+    <div class="tor-bar">
+      <label class="tor-box">
+        <input type="checkbox" id="torAutoTranslateCheck" />
+        <span>🧅 AUTO-TRANSLATE (TOR)</span>
+        <select id="torLangSelect">
+          <option value="bg">Български (BG)</option>
+          <option value="en">English (EN)</option>
+          <option value="ru">Русский (RU)</option>
+          <option value="de">Deutsch (DE)</option>
+          <option value="es">Español (ES)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="tr">Türkçe (TR)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="ribbon-grid">
+      <div class="skull-box">
+        <img id="ribbonImgLeft" alt="" />
+        <img id="ribbonImgCenter" alt="" style="display:none;max-height:72px;object-fit:cover;border-radius:8px;" />
+        <img id="ribbonImgRight" alt="" style="display:none;max-height:72px;object-fit:cover;border-radius:8px;" />
+        <div class="content-layer">
+          <span class="skull-emoji">💀</span>
+          <span class="flame-emoji">🔥🔥🔥</span>
+          <span class="slot-label">СНИМКА #1</span>
+        </div>
+      </div>
+
+      <div class="brand-center">
+        <div class="brand-row">
+          <span>💀🔪🔫</span>
+          <h1 class="brand-title">DARKWEBARMY</h1>
+          <span>🔫🔪💀</span>
+        </div>
+        <div class="brand-sub" data-i18n="brandSub">DARK MARAUDER • KRAKEN SECURITY • ONION NETWORK NODE</div>
+        <div class="user-status-strip" id="activeUserBadge">АКТИВЕН ПОТРЕБИТЕЛ: ГОСТ</div>
+      <div id="admiralCenterSlotBox" class="admiral-center-slot"><img id="ribbonImgCenter2" alt="MARAUDER CENTER" /></div>
+      <div id="admiralUnderNameBg" class="admiral-under-name-slot"></div>
+      </div>
+
+      <div class="skull-box">
+        <img id="ribbonImgRight2" alt="" />
+        <div class="content-layer">
+          <span class="skull-emoji">💀</span>
+          <span class="flame-emoji">🔥🔥🔥</span>
+          <span class="slot-label">СНИМКА #3</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <button class="nav-btn" data-open-modal="loginModal">LOGIN</button>
+    <button class="nav-btn" data-open-modal="registerModal">REGISTRATION</button>
+    <button class="nav-btn" data-open-modal="freeModal">FREE</button>
+    <button class="nav-btn" data-open-modal="marauderModal">MARAUDER-AI</button>
+    <button class="nav-btn" data-open-modal="marketplaceModal">MARKETPLACE</button>
+    <button class="nav-btn" data-open-modal="forumModal">FORUM</button>
+    <button class="nav-btn" data-open-modal="plansModal">АБОНАМЕНТИ & ПЛАЩАНИЯ</button>
+    <button class="nav-btn" id="openAdminBtn">ADMIN PANEL</button>
+  </nav>
+
+  <main class="main-wrap">
+    <div id="portalToast" class="toast-bar"></div>
+
+    <section class="grid-3">
+      <div class="panel">
+        <div class="panel-head"><span data-i18n="cardBotTitle">🤖 DARKWEBARMY BOT & ДИРЕКТНИ СМЕТКИ</span></div>
+        <div class="wallet-box"><strong>AUTO-PAYOUT ПОРТФЕЙЛ:</strong><br>UQBOxLg-Vq86U_y1oJyUFTmvn6tedptaPQ4d3CDUq4O2T_7H</div>
+        <div class="wallet-box"><strong>СМЕТКА #2:</strong> S8KFW624Z7X4 | <strong>MAX СМЕТКА:</strong> BWG4AH3MMH8T6</div>
+        <div class="wallet-box"><strong>TELEGRAM BOT TOKEN:</strong> 9118423781:AAHQw-5gzQ7CdVK-wwbncJWUrHro52PsmG0</div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="callBotBtn">⚡ ИЗВИКАЙ БОТА</button>
+          <button type="button" class="btn btn-dark" id="openAdminGroupChatBtn">💬 ЧАТ С АДМИНА</button>
+          <button type="button" class="btn btn-gold" data-open-modal="plansModal">💳 ПЛАЩАНИЯ</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span data-i18n="cardRegTitle">🛡️ БЪРЗА РЕГИСТРАЦИЯ / ДОСТЪП</span></div>
+        <form id="quickRegisterForm">
+          <div class="field">
+            <label>ПОТРЕБИТЕЛСКО ИМЕ / ALIAS</label>
+            <input type="text" id="quickRegUser" placeholder="напр. GhostRider" required />
+          </div>
+          <div class="field">
+            <label>ПАРОЛА / KEY</label>
+            <input type="password" id="quickRegPass" placeholder="••••••••" required />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn">РЕГИСТРИРАЙ АКАУНТ</button>
+            <button type="button" class="btn btn-dark" data-open-modal="loginModal">LOGIN</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span data-i18n="cardSubTitle">💎 АБОНАМЕНТНИ ПЛАНОВЕ</span></div>
+        <div style="font-size:12px; line-height:1.65; color:#dce2f0;">
+          <div>• <strong>DARKWEBARMY DAIMOND</strong> (49F8HRNSJ676U) — <b>75,00 € EUR</b></div>
+          <div>• <strong>DARKWEBARMY GOLD</strong> (WMN6ENJAYVURA) — <b>50,00 € EUR</b></div>
+          <div>• <strong>DARKWEBARMY</strong> (GZZXJ3Y53LYZG) — <b>20,00 € EUR</b></div>
+          <div>• <strong>DARKWEBARMY RED</strong> (KGB8ECQKWYB8Q)</div>
+          <div>• <strong>RED-SOFTWARE-TEAM</strong> (BWG4AH3MMH8T6) — <b>100 000,00 € EUR</b></div>
+          <div>• <strong>MARAUDER-AI</strong> (RPTDVVN5XA4XC)</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" data-open-modal="plansModal">АКТИВИРАЙ / ПЛАТИ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <span data-i18n="colTitle">🔥 КОЛЕКЦИЯ НА ЖИВО: FREE & MARKETPLACE</span>
+          <span id="collectionCountBadge" style="font-size:11px; color:#fff;">0 ОБЕКТА</span>
+        </div>
+        <div id="mainCollectionGrid" class="media-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span data-i18n="forumMainTitle">💀 ФОРУМИ НА ЖИВО</span>
+          <button type="button" class="btn" data-open-modal="forumModal" style="padding:4px 9px; font-size:11px;">+ НОВА ТЕМА</button>
+        </div>
+        <div id="mainForumList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-bar">
+    <div style="font-size:12px; color:#cbd1e2;">
+      💀 <strong>DARKWEBARMY</strong> • AUTO-PAYOUT: <span style="color:#ff6b81;">UQBOxLg-Vq86U_y1oJyUFTmvn6tedptaPQ4d3CDUq4O2T_7H</span>
+    </div>
+    <button type="button" class="darenie-btn" id="openDarenieBtn">🔥 DARENIE (BWG4AH3MMH8T6)</button>
+  </div>
+
+  <div id="loginModal" class="modal-bg">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-top"><h3>🔐 LOGIN — DARKWEBARMY</h3><button class="close-x" data-close-modal="loginModal">X</button></div>
+      <form id="loginForm">
+        <div class="field"><label>АКАУНТ</label><input type="text" id="loginUserInput" required /></div>
+        <div class="field"><label>ПАРОЛА</label><input type="password" id="loginPassInput" required /></div>
+        <button type="submit" class="btn">ВЛЕЗ</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="registerModal" class="modal-bg">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-top"><h3>🛡️ REGISTRATION — DARKWEBARMY</h3><button class="close-x" data-close-modal="registerModal">X</button></div>
+      <form id="modalRegisterForm">
+        <div class="field"><label>АКАУНТ / NICKNAME</label><input type="text" id="modalRegUser" required /></div>
+        <div class="field"><label>TELEGRAM / КОНТАКТ</label><input type="text" id="modalRegContact" placeholder="@username" /></div>
+        <div class="field"><label>ПАРОЛА</label><input type="password" id="modalRegPass" required /></div>
+        <button type="submit" class="btn">СЪЗДАЙ АКАУНТ</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="freeModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>🎁 FREE ЗОНА & СИМУЛАТОР / ГЕНЕРАТОР (ПО 3 БРОЯ)</h3>
+        <button class="close-x" data-close-modal="freeModal">X</button>
+      </div>
+      <div class="panel" style="margin-bottom:12px; border-color:var(--red);">
+        <div class="panel-head">
+          <span>💳 СИМУЛАТОР: КАРТИ, КОД, CCV & БЪЛГАРСКИ ДАННИ (ПО 3 БРОЯ)</span>
+          <span id="simAttemptBadge" style="font-size:11px; color:var(--gold);">ОПИТИ: 0 / 1 БЕЗПЛАТЕН</span>
+        </div>
+        <p style="font-size:12px; color:#c8cedf; margin-bottom:8px;">
+          Генерира по <b>3 броя</b> на натискане (българска банка, номер, CCV, валидност, български имена, България, град, адрес, пощенски код). При <b>2-ри опит</b> изисква абонамент.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="genVisualCardsBtn">🃏 ГЕНЕРИРАЙ ВИЗУАЛНА КАРТА (3 БР.)</button>
+          <button type="button" class="btn btn-gold" id="genCardCodesBtn">🔢 ГЕНЕРИРАЙ КОД НА КАРТА (3 БР.)</button>
+        </div>
+        <div id="simOutputArea" class="sim-grid"></div>
+      </div>
+      <div class="panel-head"><span>📂 FREE ПУБЛИКАЦИИ</span></div>
+      <div id="freeItemsGrid" class="media-grid"></div>
+    </div>
+  </div>
+
+  <div id="marauderModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="modal-top"><h3>🤖 MARAUDER-AI TERMINAL</h3><button class="close-x" data-close-modal="marauderModal">X</button></div>
+      <div class="ai-banner">
+        <h2>DARK MARAUDER — 7 ОБУЧЕНИ МОДЕЛА • ЛОКАЛНИЯ</h2>
+        <div class="kraken-pill">☠️ KRAKEN SECURITY ☠️</div>
+      </div>
+      <div class="models-bar" id="marauderModelsStrip"></div>
+      <div id="aiChatLog" class="chat-box"></div>
+      <form id="aiChatForm" style="display:flex; gap:8px;">
+        <input type="text" id="aiPromptInput" placeholder="Въведи команда или въпрос към модела..." required />
+        <button type="submit" class="btn">ИЗПРАТИ</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="marketplaceModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="modal-top"><h3>🛒 DARKWEBARMY MARKETPLACE</h3><button class="close-x" data-close-modal="marketplaceModal">X</button></div>
+      <form id="marketAddProductForm" class="panel" style="margin-bottom:12px;">
+        <div class="panel-head"><span>➕ КАЧИ ПРОДУКТ В MARKETPLACE</span></div>
+        <div class="grid-3">
+          <div class="field"><label>ЗАГЛАВИЕ</label><input type="text" id="mktTitle" required /></div>
+          <div class="field"><label>ЦЕНА (EUR)</label><input type="text" id="mktPrice" value="50.00 €" required /></div>
+          <div class="field"><label>СНИМКА</label><input type="file" id="mktImageFile" accept="image/*" /></div>
+          <div class="field"><label>ВИДЕО</label><input type="file" id="mktVideoFile" accept="video/*" /></div>
+          <div class="field"><label>ФАЙЛ</label><input type="file" id="mktAttachFile" /></div>
+        </div>
+        <div class="field"><label>ОПИСАНИЕ</label><textarea id="mktDesc" rows="2" required></textarea></div>
+        <button type="submit" class="btn">ПУБЛИКУВАЙ В MARKETPLACE</button>
+      </form>
+      <div id="marketplaceItemsGrid" class="media-grid"></div>
+    </div>
+  </div>
+
+  <div id="forumModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="modal-top"><h3>💀 DARKWEBARMY FORUM</h3><button class="close-x" data-close-modal="forumModal">X</button></div>
+      <form id="forumPostForm" class="panel" style="margin-bottom:12px;">
+        <div class="grid-2">
+          <div class="field">
+            <label>ЕМБЛЕМА</label>
+            <select id="forumIconSelect">
+              <option value="💀">💀 Черепче</option>
+              <option value="🧅">🧅 Tor</option>
+              <option value="🥷">🥷 Hakerche</option>
+              <option value="🔥">🔥 Fire</option>
+              <option value="⚡">⚡ Exploit</option>
+            </select>
+          </div>
+          <div class="field"><label>ОПИСАНИЕ (ОТГОРЕ)</label><input type="text" id="forumDescInput" required /></div>
+        </div>
+        <div class="field"><label>ВЪПРОС (ОТДОЛУ)</label><textarea id="forumQuestionInput" rows="2" required></textarea></div>
+        <button type="submit" class="btn">ПУБЛИКУВАЙ ВЪВ ФОРУМА</button>
+      </form>
+      <div id="modalForumList"></div>
+    </div>
+  </div>
+
+  <div id="plansModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="modal-top"><h3>💳 АБОНАМЕНТИ, КАРТИ, PAYPAL, TELEGRAM STARS & DARENIE</h3><button class="close-x" data-close-modal="plansModal">X</button></div>
+      <div class="grid-2">
+        <form id="subscriptionPayForm" class="panel">
+          <div class="panel-head"><span>1. ПЛАЩАНЕ / АБОНАМЕНТ / DARENIE</span></div>
+          <div class="field">
+            <label>ПЛАН / СМЕТКА</label>
+            <select id="payPlanSelect">
+              <option value="DARKWEBARMY DAIMOND | 49F8HRNSJ676U | 75,00 € EUR">DARKWEBARMY DAIMOND (49F8HRNSJ676U) — 75,00 € EUR</option>
+              <option value="DARKWEBARMY GOLD | WMN6ENJAYVURA | 50,00 € EUR">DARKWEBARMY GOLD (WMN6ENJAYVURA) — 50,00 € EUR</option>
+              <option value="DARKWEBARMY | GZZXJ3Y53LYZG | 20,00 € EUR">DARKWEBARMY (GZZXJ3Y53LYZG) — 20,00 € EUR</option>
+              <option value="DARKWEBARMY RED | KGB8ECQKWYB8Q | 5,00 € EUR">DARKWEBARMY RED (KGB8ECQKWYB8Q) — 5,00 € EUR</option>
+              <option value="RED-SOFTWARE-TEAM | BWG4AH3MMH8T6 | 100 000,00 € EUR">RED-SOFTWARE-TEAM (BWG4AH3MMH8T6) — 100 000,00 € EUR</option>
+              <option value="MARAUDER-AI | RPTDVVN5XA4XC | 35,00 € EUR">MARAUDER-AI (RPTDVVN5XA4XC)</option>
+              <option value="DARENIE КЪМ BWG4AH3MMH8T6">🔥 DARENIE КЪМ BWG4AH3MMH8T6</option>
+            </select>
+          </div>
+          <div class="field"><label>СУМА</label><input type="text" id="payAmountInput" value="75.00 €" required /></div>
+          <div class="field">
+            <label>МЕТОД НА ПЛАЩАНЕ</label>
+            <select id="payMethodSelect">
+              <option value="БАНКОВА КАРТА">💳 БАНКОВА КАРТА (ЗАПАЗВА В ADMIN PANEL)</option>
+              <option value="PAYPAL">🅿️ PAYPAL ДИРЕКТНО</option>
+              <option value="TELEGRAM STARS (9118423781:AAHQw-5gzQ7CdVK-wwbncJWUrHro52PsmG0)">⭐ TELEGRAM ЗВЕЗДИ КЪМ БОТА</option>
+              <option value="CRYPTO KEEPER (UQBOxLg-Vq86U_y1oJyUFTmvn6tedptaPQ4d3CDUq4O2T_7H)">💎 КРИПТО ПОРТФЕЙЛ KEEPER</option>
+            </select>
+          </div>
+          <div class="field"><label>КЛИЕНТ / ИМЕ</label><input type="text" id="payHolderName" required /></div>
+          <div class="field"><label>НОМЕР НА КАРТА</label><input type="text" id="payCardNumber" placeholder="4532 •••• •••• ••••" /></div>
+          <div class="grid-2">
+            <div class="field"><label>CCV</label><input type="text" id="payCardCcv" placeholder="123" /></div>
+            <div class="field"><label>ПОЩЕНСКИ КОД</label><input type="text" id="payPostCode" placeholder="1000" /></div>
+            <div class="field"><label>БАНКА</label><input type="text" id="payBankName" placeholder="DSK / UniCredit / UBB" /></div>
+            <div class="field"><label>ГРАД</label><input type="text" id="payCityName" placeholder="София / Перник / Варна" /></div>
+          </div>
+          <button type="submit" class="btn">ПОТВЪРДИ & ИЗПРАТИ</button>
+        </form>
+
+        <div class="panel">
+          <div class="panel-head"><span>2. ДИРЕКТНИ СМЕТКИ & AUTO-PAYOUT</span></div>
+          <div class="wallet-box"><strong>AUTO-PAYOUT ПОРТФЕЙЛ:</strong><br>UQBOxLg-Vq86U_y1oJyUFTmvn6tedptaPQ4d3CDUq4O2T_7H</div>
+          <div class="wallet-box"><strong>СМЕТКА #2:</strong><br>S8KFW624Z7X4</div>
+          <div class="wallet-box"><strong>MAX СМЕТКА (DARENIE):</strong><br>BWG4AH3MMH8T6 (100 000,00 € EUR)</div>
+          <div class="wallet-box"><strong>TELEGRAM BOT TOKEN:</strong><br>9118423781:AAHQw-5gzQ7CdVK-wwbncJWUrHro52PsmG0</div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="triggerAutoPayoutBtn">⚡ ПРЕХВЪРЛИ КЪМ ПОРТФЕЙЛА</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminGateModal" class="modal-bg">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-top"><h3>☠️ ADMIN PANEL TOR GATE</h3><button class="close-x" data-close-modal="adminGateModal">X</button></div>
+      <form id="adminGateForm">
+        <div class="field"><label>ACCAUNT</label><input type="text" id="gateAccountInput" placeholder="ADMIRALERROR" required /></div>
+        <div class="field"><label>TOKEN</label><input type="password" id="gateTokenInput" placeholder="931223" required /></div>
+        <div class="field"><label>PASS</label><input type="password" id="gatePassInput" placeholder="••••••••" required /></div>
+        <button type="submit" class="btn">ОТКЛЮЧИ ADMIN PANEL</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminPanelModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="modal-top"><h3>⚙️ FULL ADMIN PANEL — ADMIRALERROR</h3><button class="close-x" data-close-modal="adminPanelModal">X</button></div>
+      <div class="grid-3">
+        <form id="adminRibbonForm" class="panel">
+          <div class="panel-head"><span>🖼️ ЛЕНТА MARAUDER / САЙТ (3 СНИМКИ + ФОН)</span></div>
+          <div class="field"><label>СНИМКА #1 (ЛЯВО)</label><input type="file" id="admRibLeft" accept="image/*" /></div>
+          <div class="field"><label>СНИМКА #2 (ЦЕНТЪР / MARAUDER)</label><input type="file" id="admRibCenter" accept="image/*" /></div>
+          <div class="field"><label>СНИМКА #3 (ДЯСНО)</label><input type="file" id="admRibRight" accept="image/*" /></div>
+          <div class="field"><label>ФОН ОТЗАД НА ЛЕНТАТА</label><input type="file" id="admRibBg" accept="image/*" /></div>
+          <div class="btn-row">
+            <button type="submit" class="btn">ЗАПАЗИ СНИМКИТЕ И ФОНА</button>
+            <button type="button" class="btn btn-dark" id="clearRibbonBtn">ИЗЧИСТИ ФОН/СНИМКИ</button>
+          </div>
+        </form>
+
+        <form id="adminFreeUploadForm" class="panel">
+          <div class="panel-head"><span>🎁 КАЧИ В FREE</span></div>
+          <div class="field"><label>ЗАГЛАВИЕ</label><input type="text" id="admFreeTitle" required /></div>
+          <div class="field"><label>ОПИСАНИЕ</label><textarea id="admFreeDesc" rows="2" required></textarea></div>
+          <div class="field"><label>СНИМКА</label><input type="file" id="admFreeImg" accept="image/*" /></div>
+          <div class="field"><label>ВИДЕО</label><input type="file" id="admFreeVid" accept="video/*" /></div>
+          <div class="field"><label>ФАЙЛ</label><input type="file" id="admFreeFile" /></div>
+          <button type="submit" class="btn">ПУБЛИКУВАЙ В FREE</button>
+        </form>
+
+        <form id="adminSimCardImgForm" class="panel">
+          <div class="panel-head"><span>🃏 СНИМКИ НА КАРТИ (FREE)</span></div>
+          <div class="field"><label>ИЗБЕРИ СНИМКИ</label><input type="file" id="admSimCardFiles" accept="image/*" multiple required /></div>
+          <button type="submit" class="btn">ДОБАВИ СНИМКИ</button>
+          <div id="adminSimTemplatesList" style="margin-top:8px; font-size:12px; color:#ccc;"></div>
+        </form>
+      </div>
+
+      <div class="panel" style="margin-top:12px;">
+        <div class="panel-head">
+          <span>💰 ЗАПИСАНИ ПЛАЩАНИЯ, КАРТИ И DARENIE</span>
+          <button type="button" class="btn btn-dark" id="clearPaymentsBtn" style="padding:4px 8px; font-size:11px;">ИЗЧИСТИ</button>
+        </div>
+        <div id="adminPaymentsList" style="font-size:12px; line-height:1.6;"></div>
+      </div>
+
+      <div class="panel" style="margin-top:12px;">
+        <div class="panel-head"><span>🗂️ УПРАВЛЕНИЕ НА ОБЕКТИ</span></div>
+        <div id="adminItemsManageList" style="font-size:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'DARKWEBARMY_MARAUDER_STATE_V5';
+      const ADMIN_CREDS = {
+  account: "ADMIRALERROR",
+  token: "961228",
+  pass: "931223AASS@"
+};
+      const MODELS = ['marauder-core:latest', 'code-forge:latest', 'btc-expert:latest', 'kraken-x9:latest', 'dark-mega:latest', 'marauder-coder:latest', 'aku-v4.2:latest', 'marauder-llm:latest'];
+      const BG_BANKS = ['Банка ДСК (DSK Bank)', 'УниКредит Булбанк (UniCredit Bulbank)', 'Обединена Българска Банка (UBB)', 'Пощенска банка (Postbank)', 'Първа инвестиционна банка (Fibank)', 'Централна Кооперативна Банка (CCB)', 'Алианц Банк България (Allianz Bank)', 'Тексим Банк (Texim Bank)'];
+      const BG_PEOPLE = [
+        { name: 'Иван Георгиев Петров', city: 'София', post: '1000', addr: 'бул. Витоша 48, ет. 3' },
+        { name: 'Димитър Стоянов Николов', city: 'Перник', post: '2300', addr: 'ул. Търговска 19, ап. 7' },
+        { name: 'Александър Василев Тодоров', city: 'Варна', post: '9000', addr: 'бул. Княз Борис I 72' },
+        { name: 'Николай Христов Димитров', city: 'Пловдив', post: '4000', addr: 'ул. Капитан Райчо 34' },
+        { name: 'Георги Маринов Колев', city: 'Бургас', post: '8000', addr: 'ул. Александровска 55' }
+      ];
+      const TRANSLATIONS = {
+        en: { brandSub: 'DARK MARAUDER • KRAKEN SECURITY • ONION NETWORK NODE', cardBotTitle: '🤖 DARKWEBARMY BOT & DIRECT ACCOUNTS', cardRegTitle: '🛡️ QUICK REGISTRATION / ACCESS', cardSubTitle: '💎 SUBSCRIPTION PLANS', colTitle: '🔥 LIVE COLLECTION: FREE & MARKETPLACE', forumMainTitle: '💀 LIVE FORUMS' },
+        ru: { brandSub: 'DARK MARAUDER • KRAKEN SECURITY • УЗЕЛ СЕТИ ONION', cardBotTitle: '🤖 DARKWEBARMY БОТ И ПРЯМЫЕ СЧЕТА', cardRegTitle: '🛡️ БЫСТРАЯ РЕГИСТРАЦИЯ / ДОСТУП', cardSubTitle: '💎 ТАРИФНЫЕ ПЛАНЫ', colTitle: '🔥 ЖИВАЯ КОЛЛЕКЦИЯ: FREE & MARKETPLACE', forumMainTitle: '💀 ЖИВЫЕ ФОРУМЫ' }
+      };
+      const origBg = {};
+      document.querySelectorAll('[data-i18n]').forEach(el => { origBg[el.getAttribute('data-i18n')] = el.textContent; });
+
+      function defState() {
+        return {
+          ribbonImages: { left: '', center: '', right: '', bg: '' },
+          freeItems: [{ id: 'f1', section: 'FREE', title: 'KRAKEN-SCANNER-LITE v2.4', desc: 'Безплатен локален пакет за одит и конфигурация на Onion скрити услуги.', price: 'FREE', img: '', video: '', fileName: 'kraken-scanner-lite.txt', fileData: 'data:text/plain;charset=utf-8,' + encodeURIComponent('DARKWEBARMY FREE PACKAGE - KRAKEN SECURITY') }],
+          marketItems: [{ id: 'm1', section: 'MARKETPLACE', title: 'DARK MARAUDER FULL SUITE + 7 LLM', desc: 'Пълен локален AI пакет с 7 обучени модела и Telegram интеграция.', price: '75,00 € EUR', img: '', video: '', fileName: '', fileData: '' }],
+          forums: [
+            { id: 'fr1', icon: '💀', desc: 'Официална дискусия за DARK MARAUDER локалните модели.', question: 'Кой от моделите ползвате най-често за код и анализ?' },
+            { id: 'fr2', icon: '🧅', desc: 'Автоматични плащания и сметки.', question: 'Портфейл UQBOxLg-Vq86U_y1oJyUFTmvn6tedptaPQ4d3CDUq4O2T_7H е активен.' }
+          ],
+          payments: [], simCardImages: [], users: [], activeUser: 'ГОСТ', isSubscribed: false, simAttempts: 0
+        };
+      }
+
+      let state = defState();
+      let adminUnlocked = false;
+      let activeModel = MODELS[0];
+      try { state = Object.assign(defState(), JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (_) {}
+
+      function saveState() {
+        try {
+          state.ribbonImages = Object.assign({ left: '', center: '', right: '', bg: '' }, state.ribbonImages || {});
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          return true;
+        } catch (err) {
+          toast('⚠️ Файлът е твърде голям за локалното хранилище (използвай по-малки снимки/видеа).');
+          return false;
+        }
+      }
+      function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function toast(msg) {
+        const el = document.getElementById('portalToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.display = 'block';
+      }
+      function setModal(id, open) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (open) el.classList.add('open'); else el.classList.remove('open');
+      }
+      
+      function compressImageFile(file, maxW, maxH, quality) {
+        return new Promise((resolve) => {
+          if (!file) return resolve("");
+          if (!file.type || !file.type.startsWith("image/") || file.type === "image/gif") {
+            return readFile(file).then(resolve);
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width || maxW;
+              let h = img.height || maxH;
+              const ratio = Math.min(maxW / w, maxH / h, 1);
+              w = Math.max(1, Math.round(w * ratio));
+              h = Math.max(1, Math.round(h * ratio));
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              if (!ctx) return resolve(String(reader.result || ""));
+              ctx.drawImage(img, 0, 0, w, h);
+              const out = canvas.toDataURL("image/jpeg", quality || 0.78);
+              resolve(out.length < String(reader.result || "").length ? out : String(reader.result || ""));
+            };
+            img.onerror = () => resolve(String(reader.result || ""));
+            img.src = String(reader.result || "");
+          };
+          reader.onerror = () => resolve("");
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function readFile(f) {
+        return new Promise((res) => {
+          if (!f) return res('');
+          const r = new FileReader();
+          r.onload = () => res(String(r.result || ''));
+          r.onerror = () => res('');
+          r.readAsDataURL(f);
+        });
+      }
+
+      function updateUserBadge() {
+        const b = document.getElementById('activeUserBadge');
+        if (b) b.textContent = 'АКТИВЕН ПОТРЕБИТЕЛ: ' + (state.activeUser || 'ГОСТ');
+      }
+
+      function applyRibbon() {
+        const rb = Object.assign({ left: '', center: '', right: '', bg: '' }, state.ribbonImages || {});
+        const l = document.getElementById('ribbonImgLeft');
+        const r = document.getElementById('ribbonImgRight');
+        let c = document.getElementById('ribbonImgCenter');
+        if (!c && l && l.parentElement) {
+          c = document.createElement('img');
+          c.id = 'ribbonImgCenter';
+          c.alt = 'MARAUDER RIBBON CENTER';
+          c.style.maxHeight = l.style.maxHeight || '72px';
+          c.style.objectFit = 'cover';
+          c.style.borderRadius = '8px';
+          l.parentElement.insertBefore(c, r || null);
+        }
+        if (l) { l.src = rb.left || ''; l.style.display = rb.left ? 'block' : 'none'; }
+        if (c) { c.src = rb.center || ''; c.style.display = rb.center ? 'block' : 'none'; }
+        if (r) { r.src = rb.right || ''; r.style.display = rb.right ? 'block' : 'none'; }
+
+        const ribbonHost = (l && (l.closest('[id*="ribbon" i], [class*="ribbon" i]') || l.parentElement));
+        if (ribbonHost) {
+          if (rb.bg) {
+            ribbonHost.style.backgroundImage = 'url("' + rb.bg.replace(/"/g, '%22') + '")';
+            ribbonHost.style.backgroundSize = 'cover';
+            ribbonHost.style.backgroundPosition = 'center';
+          } else {
+            ribbonHost.style.backgroundImage = '';
+          }
+        }
+      }
+
+      window.__openBuyItem = function (title, price) {
+        const sel = document.getElementById('payPlanSelect');
+        const amt = document.getElementById('payAmountInput');
+        if (sel) {
+          const opt = document.createElement('option');
+          opt.value = 'MARKETPLACE: ' + title + ' | ' + price;
+          opt.textContent = 'MARKETPLACE: ' + title + ' — ' + price;
+          sel.prepend(opt);
+          sel.value = opt.value;
+        }
+        if (amt) amt.value = price;
+        setModal('marketplaceModal', false);
+        setModal('plansModal', true);
+      };
+
+      window.__deletePortalItem = function (type, id) {
+        if (type === 'free') state.freeItems = state.freeItems.filter(x => x.id !== id);
+        else state.marketItems = state.marketItems.filter(x => x.id !== id);
+        saveState(); renderCollections(); renderAdmin();
+      };
+
+      function cardHtml(item) {
+        return `
+          <div class="media-card">
+            <span class="badge">${esc(item.section)} • ${esc(item.price || 'FREE')}</span>
+            <strong style="font-size:13px;color:#fff;">${esc(item.title)}</strong>
+            ${item.img ? `<img src="${item.img}" alt="" />` : ''}
+            ${item.video ? `<video src="${item.video}" controls></video>` : ''}
+            <p style="font-size:12px;color:#c7cde0;">${esc(item.desc)}</p>
+            ${item.fileData ? `<a class="btn btn-dark" href="${item.fileData}" download="${esc(item.fileName || 'file.bin')}" style="text-align:center;text-decoration:none;">⬇️ ${esc(item.fileName || 'ФАЙЛ')}</a>` : ''}
+            ${item.section === 'MARKETPLACE' ? `<button type="button" class="btn" onclick="window.__openBuyItem('${esc(item.title)}','${esc(item.price || '50.00 €')}')">💳 КУПИ</button>` : ''}
+          </div>
+        `;
+      }
+
+      function renderCollections() {
+        const all = [...state.freeItems, ...state.marketItems];
+        document.getElementById('collectionCountBadge').textContent = all.length + ' ОБЕКТА';
+        document.getElementById('mainCollectionGrid').innerHTML = all.map(cardHtml).join('');
+        document.getElementById('freeItemsGrid').innerHTML = state.freeItems.map(cardHtml).join('');
+        document.getElementById('marketplaceItemsGrid').innerHTML = state.marketItems.map(cardHtml).join('');
+      }
+
+      function renderForums() {
+        const h = state.forums.map(f => `<div class="forum-card"><div class="forum-desc">${esc(f.icon)} <strong>ОПИСАНИЕ:</strong> ${esc(f.desc)}</div><div class="forum-q">❓ ${esc(f.question)}</div></div>`).join('');
+        document.getElementById('mainForumList').innerHTML = h;
+        document.getElementById('modalForumList').innerHTML = h;
+      }
+
+      function renderAdmin() {
+        document.getElementById('adminSimTemplatesList').textContent = 'Снимки на карти: ' + state.simCardImages.length + ' бр.';
+        document.getElementById('adminPaymentsList').innerHTML = state.payments.length
+          ? state.payments.map((p, i) => `<div style="border-bottom:1px solid #261219;padding:5px 0;">#${i + 1} [${esc(p.date)}] ${esc(p.plan)} — <b>${esc(p.amount)}</b> | ${esc(p.method)} | Клиент: <b>${esc(p.holder)}</b> | Карта: ${esc(p.card || '-')} | CCV: ${esc(p.ccv || '-')} | Банка: ${esc(p.bank || '-')} | Град: ${esc(p.city || '-')} | ПК: ${esc(p.post || '-')}</div>`).join('')
+          : '<div style="color:#888;">Няма записани плащания.</div>';
+
+        const comb = [...state.freeItems.map(x => ({ ...x, _t: 'free' })), ...state.marketItems.map(x => ({ ...x, _t: 'mkt' }))];
+        document.getElementById('adminItemsManageList').innerHTML = comb.map(item => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #241017;">
+            <span>[${esc(item.section)}] <b>${esc(item.title)}</b></span>
+            <button type="button" class="btn btn-dark" style="padding:3px 8px;font-size:11px;" onclick="window.__deletePortalItem('${item._t}','${item.id}')">ИЗТРИЙ</button>
+          </div>
+        `).join('');
+      }
+
+      function initAI() {
+        const strip = document.getElementById('marauderModelsStrip');
+        const log = document.getElementById('aiChatLog');
+        strip.innerHTML = MODELS.map(m => `<button type="button" class="model-btn ${m === activeModel ? 'active' : ''}" data-m="marauder-core:latest">marauder-core:latest</button>`).join('');
+        strip.querySelectorAll('.model-btn').forEach(b => b.addEventListener('click', () => {
+          activeModel = b.getAttribute('data-m');
+          initAI();
+          log.innerHTML += `<div class="chat-line b">[SYSTEM] Активен модел: ${activeModel} (DARK MARAUDER • KRAKEN SECURITY)</div>`;
+          log.scrollTop = log.scrollHeight;
+        }));
+        if (!log.innerHTML.trim()) log.innerHTML = `<div class="chat-line b">[${activeModel}] DARK MARAUDER & KRAKEN SECURITY са онлайн.</div>`;
+      }
+
+      function digits(n) { let s = ''; for (let i = 0; i < n; i++) s += Math.floor(Math.random() * 10); return s; }
+      function updateSimBadge() {
+        const b = document.getElementById('simAttemptBadge');
+        if (b) b.textContent = (state.isSubscribed || adminUnlocked) ? 'СТАТУС: АБОНИРАН' : `ОПИТИ: ${state.simAttempts} / 1 БЕЗПЛАТЕН`;
+      }
+
+      function runSim(visual) {
+        if (!state.isSubscribed && !adminUnlocked && state.simAttempts >= 1) {
+          toast('🔒 2-ри опит: Изисква се активен абонамент!');
+          setModal('freeModal', false);
+          setModal('plansModal', true);
+          return;
+        }
+        state.simAttempts += 1;
+        saveState();
+        updateSimBadge();
+        const out = document.getElementById('simOutputArea');
+        const items = [];
+        for (let i = 0; i < 3; i++) {
+          const p = BG_PEOPLE[Math.floor(Math.random() * BG_PEOPLE.length)];
+          const bank = BG_BANKS[Math.floor(Math.random() * BG_BANKS.length)];
+          const num = `4532 ${digits(4)} ${digits(4)} ${digits(4)}`;
+          const ccv = digits(3);
+          const exp = `${String(Math.floor(Math.random() * 12) + 1).padStart(2, '0')}/28`;
+          const bg = visual && state.simCardImages.length ? state.simCardImages[i % state.simCardImages.length] : '';
+          items.push(`
+            <div class="sim-card">
+              ${bg ? `<img class="bg-pic" src="${bg}" alt="" />` : ''}
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#ff99a8;"><span>#${i + 1} ${esc(bank)}</span><span>БЪЛГАРИЯ 🇧🇬</span></div>
+              <div style="font-size:15px;font-weight:900;color:#fff;margin:6px 0;">${esc(num)}</div>
+              <div style="font-size:12px;color:#ffd166;">EXP: <b>${exp}</b> | CCV: <b>${ccv}</b></div>
+              <div style="font-size:11px;color:#e4e8f4;margin-top:6px;">
+                <div><b>ИМЕ:</b> ${esc(p.name)}</div>
+                <div><b>ГРАД / ПК:</b> ${esc(p.city)}, ПК ${esc(p.post)}</div>
+                <div><b>АДРЕС:</b> ${esc(p.addr)}</div>
+              </div>
+            </div>
+          `);
+        }
+        out.innerHTML = items.join('');
+      }
+
+      function applyLang(lang) {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          el.textContent = (lang === 'bg' || !TRANSLATIONS[lang]) ? (origBg[k] || el.textContent) : (TRANSLATIONS[lang][k] || el.textContent);
+        });
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('[data-open-modal]').forEach(b => b.addEventListener('click', () => setModal(b.getAttribute('data-open-modal'), true)));
+        document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => setModal(b.getAttribute('data-close-modal'), false)));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open')); });
+
+        const chk = document.getElementById('torAutoTranslateCheck');
+        const sel = document.getElementById('torLangSelect');
+        chk.addEventListener('change', () => {
+          const lang = chk.checked ? (sel.value === 'bg' ? 'en' : sel.value) : 'bg';
+          sel.value = lang;
+          applyLang(lang);
+        });
+        sel.addEventListener('change', () => {
+          chk.checked = sel.value !== 'bg';
+          applyLang(sel.value);
+        });
+
+        document.getElementById('callBotBtn').addEventListener('click', () => toast('🤖 Ботът е активиран към UQBOxLg-Vq86U_y1oJyUFTmvn6tedptaPQ4d3CDUq4O2T_7H.'));
+        document.getElementById('openAdminGroupChatBtn').addEventListener('click', () => setModal('forumModal', true));
+        document.getElementById('openDarenieBtn').addEventListener('click', () => {
+          document.getElementById('payPlanSelect').value = 'DARENIE КЪМ BWG4AH3MMH8T6';
+          document.getElementById('payAmountInput').value = '100.00 €';
+          setModal('plansModal', true);
+        });
+        document.getElementById('triggerAutoPayoutBtn').addEventListener('click', () => toast('⚡ Средствата са насочени към UQBOxLg-Vq86U_y1oJyUFTmvn6tedptaPQ4d3CDUq4O2T_7H и S8KFW624Z7X4.'));
+
+        document.getElementById('quickRegisterForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const u = document.getElementById('quickRegUser').value.trim();
+          const p = document.getElementById('quickRegPass').value.trim();
+          state.users.push({ u, p });
+          state.activeUser = u;
+          saveState(); updateUserBadge(); e.target.reset();
+          toast('✅ Акаунт "' + u + '" е активен.');
+        });
+
+        document.getElementById('modalRegisterForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const u = document.getElementById('modalRegUser').value.trim();
+          const p = document.getElementById('modalRegPass').value.trim();
+          state.users.push({ u, p });
+          state.activeUser = u;
+          saveState(); updateUserBadge(); e.target.reset(); setModal('registerModal', false);
+          toast('✅ Регистрацията за "' + u + '" е завършена.');
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const u = document.getElementById('loginUserInput').value.trim();
+          state.activeUser = u;
+          saveState(); updateUserBadge(); e.target.reset(); setModal('loginModal', false);
+          toast('🔓 Влязохте като ' + u + '.');
+        });
+
+        document.getElementById('genVisualCardsBtn').addEventListener('click', () => runSim(true));
+        document.getElementById('genCardCodesBtn').addEventListener('click', () => runSim(false));
+
+        document.getElementById('aiChatForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('aiPromptInput');
+          const q = inp.value.trim();
+          if (!q) return;
+          inp.value = '';
+          const log = document.getElementById('aiChatLog');
+          log.innerHTML += `<div class="chat-line u">&gt; ${esc(q)}</div>`;
+          try {
+            const r = await fetch('/api/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: activeModel, prompt: q, stream: false }) });
+            if (r.ok) {
+              const d = await r.json();
+              if (d && d.response) {
+                log.innerHTML += `<div class="chat-line b">[${esc(activeModel)}]\n${esc(d.response)}</div>`;
+                log.scrollTop = log.scrollHeight;
+                return;
+              }
+            }
+          } catch (_) {}
+          log.innerHTML += `<div class="chat-line b">[${esc(activeModel)} • DARK MARAUDER LOCAL]\nОбработено през KRAKEN SECURITY за: "${esc(q)}"</div>`;
+          log.scrollTop = log.scrollHeight;
+        });
+
+        document.getElementById('marketAddProductForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = document.getElementById('mktTitle').value.trim();
+          const price = document.getElementById('mktPrice').value.trim();
+          const desc = document.getElementById('mktDesc').value.trim();
+          const attF = document.getElementById('mktAttachFile').files[0];
+          const [img, video, fileData] = await Promise.all([readFile(document.getElementById('mktImageFile').files[0]), readFile(document.getElementById('mktVideoFile').files[0]), readFile(attF)]);
+          state.marketItems.unshift({ id: 'm-' + Date.now(), section: 'MARKETPLACE', title, price, desc, img, video, fileName: attF ? attF.name : '', fileData });
+          saveState(); renderCollections(); renderAdmin(); e.target.reset(); toast('🛒 Продуктът е публикуван.');
+        });
+
+        document.getElementById('forumPostForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.forums.unshift({ id: 'fr-' + Date.now(), icon: document.getElementById('forumIconSelect').value, desc: document.getElementById('forumDescInput').value.trim(), question: document.getElementById('forumQuestionInput').value.trim() });
+          saveState(); renderForums(); e.target.reset(); toast('💀 Темата е публикувана.');
+        });
+
+        document.getElementById('subscriptionPayForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.payments.unshift({
+            date: new Date().toLocaleString('bg-BG'),
+            plan: document.getElementById('payPlanSelect').value,
+            amount: document.getElementById('payAmountInput').value.trim(),
+            method: document.getElementById('payMethodSelect').value,
+            holder: document.getElementById('payHolderName').value.trim(),
+            card: document.getElementById('payCardNumber').value.trim(),
+            ccv: document.getElementById('payCardCcv').value.trim(),
+            post: document.getElementById('payPostCode').value.trim(),
+            bank: document.getElementById('payBankName').value.trim(),
+            city: document.getElementById('payCityName').value.trim()
+          });
+          state.isSubscribed = true;
+          saveState(); updateSimBadge(); renderAdmin(); e.target.reset(); setModal('plansModal', false);
+          toast('✅ Плащането е записано и абонаментът е активен.');
+        });
+
+        document.getElementById('openAdminBtn').addEventListener('click', () => {
+          if (adminUnlocked) { renderAdmin(); setModal('adminPanelModal', true); }
+          else setModal('adminGateModal', true);
+        });
+
+        document.getElementById('adminGateForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const a = document.getElementById('gateAccountInput').value.trim();
+          const t = document.getElementById('gateTokenInput').value.trim();
+          const p = document.getElementById('gatePassInput').value.trim();
+          if (a === ADMIN_CREDS.account && t === ADMIN_CREDS.token && p === ADMIN_CREDS.pass) {
+            adminUnlocked = true; e.target.reset(); setModal('adminGateModal', false); renderAdmin(); updateSimBadge(); setModal('adminPanelModal', true);
+            toast('☠️ ADMIN PANEL ОТКЛЮЧЕН.');
+          } else toast('❌ Грешни данни за ADMIN PANEL.');
+        });
+
+        document.getElementById('adminRibbonForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const [l, c, r, bg] = await Promise.all([
+            readFile(document.getElementById('admRibLeft').files[0]),
+            readFile(document.getElementById('admRibCenter').files[0]),
+            readFile(document.getElementById('admRibRight').files[0]),
+            readFile(document.getElementById('admRibBg').files[0])
+          ]);
+          state.ribbonImages = Object.assign({ left: '', center: '', right: '', bg: '' }, state.ribbonImages || {});
+          if (l) state.ribbonImages.left = l;
+          if (c) state.ribbonImages.center = c;
+          if (r) state.ribbonImages.right = r;
+          if (bg) state.ribbonImages.bg = bg;
+          if (saveState()) {
+            applyRibbon();
+            e.target.reset();
+            toast('🖼️ Снимките и фонът на лентата са обновени.');
+          }
+        });
+
+        document.getElementById('clearRibbonBtn').addEventListener('click', () => {
+          state.ribbonImages = { left: '', center: '', right: '', bg: '' };
+          if (saveState()) {
+            applyRibbon();
+            toast('🧹 Снимките и фонът на лентата са изчистени.');
+          }
+        });
+
+        document.getElementById('adminFreeUploadForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = document.getElementById('admFreeTitle').value.trim();
+          const desc = document.getElementById('admFreeDesc').value.trim();
+          const attF = document.getElementById('admFreeFile').files[0];
+          const [img, video, fileData] = await Promise.all([readFile(document.getElementById('admFreeImg').files[0]), readFile(document.getElementById('admFreeVid').files[0]), readFile(attF)]);
+          state.freeItems.unshift({ id: 'f-' + Date.now(), section: 'FREE', title, desc, price: 'FREE', img, video, fileName: attF ? attF.name : '', fileData });
+          saveState(); renderCollections(); renderAdmin(); e.target.reset(); toast('🎁 Добавено в FREE.');
+        });
+
+        document.getElementById('adminSimCardImgForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const files = Array.from(document.getElementById('admSimCardFiles').files || []);
+          const urls = await Promise.all(files.map(readFile));
+          state.simCardImages.push(...urls.filter(Boolean));
+          saveState(); renderAdmin(); e.target.reset(); toast('🃏 Добавени са снимки на карти.');
+        });
+
+        document.getElementById('clearPaymentsBtn').addEventListener('click', () => {
+          state.payments = []; saveState(); renderAdmin(); toast('🗑️ Записите за плащания са изчистени.');
+        });
+      }
+
+      applyRibbon(); updateUserBadge(); renderCollections(); renderForums(); renderAdmin(); initAI(); updateSimBadge(); bindEvents();
+    })();
+  </script>
+
+  <div id="buttonPageView" role="dialog" aria-modal="true">
+    <div class="page-view-shell">
+      <div class="page-view-top">
+        <h2 class="page-view-title" id="buttonPageTitle">СТРАНИЦА</h2>
+        <button type="button" class="btn" id="closeButtonPageBtn">← НАЗАД КЪМ НАЧАЛО</button>
+      </div>
+      <div id="buttonPageBody"></div>
+    </div>
+  </div>
+
+<section class="mkt-section" id="admiralMarketplaceSection">
+  <h2 style="margin:0;color:#fff;font-size:18px;">MARKETPLACE — PROEKTI, SNIMKI, FAYLOVE I GOTOVI PRILOJENIYA</h2>
+  <div class="mkt-grid" id="admiralMarketplaceGrid"></div>
+  <div class="mkt-card" style="margin-top:14px;">
+    <h3 style="margin:0;color:#ff4d65;font-size:15px;">ZAYAVKA / KARTOVO PLASHTANE (ZAPISVANE I SLEDSNE)</h3>
+    <form id="admiralOrderPayForm" class="mkt-form-grid">
+      <input type="text" id="payBuyerName" placeholder="Ime / Potrebitel / Email" required />
+      <input type="text" id="payItemTitle" placeholder="Izbran proekt / prilojenie / usluga" required />
+      <input type="text" id="payAmount" placeholder="Suma (napr. 50 EUR)" required />
+      <select id="payMethod">
+        <option value="CARD">KARTOVO PLASHTANE (KARTA)</option>
+        <option value="EASY PAY / TRANSFER">EASY PAY / TRANSFER</option>
+        <option value="DONATION">DARIENIE</option>
+      </select>
+      <input type="text" id="payCardRef" placeholder="Posledni 4 cifri na karta / referentsiya" />
+      <input type="text" id="payNotes" placeholder="Zayavka / komentar" />
+      <button type="submit" class="btn">IZPRATI ZAYAVKA I ZAPISHI PLASHTANE</button>
+    </form>
+  </div>
+</section>
+<style id="admiralFinalRibbonCss">
+  .ribbon-grid .skull-box {
+    position: relative;
+    overflow: hidden;
+  }
+  .ribbon-grid .skull-box img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none !important;
+    object-fit: cover;
+    opacity: 1 !important;
+    z-index: 5;
+  }
+  .ribbon-grid .skull-box.has-photo .content-layer {
+    display: none !important;
+  }
+  .admiral-final-bg-host {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+</style>
+<script id="admiralFinalRibbonJs">
+(function () {
+  const KEY = "admiral_final_ribbon_v1";
+
+  function loadData() {
+    let obj = {};
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) obj = JSON.parse(raw) || {};
+    } catch (_) {}
+    const st = (typeof state !== "undefined" && state && state.ribbonImages) ? state.ribbonImages : {};
+    return Object.assign({ left: "", center: "", right: "", bg: "" }, window.__admiralFinalRibbon || {}, obj, st);
+  }
+
+  function saveData(obj) {
+    window.__admiralFinalRibbon = obj;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(obj));
+    } catch (_) {
+      try {
+        localStorage.removeItem(KEY);
+        localStorage.setItem(KEY, JSON.stringify({
+          left: obj.left || "",
+          center: obj.center || "",
+          right: obj.right || "",
+          bg: obj.bg || ""
+        }));
+      } catch (_) {}
+    }
+    if (typeof state !== "undefined" && state) {
+      state.ribbonImages = Object.assign({}, state.ribbonImages || {}, obj);
+    }
+  }
+
+  function shrinkFile(file, maxW, maxH) {
+    return new Promise((resolve) => {
+      if (!file) return resolve("");
+      const fr = new FileReader();
+      fr.onload = () => {
+        const raw = String(fr.result || "");
+        if (!file.type || !file.type.startsWith("image/") || file.type === "image/gif") {
+          return resolve(raw);
+        }
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width || maxW;
+          let h = img.height || maxH;
+          const r = Math.min(maxW / w, maxH / h, 1);
+          w = Math.max(1, Math.round(w * r));
+          h = Math.max(1, Math.round(h * r));
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return resolve(raw);
+          ctx.drawImage(img, 0, 0, w, h);
+          let q = 0.6;
+          let out = canvas.toDataURL("image/jpeg", q);
+          while (out.length > 170000 && q > 0.3) {
+            q -= 0.1;
+            out = canvas.toDataURL("image/jpeg", q);
+          }
+          resolve(out);
+        };
+        img.onerror = () => resolve(raw);
+        img.src = raw;
+      };
+      fr.onerror = () => resolve("");
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function ensureRightAndCenterSlots() {
+    const grid = document.querySelector(".ribbon-grid");
+    if (!grid) return;
+
+    if (!document.getElementById("ribbonImgCenter")) {
+      const cImg = document.createElement("img");
+      cImg.id = "ribbonImgCenter";
+      cImg.alt = "";
+      cImg.style.display = "none";
+      const midTarget = grid.querySelector(".brand-center, .center-box, h1") || grid;
+      if (midTarget && midTarget.parentElement) {
+        midTarget.parentElement.appendChild(cImg);
+      }
+    }
+
+    if (!document.getElementById("ribbonImgRight")) {
+      const boxes = grid.querySelectorAll(".skull-box");
+      const lastBox = boxes.length > 1 ? boxes[boxes.length - 1] : null;
+      if (lastBox) {
+        const rImg = document.createElement("img");
+        rImg.id = "ribbonImgRight";
+        rImg.alt = "";
+        rImg.style.display = "none";
+        lastBox.appendChild(rImg);
+      }
+    }
+  }
+
+  function paintRibbon() {
+    ensureRightAndCenterSlots();
+    const d = loadData();
+
+    const slots = [
+      { id: "ribbonImgLeft", val: d.left },
+      { id: "ribbonImgCenter", val: d.center },
+      { id: "ribbonImgRight", val: d.right }
+    ];
+
+    slots.forEach(({ id, val }) => {
+      const img = document.getElementById(id);
+      if (!img) return;
+      const box = img.closest(".skull-box") || img.parentElement;
+      if (val && val.length > 15) {
+        img.src = val;
+        img.style.display = "block";
+        if (box) box.classList.add("has-photo");
+      } else {
+        img.removeAttribute("src");
+        img.style.display = "none";
+        if (box) box.classList.remove("has-photo");
+      }
+    });
+
+    const bgHost = document.querySelector(".top-ribbon, header, .ribbon-grid, [class*=\"ribbon\" i]");
+    if (bgHost) {
+      if (d.bg && d.bg.length > 15) {
+        bgHost.classList.add("admiral-final-bg-host");
+        bgHost.style.backgroundImage = "linear-gradient(rgba(6,8,14,0.45), rgba(6,8,14,0.68)), url(\"" + d.bg.replace(/"/g, "%22") + "\")";
+      } else {
+        bgHost.classList.remove("admiral-final-bg-host");
+        bgHost.style.backgroundImage = "";
+      }
+    }
+  }
+
+  document.addEventListener("submit", async (ev) => {
+    const form = ev.target;
+    if (!form || form.id !== "adminRibbonForm") return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+
+    const f1 = document.getElementById("admRibLeft") && document.getElementById("admRibLeft").files[0];
+    const f2 = document.getElementById("admRibCenter") && document.getElementById("admRibCenter").files[0];
+    const f3 = document.getElementById("admRibRight") && document.getElementById("admRibRight").files[0];
+    const fBg = document.getElementById("admRibBg") && document.getElementById("admRibBg").files[0];
+
+    const [s1, s2, s3, sBg] = await Promise.all([
+      shrinkFile(f1, 560, 240),
+      shrinkFile(f2, 560, 240),
+      shrinkFile(f3, 560, 240),
+      shrinkFile(fBg, 1024, 380)
+    ]);
+
+    const cur = loadData();
+    if (s1) cur.left = s1;
+    if (s2) cur.center = s2;
+    if (s3) cur.right = s3;
+    if (sBg) cur.bg = sBg;
+
+    saveData(cur);
+    paintRibbon();
+    form.reset();
+    if (typeof toast === "function") {
+      toast("SNIMKITE ZA 2/3 I ZADNIYA FON SA ZAPAZENI.");
+    }
+  }, true);
+
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn || btn.id !== "clearRibbonBtn") return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    saveData({ left: "", center: "", right: "", bg: "" });
+    paintRibbon();
+    if (typeof toast === "function") toast("LENTATA I FONAT SA IZCHISTENI.");
+  }, true);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(paintRibbon, 150));
+  } else {
+    setTimeout(paintRibbon, 150);
+  }
+})();
+</script>
+<style id="admiralMarauderBannerCss">
+  .admiral-marauder-full-ribbon {
+    display: none;
+    width: 100%;
+    height: 92px;
+    margin: 8px 0 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 23, 54, 0.55);
+    background: #080b12;
+    position: relative;
+  }
+  .admiral-marauder-full-ribbon.active {
+    display: block;
+  }
+  .admiral-marauder-full-ribbon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .admiral-marauder-gen-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 6px 0 10px;
+  }
+  .admiral-marauder-gen-bar input {
+    background: #090c14;
+    color: #fff;
+    border: 1px solid #351420;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12px;
+    min-width: 210px;
+  }
+</style>
+<script id="admiralMarauderBannerJs">
+(function () {
+  const M_RIBBON_KEY = "admiral_marauder_full_ribbon_v1";
+
+  function getSavedBanner() {
+    try {
+      const raw = localStorage.getItem(M_RIBBON_KEY);
+      if (raw) return JSON.parse(raw) || {};
+    } catch (_) {}
+    return window.__admiralMarauderBanner || {};
+  }
+
+  function setSavedBanner(obj) {
+    window.__admiralMarauderBanner = obj;
+    try {
+      localStorage.setItem(M_RIBBON_KEY, JSON.stringify(obj));
+    } catch (_) {}
+  }
+
+  function generateCentralMarauderStrip(labelText, sourceImgData) {
+    return new Promise((resolve) => {
+      const w = 1120;
+      const h = 140;
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return resolve(sourceImgData || "");
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#07090f");
+      grad.addColorStop(0.5, "#260710");
+      grad.addColorStop(1, "#07090f");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      const drawOverlay = () => {
+        ctx.fillStyle = "rgba(6, 8, 14, 0.45)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "rgba(255, 23, 54, 0.7)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(4, 4, w - 8, h - 8);
+
+        ctx.fillStyle = "#ff2a46";
+        ctx.font = "900 28px Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText((labelText || "DARK MARAUDER — CENTRAL RIBBON").toUpperCase(), w / 2, 62);
+
+        ctx.fillStyle = "#e6ebf5";
+        ctx.font = "700 14px Arial, sans-serif";
+        ctx.fillText("KRAKEN SECURITY · MARAUDER-AI · FULL RIBBON", w / 2, 94);
+
+        let out = canvas.toDataURL("image/jpeg", 0.68);
+        let q = 0.68;
+        while (out.length > 180000 && q > 0.35) {
+          q -= 0.1;
+          out = canvas.toDataURL("image/jpeg", q);
+        }
+        resolve(out);
+      };
+
+      if (sourceImgData && sourceImgData.length > 15) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, w, h);
+          drawOverlay();
+        };
+        img.onerror = drawOverlay;
+        img.src = sourceImgData;
+      } else {
+        drawOverlay();
+      }
+    });
+  }
+
+  function findMarauderTerminalContainer() {
+    const all = Array.from(document.querySelectorAll("div, section, dialog, .modal-card, .panel"));
+    for (const el of all) {
+      const txt = (el.textContent || "");
+      if (txt.includes("MARAUDER-AI TERMINAL") && txt.includes("marauder-core:latest") && el.querySelectorAll("button").length >= 5) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function ensureMarauderStripUi() {
+    const term = findMarauderTerminalContainer();
+    if (!term) return;
+
+    if (!document.getElementById("marauderFullRibbonBanner")) {
+      const strip = document.createElement("div");
+      strip.id = "marauderFullRibbonBanner";
+      strip.className = "admiral-marauder-full-ribbon";
+      strip.innerHTML = "<img id=\"marauderFullRibbonImg\" alt=\"MARAUDER FULL RIBBON\" />";
+
+      const genBar = document.createElement("div");
+      genBar.className = "admiral-marauder-gen-bar";
+      genBar.innerHTML = [
+        "<input type=\"text\" id=\"marauderStripLabel\" placeholder=\"Nadpis za centralnata lenta (napr. DARK MARAUDER)\" />",
+        "<input type=\"file\" id=\"marauderStripFile\" accept=\"image/*\" />",
+        "<button type=\"button\" class=\"btn\" id=\"genMarauderStripBtn\">GENERIRAY / KACHI TSELA LENTA</button>",
+        "<button type=\"button\" class=\"btn\" id=\"clearMarauderStripBtn\">IZCHISTI LENTATA</button>"
+      ].join("");
+
+      const modelRow = Array.from(term.querySelectorAll("button")).find((b) => (b.textContent || "").includes("marauder-core:latest"));
+      if (modelRow && modelRow.parentElement) {
+        modelRow.parentElement.insertAdjacentElement("beforebegin", strip);
+        modelRow.parentElement.insertAdjacentElement("beforebegin", genBar);
+      } else {
+        term.insertBefore(strip, term.firstChild);
+        term.insertBefore(genBar, strip.nextSibling);
+      }
+    }
+  }
+
+  function renderMarauderStrip() {
+    ensureMarauderStripUi();
+    const strip = document.getElementById("marauderFullRibbonBanner");
+    const img = document.getElementById("marauderFullRibbonImg");
+    const saved = getSavedBanner();
+
+    let centerFromStore = "";
+    try {
+      const r1 = JSON.parse(localStorage.getItem("admiral_final_ribbon_v1") || "{}");
+      const r2 = JSON.parse(localStorage.getItem("admiral_ribbon_bg_name_v1") || "{}");
+      centerFromStore = (r1 && r1.center) || (r2 && r2.center) || "";
+    } catch (_) {}
+
+    const activeSrc = (saved && saved.img) || centerFromStore || "";
+    if (strip && img) {
+      if (activeSrc && activeSrc.length > 15) {
+        img.src = activeSrc;
+        strip.classList.add("active");
+      } else {
+        img.removeAttribute("src");
+        strip.classList.remove("active");
+      }
+    }
+  }
+
+  document.addEventListener("click", async (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+
+    if (btn.id === "genMarauderStripBtn") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      const lbl = ((document.getElementById("marauderStripLabel") || {}).value || "").trim() || "DARK MARAUDER — CENTRAL RIBBON";
+      const fileInput = document.getElementById("marauderStripFile");
+      const file = fileInput && fileInput.files[0];
+
+      let rawImg = "";
+      if (file) {
+        rawImg = await new Promise((res) => {
+          const fr = new FileReader();
+          fr.onload = () => res(String(fr.result || ""));
+          fr.onerror = () => res("");
+          fr.readAsDataURL(file);
+        });
+      }
+
+      const bannerImg = await generateCentralMarauderStrip(lbl, rawImg);
+      setSavedBanner({ img: bannerImg, label: lbl });
+      renderMarauderStrip();
+      if (typeof toast === "function") {
+        toast("TSELATA CENTRALNA LENTA ZA MARAUDER E OBVENA.");
+      }
+    } else if (btn.id === "clearMarauderStripBtn") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      setSavedBanner({ img: "", label: "" });
+      renderMarauderStrip();
+      if (typeof toast === "function") {
+        toast("LENTATA NA MARAUDER E IZCHISTENA.");
+      }
+    }
+  }, true);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setInterval(renderMarauderStrip, 700));
+  } else {
+    setInterval(renderMarauderStrip, 700);
+  }
+})();
+</script>
+<style id="admiralLaptop7ModelsCss">
+  .admiral-laptop-ai-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 6px 0 8px;
+  }
+  .admiral-laptop-ai-bar input {
+    flex: 1 1 260px;
+    background: #080b12;
+    color: #fff;
+    border: 1px solid #351420;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+</style>
+<script id="admiralLaptop7ModelsJs">
+(function () {
+  const ENDPOINT_KEY = "admiral_laptop_ai_endpoint_v1";
+  const SLASH = String.fromCharCode(47);
+
+  function stripTrailingSlashes(u) {
+    let s = String(u || "").trim();
+    while (s.endsWith(SLASH)) s = s.slice(0, -1);
+    return s;
+  }
+
+  function scrubLlama(str) {
+    return String(str || "")
+      .replace(/llama3\.2(?::latest)?/gi, "marauder-core:latest")
+      .replace(/\bllama[a-z0-9._:-]*/gi, "marauder-ai");
+  }
+
+  function getSavedEndpoint() {
+    try {
+      return localStorage.getItem(ENDPOINT_KEY) || ("http:" + SLASH + SLASH + "127.0.0.1:11434");
+    } catch (_) {
+      return "http:" + SLASH + SLASH + "127.0.0.1:11434";
+    }
+  }
+
+  function setSavedEndpoint(url) {
+    try { localStorage.setItem(ENDPOINT_KEY, url); } catch (_) {}
+  }
+
+  function findTerminalBox() {
+    const boxes = Array.from(document.querySelectorAll("div, section, dialog, .modal-card, .panel"));
+    for (const el of boxes) {
+      const txt = el.textContent || "";
+      if (txt.includes("MARAUDER-AI TERMINAL") && el.querySelector("textarea, input[type=text]")) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function renameModelButtonsAndText() {
+    const term = findTerminalBox();
+    if (!term) return;
+    Array.from(term.querySelectorAll("button")).forEach((b) => {
+      const t = (b.textContent || "").trim();
+      if (/llama/i.test(t)) b.textContent = scrubLlama(t);
+    });
+    if (!document.getElementById("admiralLaptopEndpointInput")) {
+      const bar = document.createElement("div");
+      bar.className = "admiral-laptop-ai-bar";
+      bar.innerHTML = [
+        "<input type=\"text\" id=\"admiralLaptopEndpointInput\" placeholder=\"URL kam laptopa / Ollama (napr. http://127.0.0.1:11434)\" />",
+        "<button type=\"button\" class=\"btn\" id=\"admiralSaveEndpointBtn\">ZAPAZI LAPTOP AI</button>"
+      ].join("");
+      const inp = term.querySelector("textarea, input[type=text]");
+      if (inp && inp.parentElement) inp.parentElement.insertAdjacentElement("beforebegin", bar);
+      else term.appendChild(bar);
+      const field = document.getElementById("admiralLaptopEndpointInput");
+      if (field) field.value = getSavedEndpoint();
+    }
+    const walker = document.createTreeWalker(term, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && /llama/i.test(node.nodeValue)) {
+        node.nodeValue = scrubLlama(node.nodeValue);
+      }
+    }
+  }
+
+  function getActiveModelName() {
+    const term = findTerminalBox();
+    if (!term) return "marauder-core:latest";
+    const active = term.querySelector("button.active, button[aria-pressed=\"true\"], .model-btn.active");
+    if (active && active.textContent) return scrubLlama(active.textContent.trim());
+    const firstModel = Array.from(term.querySelectorAll("button")).find((b) =>
+      /(marauder|code-forge|btc-expert|kraken|dark-mega|aku)/i.test(b.textContent || "")
+    );
+    return firstModel ? scrubLlama(firstModel.textContent.trim()) : "marauder-core:latest";
+  }
+
+  async function askLaptopOrServer(promptText, modelName) {
+    const cleanModel = scrubLlama(modelName || "marauder-core:latest");
+    const rawUrl = ((document.getElementById("admiralLaptopEndpointInput") || {}).value || getSavedEndpoint());
+    const customUrl = stripTrailingSlashes(rawUrl);
+    if (customUrl) {
+      try {
+        const r1 = await fetch(customUrl + SLASH + "api" + SLASH + "generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model: cleanModel, prompt: promptText, stream: false })
+        });
+        if (r1.ok) {
+          const j1 = await r1.json();
+          if (j1 && (j1.response || j1.message || j1.output)) {
+            return scrubLlama(j1.response || j1.message || j1.output);
+          }
+        }
+      } catch (_) {}
+    }
+    try {
+      const r2 = await fetch(SLASH + "api" + SLASH + "marauder" + SLASH + "chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model: cleanModel, prompt: promptText, laptopEndpoint: customUrl })
+      });
+      if (r2.ok) {
+        const j2 = await r2.json();
+        if (j2 && j2.reply) return scrubLlama(j2.reply);
+      }
+    } catch (_) {}
+    return "[" + cleanModel + " • LAPTOP NODE] Nyama vruzka s " + (customUrl || "lokalniya AI") + ".";
+  }
+
+  document.addEventListener("click", async (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+    if (btn.id === "admiralSaveEndpointBtn") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      const val = ((document.getElementById("admiralLaptopEndpointInput") || {}).value || "").trim();
+      setSavedEndpoint(val);
+      if (typeof toast === "function") toast("LAPTOP AI ENDPOINT E ZAPAZEN.");
+      return;
+    }
+    const txt = (btn.textContent || "").trim().toUpperCase();
+    const term = findTerminalBox();
+    if (term && term.contains(btn) && (txt.includes("IZPRATI") || txt.includes("SEND") || txt.includes("IZPULNI"))) {
+      const inputEl = term.querySelector("#marauderPromptInput, #aiPromptInput, textarea, input[type=text]:not(#admiralLaptopEndpointInput)");
+      const promptVal = inputEl ? String(inputEl.value || "").trim() : "";
+      if (!promptVal) return;
+      const modelName = getActiveModelName();
+      setTimeout(async () => {
+        const replyText = await askLaptopOrServer(promptVal, modelName);
+        const outBox = term.querySelector("#marauderOutput, #aiTerminalOutput, pre, .terminal-output, .chat-log") || term;
+        const line = document.createElement("div");
+        line.style.marginTop = "6px";
+        line.style.color = "#ff5c72";
+        line.textContent = "[" + modelName + " • LAPTOP] " + replyText;
+        outBox.appendChild(line);
+        renameModelButtonsAndText();
+      }, 80);
+    }
+  }, true);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      renameModelButtonsAndText();
+      setInterval(renameModelButtonsAndText, 900);
+    });
+  } else {
+    renameModelButtonsAndText();
+    setInterval(renameModelButtonsAndText, 900);
+  }
+})();
+</script>
+<script id="admiralFixBtn43Js">
+(function () {
+  const models = [
+    "marauder-core:latest",
+    "code-forge:latest",
+    "btc-expert:latest",
+    "kraken-x9:latest",
+    "dark-mega:latest",
+    "marauder-coder:latest",
+    "aku-v4.2:latest",
+    "marauder-llm:latest"
+  ];
+  const targetToken = "$" + "{m}";
+  function fixDollarMButtons() {
+    let idx = 0;
+    document.querySelectorAll("button").forEach((b) => {
+      const t = (b.textContent || "").trim();
+      if (t === targetToken) {
+        b.textContent = models[idx % models.length];
+        idx++;
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => { fixDollarMButtons(); setInterval(fixDollarMButtons, 800); });
+  } else {
+    fixDollarMButtons();
+    setInterval(fixDollarMButtons, 800);
+  }
+})();
+</script>
+<style id="admiralSiteBgLayerCss">
+  #admiralSiteBgLayer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  #admiralSiteBgLayer.active {
+    opacity: 0.34;
+  }
+  body > *:not(#admiralSiteBgLayer):not(script):not(style) {
+    position: relative;
+    z-index: 1;
+  }
+  .admiral-site-bg-controls {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 6px 8px 0;
+  }
+</style>
+<script id="admiralSiteBgFromBottomJs">
+(function () {
+  const SITE_BG_KEY = "admiral_site_bg_from_bottom_v1";
+
+  function compressToDataUrl(dataUrl, maxW, maxH) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.naturalWidth || img.width || 1280;
+        let h = img.naturalHeight || img.height || 720;
+        const scale = Math.min(1, maxW / w, maxH / h);
+        w = Math.max(1, Math.round(w * scale));
+        h = Math.max(1, Math.round(h * scale));
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d");
+        if (!ctx) return resolve(dataUrl);
+        ctx.drawImage(img, 0, 0, w, h);
+        let q = 0.72;
+        let out = c.toDataURL("image/jpeg", q);
+        while (out.length > 220000 && q > 0.35) {
+          q -= 0.1;
+          out = c.toDataURL("image/jpeg", q);
+        }
+        resolve(out);
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
+  }
+
+  function ensureBgLayer() {
+    let layer = document.getElementById("admiralSiteBgLayer");
+    if (!layer) {
+      layer = document.createElement("div");
+      layer.id = "admiralSiteBgLayer";
+      document.body.insertBefore(layer, document.body.firstChild);
+    }
+    return layer;
+  }
+
+  function applySavedSiteBg() {
+    const layer = ensureBgLayer();
+    let saved = "";
+    try { saved = localStorage.getItem(SITE_BG_KEY) || ""; } catch (_) {}
+    if (!saved && window.__admiralSiteBgImg) saved = window.__admiralSiteBgImg;
+    if (saved && saved.length > 15) {
+      layer.style.backgroundImage = "url(\"" + saved.replace(/"/g, "%22") + "\")";
+      layer.classList.add("active");
+    } else {
+      layer.style.backgroundImage = "none";
+      layer.classList.remove("active");
+    }
+  }
+
+  function saveSiteBg(dataUrl) {
+    window.__admiralSiteBgImg = dataUrl || "";
+    try {
+      if (dataUrl) localStorage.setItem(SITE_BG_KEY, dataUrl);
+      else localStorage.removeItem(SITE_BG_KEY);
+    } catch (_) {}
+    applySavedSiteBg();
+  }
+
+  function findAdminHost() {
+    const all = Array.from(document.querySelectorAll("div, section"));
+    for (const el of all) {
+      const txt = el.textContent || "";
+      if (txt.includes("FULL ADMIN PANEL") && el.querySelector("button")) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function ensureAdminBgButtons() {
+    if (document.getElementById("admiralSiteBgFromBottomBtn")) return;
+    const host = findAdminHost();
+    if (!host) return;
+
+    const wrap = document.createElement("div");
+    wrap.className = "admiral-site-bg-controls";
+    wrap.innerHTML = [
+      "<input type=\"file\" id=\"admiralSiteBgFileInput\" accept=\"image/*\" style=\"display:none\" />",
+      "<button type=\"button\" class=\"btn\" id=\"admiralSiteBgFromBottomBtn\">KACHI ZADEN FON (DOLNA LENTA)</button>",
+      "<button type=\"button\" class=\"btn\" id=\"admiralClearSiteBgBtn\">IZCHISTI ZADEN FON</button>"
+    ].join("");
+
+    const saveBtn = Array.from(host.querySelectorAll("button")).find((b) =>
+      (b.textContent || "").toUpperCase().includes("ZAPAZI SNIMKITE")
+    );
+    if (saveBtn && saveBtn.parentElement) {
+      saveBtn.parentElement.insertAdjacentElement("afterend", wrap);
+    } else {
+      host.appendChild(wrap);
+    }
+  }
+
+  document.addEventListener("change", async (ev) => {
+    const inp = ev.target;
+    if (!inp || inp.id !== "admiralSiteBgFileInput") return;
+    const file = inp.files && inp.files[0];
+    if (!file) return;
+    const raw = await new Promise((res) => {
+      const fr = new FileReader();
+      fr.onload = () => res(String(fr.result || ""));
+      fr.onerror = () => res("");
+      fr.readAsDataURL(file);
+    });
+    const compressed = await compressToDataUrl(raw, 1600, 900);
+    saveSiteBg(compressed);
+    inp.value = "";
+    if (typeof toast === "function") toast("ZADNIYAT FON NA SAYTA E OBVEN.");
+  }, true);
+
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+    if (btn.id === "admiralSiteBgFromBottomBtn") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      const fi = document.getElementById("admiralSiteBgFileInput");
+      if (fi) fi.click();
+    } else if (btn.id === "admiralClearSiteBgBtn") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      saveSiteBg("");
+      if (typeof toast === "function") toast("ZADNIYAT FON E IZCHISTEN.");
+    }
+  }, true);
+
+  function bootSiteBg() {
+    ensureBgLayer();
+    applySavedSiteBg();
+    ensureAdminBgButtons();
+    setInterval(() => {
+      ensureAdminBgButtons();
+      applySavedSiteBg();
+    }, 900);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootSiteBg);
+  } else {
+    bootSiteBg();
+  }
+})();
+</script>
+<style id="admiralVideoPreviewCss">
+  .admiral-video-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 8px 0;
+    padding: 8px;
+    border: 1px solid #351420;
+    border-radius: 6px;
+    background: rgba(8, 11, 18, 0.85);
+  }
+  .admiral-video-box video {
+    width: 100%;
+    max-height: 260px;
+    border-radius: 6px;
+    background: #000;
+  }
+  .admiral-video-meta {
+    font-size: 12px;
+    color: #d6d9e0;
+  }
+</style>
+<script id="admiralVideoPreviewJs">
+(function () {
+  let currentObjectUrl = "";
+
+  function setVideoSrc(url, infoText) {
+    if (currentObjectUrl && currentObjectUrl !== url && currentObjectUrl.startsWith("blob:")) {
+      try { URL.revokeObjectURL(currentObjectUrl); } catch (_) {}
+    }
+    currentObjectUrl = url || "";
+    window.__admiralCurrentVideoUrl = currentObjectUrl;
+
+    document.querySelectorAll("video.admiral-video-player").forEach((vid) => {
+      if (currentObjectUrl) {
+        vid.src = currentObjectUrl;
+        vid.style.display = "block";
+      } else {
+        vid.removeAttribute("src");
+        vid.load();
+        vid.style.display = "none";
+      }
+    });
+
+    document.querySelectorAll(".admiral-video-meta").forEach((el) => {
+      el.textContent = infoText || (currentObjectUrl ? "Aktivno video v pametta (bez localStorage)." : "Nyama izbrano video.");
+    });
+  }
+
+  function createVideoBlock(prefix) {
+    const wrap = document.createElement("div");
+    wrap.className = "admiral-video-box";
+    wrap.setAttribute("data-video-host", prefix);
+    wrap.innerHTML = [
+      "<div style=\"display:flex;flex-wrap:wrap;gap:8px;align-items:center;\">",
+      "  <input type=\"file\" id=\"" + prefix + "VideoInput\" accept=\"video/mp4,video/webm,video/ogg,video/*\" style=\"display:none\" />",
+      "  <button type=\"button\" class=\"btn\" id=\"" + prefix + "VideoBtn\">KACHI / PREGLEDAI VIDEO</button>",
+      "  <button type=\"button\" class=\"btn\" id=\"" + prefix + "ClearVideoBtn\">MAHNI VIDEO</button>",
+      "</div>",
+      "<div class=\"admiral-video-meta\">Nyama izbrano video.</div>",
+      "<video class=\"admiral-video-player\" controls playsinline style=\"display:none\"></video>"
+    ].join("");
+    return wrap;
+  }
+
+  function findSectionByKeyword(keyword) {
+    const nodes = Array.from(document.querySelectorAll("section, div"));
+    for (const el of nodes) {
+      const txt = el.textContent || "";
+      if (txt.includes(keyword) && el.querySelector("button")) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function mountVideoControls() {
+    if (!document.getElementById("admiralAdminVideoBtn")) {
+      const adminHost = findSectionByKeyword("FULL ADMIN PANEL");
+      if (adminHost) {
+        adminHost.appendChild(createVideoBlock("admiralAdmin"));
+      }
+    }
+    if (!document.getElementById("admiralMarketVideoBtn")) {
+      const marketHost = document.getElementById("admiralMarketplaceSection") || findSectionByKeyword("MARKETPLACE");
+      if (marketHost) {
+        marketHost.appendChild(createVideoBlock("admiralMarket"));
+      }
+    }
+    if (currentObjectUrl) {
+      setVideoSrc(currentObjectUrl, "Aktivno video v pametta (bez localStorage).");
+    }
+  }
+
+  document.addEventListener("change", (ev) => {
+    const inp = ev.target;
+    if (!inp || !inp.id) return;
+    if (inp.id === "admiralAdminVideoInput" || inp.id === "admiralMarketVideoInput") {
+      const file = inp.files && inp.files[0];
+      if (!file) return;
+      const blobUrl = URL.createObjectURL(file);
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
+      setVideoSrc(blobUrl, "Video: " + file.name + " (" + mb + " MB, samo v pametta)");
+      inp.value = "";
+      if (typeof toast === "function") toast("VIDEOTO E ZAREDENO ZA PREGLED.");
+    }
+  }, true);
+
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn || !btn.id) return;
+    if (btn.id === "admiralAdminVideoBtn") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      const fi = document.getElementById("admiralAdminVideoInput");
+      if (fi) fi.click();
+    } else if (btn.id === "admiralMarketVideoBtn") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      const fi = document.getElementById("admiralMarketVideoInput");
+      if (fi) fi.click();
+    } else if (btn.id === "admiralAdminClearVideoBtn" || btn.id === "admiralMarketClearVideoBtn") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      setVideoSrc("", "Nyama izbrano video.");
+      if (typeof toast === "function") toast("VIDEOTO E PREMAHNATO.");
+    }
+  }, true);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      mountVideoControls();
+      setInterval(mountVideoControls, 1000);
+    });
+  } else {
+    mountVideoControls();
+    setInterval(mountVideoControls, 1000);
+  }
+})();
+</script>
+<script id="admiralWireUploadVideoJs">
+(function () {
+  const MAX_CLIENT_VIDEO_BYTES = 25 * 1024 * 1024;
+  const SLASH = String.fromCharCode(47);
+  let activeBlobUrl = "";
+  let lastServerUrl = "";
+
+  function syncVideoPlayers(srcUrl, statusText) {
+    document.querySelectorAll("video.admiral-video-player").forEach((vid) => {
+      if (srcUrl) {
+        vid.src = srcUrl;
+        vid.style.display = "block";
+      } else {
+        vid.removeAttribute("src");
+        vid.load();
+        vid.style.display = "none";
+      }
+    });
+    if (typeof statusText === "string") {
+      document.querySelectorAll(".admiral-video-meta").forEach((el) => {
+        el.textContent = statusText;
+      });
+    }
+  }
+
+  function syncReturnedUrlInputs(urlVal) {
+    lastServerUrl = urlVal || "";
+    document.querySelectorAll("input.admiral-video-server-url").forEach((inp) => {
+      inp.value = lastServerUrl;
+    });
+  }
+
+  function enhanceVideoBoxes() {
+    document.querySelectorAll(".admiral-video-box").forEach((box, idx) => {
+      if (box.querySelector(".admiral-video-server-url")) return;
+      const row = document.createElement("div");
+      row.style.display = "flex";
+      row.style.flexWrap = "wrap";
+      row.style.gap = "6px";
+      row.style.alignItems = "center";
+
+      const urlInp = document.createElement("input");
+      urlInp.type = "text";
+      urlInp.readOnly = true;
+      urlInp.className = "admiral-video-server-url";
+      urlInp.id = "admiralVideoServerUrl_" + idx;
+      urlInp.placeholder = "Varnat URL ot /api/upload-video";
+      urlInp.style.flex = "1 1 220px";
+      urlInp.style.minWidth = "180px";
+      urlInp.value = lastServerUrl;
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "btn admiral-copy-video-url-btn";
+      copyBtn.textContent = "KOPIRAY URL";
+
+      row.appendChild(urlInp);
+      row.appendChild(copyBtn);
+      const player = box.querySelector("video.admiral-video-player");
+      if (player) box.insertBefore(row, player);
+      else box.appendChild(row);
+    });
+  }
+
+  async function uploadVideoToServer(fileObj) {
+    if (!fileObj) return;
+    if (fileObj.size > MAX_CLIENT_VIDEO_BYTES) {
+      const msg = "Failat nadvishava limita ot 25 MB.";
+      syncVideoPlayers(activeBlobUrl, msg);
+      if (typeof toast === "function") toast(msg);
+      return;
+    }
+
+    if (activeBlobUrl && activeBlobUrl.startsWith("blob:")) {
+      try { URL.revokeObjectURL(activeBlobUrl); } catch (_) {}
+    }
+    activeBlobUrl = URL.createObjectURL(fileObj);
+    const mb = (fileObj.size / (1024 * 1024)).toFixed(2);
+    syncVideoPlayers(activeBlobUrl, "Kachva kam /api/upload-video: " + fileObj.name + " (" + mb + " MB)...");
+
+    try {
+      const buf = await fileObj.arrayBuffer();
+      const endpoint = SLASH + "api" + SLASH + "upload-video";
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": fileObj.type || "application/octet-stream",
+          "x-video-mime": fileObj.type || "",
+          "x-video-filename": fileObj.name || "clip.mp4"
+        },
+        body: buf
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data && data.ok && data.url) {
+        const fullUrl = window.location.origin + data.url;
+        syncReturnedUrlInputs(data.url);
+        syncVideoPlayers(data.url, "Kacheno: " + data.url + " (" + (data.sizeMB || mb) + " MB)");
+        if (typeof toast === "function") toast("VIDEO URL: " + fullUrl);
+      } else {
+        const errMsg = (data && data.error) ? data.error : ("Greshka pri kachvane (HTTP " + res.status + ").");
+        syncVideoPlayers(activeBlobUrl, errMsg);
+        if (typeof toast === "function") toast(errMsg);
+      }
+    } catch (_) {
+      syncVideoPlayers(activeBlobUrl, "Nyama vruzka kam /api/upload-video (lokalen pregled aktivny)." );
+      if (typeof toast === "function") toast("LOKALEN PREGLED AKTIVEN (NYAMA VRUZKA KAM SURVURA).");
+    }
+  }
+
+  document.addEventListener("change", async (ev) => {
+    const inp = ev.target;
+    if (!inp || !inp.id) return;
+    if (inp.id === "admiralAdminVideoInput" || inp.id === "admiralMarketVideoInput") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      const f = inp.files && inp.files[0];
+      inp.value = "";
+      if (f) await uploadVideoToServer(f);
+    }
+  }, true);
+
+  document.addEventListener("click", async (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+    if (btn.classList.contains("admiral-copy-video-url-btn")) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      const box = btn.closest(".admiral-video-box");
+      const inp = box ? box.querySelector("input.admiral-video-server-url") : null;
+      const val = inp ? inp.value.trim() : lastServerUrl;
+      if (!val) return;
+      const toCopy = val.startsWith("http") ? val : (window.location.origin + val);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(toCopy);
+        }
+      } catch (_) {}
+      if (typeof toast === "function") toast("KOPIRAN URL: " + toCopy);
+    } else if (btn.id === "admiralAdminClearVideoBtn" || btn.id === "admiralMarketClearVideoBtn") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      if (activeBlobUrl && activeBlobUrl.startsWith("blob:")) {
+        try { URL.revokeObjectURL(activeBlobUrl); } catch (_) {}
+      }
+      activeBlobUrl = "";
+      syncReturnedUrlInputs("");
+      syncVideoPlayers("", "Nyama izbrano video.");
+    }
+  }, true);
+
+  function initWire() {
+    enhanceVideoBoxes();
+    setInterval(enhanceVideoBoxes, 1000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initWire);
+  } else {
+    initWire();
+  }
+})();
+</script>
+<script id="admiralPersistListingsAndVideosJs">
+(function () {
+  const MARKET_KEY = "admiral_marketplace_listings_v1";
+  const VIDEO_META_KEY = "admiral_last_video_meta_v1";
+  const DB_NAME = "admiral_video_db_v1";
+  const STORE_NAME = "videos";
+  const SLASH = String.fromCharCode(47);
+
+  function openVideoDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+      const req = window.indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: "id" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveVideoBlobToIdb(blob, name) {
+    try {
+      const db = await openVideoDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put({ id: "latest", blob, name: name || "video.mp4", savedAt: Date.now() });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (_) {}
+  }
+
+  async function loadVideoBlobFromIdb() {
+    try {
+      const db = await openVideoDb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get("latest");
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function clearVideoBlobFromIdb() {
+    try {
+      const db = await openVideoDb();
+      await new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete("latest");
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    } catch (_) {}
+  }
+
+  function readLocalListings() {
+    try {
+      const raw = localStorage.getItem(MARKET_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function writeLocalListings(list) {
+    try {
+      localStorage.setItem(MARKET_KEY, JSON.stringify(list || []));
+    } catch (_) {}
+  }
+
+  async function syncStateToServer(listings, videoMeta) {
+    try {
+      await fetch(SLASH + "api" + SLASH + "state", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          state: {
+            marketplace: listings || readLocalListings(),
+            videos: videoMeta ? [videoMeta] : []
+          }
+        })
+      });
+    } catch (_) {}
+  }
+
+  function getActiveVideoUrl() {
+    const inp = document.querySelector("input.admiral-video-server-url");
+    if (inp && inp.value.trim()) return inp.value.trim();
+    try {
+      const metaRaw = localStorage.getItem(VIDEO_META_KEY);
+      if (metaRaw) {
+        const meta = JSON.parse(metaRaw);
+        if (meta && meta.url) return meta.url;
+      }
+    } catch (_) {}
+    return window.__admiralCurrentVideoUrl || "";
+  }
+
+  function renderPersistedListingsBox() {
+    const host = document.getElementById("admiralMarketplaceSection") || document.body;
+    let box = document.getElementById("admiralPersistedListingsBox");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "admiralPersistedListingsBox";
+      box.style.marginTop = "12px";
+      box.style.padding = "10px";
+      box.style.border = "1px solid #351420";
+      box.style.borderRadius = "6px";
+      box.style.background = "rgba(10, 13, 22, 0.85)";
+      host.appendChild(box);
+    }
+    const items = readLocalListings();
+    if (!items.length) {
+      box.innerHTML = "<div style=\"font-size:12px;color:#b8c0d0;\">Zapazeni obyavi v Marketplace: nyama dobaveni novi obyavi oshte.</div>";
+      return;
+    }
+    box.innerHTML = "<div style=\"font-weight:bold;margin-bottom:8px;color:#ff5c72;\">ZAPAZENI OBYAVI V MARKETPLACE (" + items.length + ")</div>" +
+      items.map((it, i) => {
+        const safeTitle = String(it.title || "Obyava").replace(/[<>&]/g, "");
+        const safePrice = String(it.price || "").replace(/[<>&]/g, "");
+        const safeDesc = String(it.desc || "").replace(/[<>&]/g, "");
+        const safeVid = String(it.videoUrl || "").replace(/["'<>]/g, "");
+        const vidHtml = safeVid ? ("<video src=\"" + safeVid + "\" controls style=\"width:100%;max-height:220px;margin-top:6px;border-radius:6px;background:#000;\"></video>") : "";
+        return "<div style=\"padding:8px;margin-bottom:8px;border:1px solid #23293a;border-radius:6px;\">" +
+          "<div><strong>" + safeTitle + "</strong>" + (safePrice ? " — <span>" + safePrice + "</span>" : "") + "</div>" +
+          (safeDesc ? "<div style=\"font-size:12px;color:#d6d9e0;margin-top:4px;\">" + safeDesc + "</div>" : "") +
+          vidHtml +
+          "<button type=\"button\" class=\"btn admiral-del-listing-btn\" data-idx=\"" + i + "\" style=\"margin-top:6px;\">IZTRIY OBYAVATA</button>" +
+          "</div>";
+      }).join("");
+  }
+
+  function captureListingFromMarketForm(btn) {
+    const container = btn.closest("form, section, div, .modal-card") || document.body;
+    const inputs = Array.from(container.querySelectorAll("input[type=text], input[type=number], textarea")).filter((el) =>
+      !el.classList.contains("admiral-video-server-url") && el.offsetParent !== null
+    );
+    const title = (inputs[0] && inputs[0].value || "").trim();
+    const price = (inputs[1] && inputs[1].value || "").trim();
+    const desc = (inputs[2] && inputs[2].value || "").trim();
+    const videoUrl = getActiveVideoUrl();
+    if (!title && !desc && !videoUrl) return;
+    const next = readLocalListings();
+    next.unshift({
+      id: "lst_" + Date.now(),
+      title: title || "Nova obyava",
+      price,
+      desc,
+      videoUrl,
+      createdAt: new Date().toISOString()
+    });
+    writeLocalListings(next);
+    renderPersistedListingsBox();
+    syncStateToServer(next);
+    if (typeof toast === "function") toast("OBYAVATA I VIDEOTO SA ZAPAZENI.");
+  }
+
+  document.addEventListener("change", async (ev) => {
+    const inp = ev.target;
+    if (!inp || !inp.id) return;
+    if (inp.id === "admiralAdminVideoInput" || inp.id === "admiralMarketVideoInput") {
+      const f = inp.files && inp.files[0];
+      if (f) {
+        await saveVideoBlobToIdb(f, f.name);
+        try { localStorage.setItem(VIDEO_META_KEY, JSON.stringify({ name: f.name, size: f.size, savedAt: Date.now() })); } catch (_) {}
+      }
+    }
+  }, true);
+
+  document.addEventListener("click", async (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim().toUpperCase();
+    if (txt.includes("PUBLIKUVAY V MARKETPLACE")) {
+      setTimeout(() => captureListingFromMarketForm(btn), 60);
+    } else if (btn.classList.contains("admiral-del-listing-btn")) {
+      const idx = Number(btn.getAttribute("data-idx"));
+      const arr = readLocalListings();
+      if (!Number.isNaN(idx) && idx >= 0 && idx < arr.length) {
+        arr.splice(idx, 1);
+        writeLocalListings(arr);
+        renderPersistedListingsBox();
+        syncStateToServer(arr);
+      }
+    } else if (btn.id === "admiralAdminClearVideoBtn" || btn.id === "admiralMarketClearVideoBtn") {
+      await clearVideoBlobFromIdb();
+      try { localStorage.removeItem(VIDEO_META_KEY); } catch (_) {}
+    }
+  }, true);
+
+  async function restorePersistedState() {
+    try {
+      const r = await fetch(SLASH + "api" + SLASH + "state");
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.ok && j.state && Array.isArray(j.state.marketplace) && j.state.marketplace.length) {
+          const localArr = readLocalListings();
+          if (!localArr.length) writeLocalListings(j.state.marketplace);
+        }
+      }
+    } catch (_) {}
+    renderPersistedListingsBox();
+
+    const rec = await loadVideoBlobFromIdb();
+    if (rec && rec.blob) {
+      const url = URL.createObjectURL(rec.blob);
+      window.__admiralCurrentVideoUrl = url;
+      document.querySelectorAll("video.admiral-video-player").forEach((vid) => {
+        vid.src = url;
+        vid.style.display = "block";
+      });
+      document.querySelectorAll(".admiral-video-meta").forEach((el) => {
+        el.textContent = "Vazstanoveno video ot IndexedDB: " + (rec.name || "video");
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      restorePersistedState();
+      setInterval(renderPersistedListingsBox, 1500);
+    });
+  } else {
+    restorePersistedState();
+    setInterval(renderPersistedListingsBox, 1500);
+  }
+})();
+</script>
+<script id="admiralMarketplaceJsonBackupJs">
+(function () {
+  const MARKET_KEY = "admiral_marketplace_listings_v1";
+  const SLASH = String.fromCharCode(47);
+
+  function getListings() {
+    try {
+      const raw = localStorage.getItem(MARKET_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveListings(list) {
+    const safe = Array.isArray(list) ? list : [];
+    try {
+      localStorage.setItem(MARKET_KEY, JSON.stringify(safe));
+    } catch (_) {}
+    fetch(SLASH + "api" + SLASH + "state", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ state: { marketplace: safe } })
+    }).catch(() => {});
+  }
+
+  function exportListingsJson() {
+    const items = getListings();
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      count: items.length,
+      marketplace: items
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const datePart = new Date().toISOString().slice(0, 10);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "marketplace-backup-" + datePart + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (typeof toast === "function") toast("EKSPORTIRANI OBYAVI: " + items.length);
+  }
+
+  function extractImportedArray(data) {
+    if (Array.isArray(data)) return data;
+    if (data && Array.isArray(data.marketplace)) return data.marketplace;
+    if (data && data.state && Array.isArray(data.state.marketplace)) return data.state.marketplace;
+    return null;
+  }
+
+  function mergeListings(existing, incoming) {
+    const map = new Map();
+    existing.forEach((item, idx) => {
+      const key = item && item.id ? String(item.id) : ("ex_" + idx + "_" + (item && item.title || ""));
+      map.set(key, item);
+    });
+    incoming.forEach((item, idx) => {
+      if (!item || typeof item !== "object") return;
+      const normalized = {
+        id: item.id ? String(item.id) : ("imp_" + Date.now() + "_" + idx),
+        title: String(item.title || "Importirana obyava"),
+        price: String(item.price || ""),
+        desc: String(item.desc || ""),
+        videoUrl: String(item.videoUrl || ""),
+        createdAt: item.createdAt || new Date().toISOString()
+      };
+      map.set(normalized.id, normalized);
+    });
+    return Array.from(map.values());
+  }
+
+  function ensureJsonBackupButtons() {
+    if (document.getElementById("admiralExportMarketJsonBtn")) return;
+    const host = document.getElementById("admiralMarketplaceSection") || document.body;
+    if (!host) return;
+
+    const wrap = document.createElement("div");
+    wrap.id = "admiralMarketplaceJsonBackupBar";
+    wrap.style.display = "flex";
+    wrap.style.flexWrap = "wrap";
+    wrap.style.gap = "8px";
+    wrap.style.marginTop = "10px";
+    wrap.innerHTML = [
+      "<input type=\"file\" id=\"admiralImportMarketJsonInput\" accept=\"application/json,.json\" style=\"display:none\" />",
+      "<button type=\"button\" class=\"btn\" id=\"admiralExportMarketJsonBtn\">EKSPORTIRAY OBYAVI (JSON)</button>",
+      "<button type=\"button\" class=\"btn\" id=\"admiralImportMarketJsonBtn\">IMPORTIRAY OBYAVI (JSON)</button>"
+    ].join("");
+
+    const persistedBox = document.getElementById("admiralPersistedListingsBox");
+    if (persistedBox) {
+      persistedBox.insertAdjacentElement("beforebegin", wrap);
+    } else {
+      host.appendChild(wrap);
+    }
+  }
+
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn || !btn.id) return;
+    if (btn.id === "admiralExportMarketJsonBtn") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      exportListingsJson();
+    } else if (btn.id === "admiralImportMarketJsonBtn") {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      const fi = document.getElementById("admiralImportMarketJsonInput");
+      if (fi) fi.click();
+    }
+  }, true);
+
+  document.addEventListener("change", async (ev) => {
+    const inp = ev.target;
+    if (!inp || inp.id !== "admiralImportMarketJsonInput") return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    const file = inp.files && inp.files[0];
+    inp.value = "";
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const incoming = extractImportedArray(parsed);
+      if (!incoming) {
+        if (typeof toast === "function") toast("NEVALIDEN JSON FORMAT ZA OBYAVI.");
+        return;
+      }
+      const merged = mergeListings(getListings(), incoming);
+      saveListings(merged);
+      if (typeof toast === "function") toast("IMPORTIRANI OBYAVI: " + incoming.length);
+    } catch (_) {
+      if (typeof toast === "function") toast("GRESHKAPRI CHETENE NA JSON FAIL.");
+    }
+  }, true);
+
+  function initJsonBackup() {
+    ensureJsonBackupButtons();
+    setInterval(ensureJsonBackupButtons, 1200);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initJsonBackup);
+  } else {
+    initJsonBackup();
+  }
+})();
+</script>
+<!-- ADMIRAL_UNIVERSAL_BUTTON_FIX_START -->
+<script>
+(() => {
+  if (window.__admiralUniversalButtonsReady) return;
+  window.__admiralUniversalButtonsReady = true;
+
+  function safeToast(msg) {
+    if (typeof window.toast === "function") {
+      try { window.toast(msg); return; } catch (_) {}
+    }
+    let t = document.getElementById("admiralSafeToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "admiralSafeToast";
+      t.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483647;background:#140608;color:#fff;border:1px solid #ff2a4b;padding:10px 14px;border-radius:8px;font-family:monospace;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.65);max-width:340px;transition:opacity .25s ease;";
+      document.body.appendChild(t);
+    }
+    t.textContent = String(msg || "");
+    t.style.opacity = "1";
+    clearTimeout(t._hideTimer);
+    t._hideTimer = setTimeout(() => { t.style.opacity = "0"; }, 2800);
+  }
+  window.toast = window.toast || safeToast;
+
+  function openModalById(id) {
+    if (!id) return false;
+    if (typeof window.setModal === "function") {
+      try { window.setModal(id, true); } catch (_) {}
+    }
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add("open", "active", "show");
+      if (getComputedStyle(el).display === "none") {
+        el.dataset.admiralPrevDisplay = el.style.display || "";
+        el.style.display = "flex";
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function closeModalById(id) {
+    if (typeof window.setModal === "function") {
+      try { window.setModal(id, false); } catch (_) {}
+    }
+    const targets = id ? [document.getElementById(id)].filter(Boolean) : [...document.querySelectorAll(".modal-bg.open, .modal.open, .modal.show")];
+    targets.forEach((el) => {
+      el.classList.remove("open", "active", "show");
+      if ("admiralPrevDisplay" in el.dataset) {
+        el.style.display = el.dataset.admiralPrevDisplay;
+        delete el.dataset.admiralPrevDisplay;
+      }
+    });
+  }
+
+  // Izchistva sluchaino blokirashi bez-klasovi pulnoekranni layer-ove bez pointer-events
+  function unstickInvisibleOverlays() {
+    document.querySelectorAll("div, section").forEach((el) => {
+      if (el.id === "admiralSafeToast" || el.closest("[data-open-modal], [data-close-modal], .modal-bg, .modal")) return;
+      const cs = getComputedStyle(el);
+      const isFullScreen = (cs.position === "fixed" || cs.position === "absolute") &&
+        parseFloat(cs.width) >= window.innerWidth * 0.9 &&
+        parseFloat(cs.height) >= window.innerHeight * 0.9;
+      const isHiddenOrTransparent = cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0;
+      if (isFullScreen && isHiddenOrTransparent && cs.pointerEvents !== "none") {
+        el.style.pointerEvents = "none";
+      }
+    });
+  }
+
+  window.addEventListener("error", (ev) => {
+    console.warn("[ADMIRAL CATCH ERROR]:", ev.message || ev.error);
+  });
+
+  document.addEventListener("click", (ev) => {
+    const target = ev.target && ev.target.closest ? ev.target.closest("button, [role='button'], a[data-open-modal], [data-open-modal], [data-close-modal]") : null;
+    if (!target) return;
+
+    const openId = target.getAttribute("data-open-modal");
+    if (openId) {
+      ev.preventDefault();
+      if (!openModalById(openId)) {
+        safeToast("Modul: " + openId);
+      }
+      return;
+    }
+
+    const closeId = target.getAttribute("data-close-modal");
+    if (target.hasAttribute("data-close-modal") || target.classList.contains("close-x")) {
+      ev.preventDefault();
+      closeModalById(closeId);
+      return;
+    }
+
+    if (target.id === "callBotBtn") {
+      safeToast("Botut e aktiviran.");
+      return;
+    }
+    if (target.id === "openAdminGroupChatBtn") {
+      openModalById("forumModal");
+      return;
+    }
+    if (target.id === "openDarenieBtn") {
+      const pSel = document.getElementById("payPlanSelect");
+      const pAmt = document.getElementById("payAmountInput");
+      if (pSel) pSel.value = "DARENIE KUM BWG4AH3MMH8T6";
+      if (pAmt) pAmt.value = "100.00 EUR";
+      openModalById("plansModal");
+      return;
+    }
+    if (target.id === "triggerAutoPayoutBtn") {
+      safeToast("Zaiavkata za izplashtane e izpratena.");
+      return;
+    }
+  }, false);
+
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") closeModalById(null);
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", unstickInvisibleOverlays);
+  } else {
+    unstickInvisibleOverlays();
+  }
+})();
+</script>
+<!-- ADMIRAL_UNIVERSAL_BUTTON_FIX_END -->
+</body>
+</html>

@@ -1,0 +1,78 @@
+#dwa-permanent-videos {
+  max-width: 1320px;
+  margin: 28px auto 52px;
+  padding: 0 14px;
+  color: #f5e9ff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.dwa-pv-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  padding: 11px 16px;
+  background: linear-gradient(90deg, rgba(255, 23, 68, 0.08), rgba(255, 23, 68, 0.36), rgba(168, 85, 247, 0.36), rgba(255, 23, 68, 0.08));
+  border-top: 2px solid #ff1744;
+  border-bottom: 2px solid #a855f7;
+  box-shadow: 0 0 24px rgba(255, 23, 68, 0.32);
+  color: #ff758f;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.dwa-pv-banner::before,
+.dwa-pv-banner::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff1744, #d946ef);
+}
+
+.dwa-pv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 22px;
+}
+
+.dwa-pv-card {
+  background: linear-gradient(160deg, rgba(22, 7, 30, 0.94), rgba(7, 4, 12, 0.98));
+  border: 1.5px solid rgba(255, 23, 68, 0.7);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 26px rgba(255, 23, 68, 0.24), 0 0 36px rgba(168, 85, 247, 0.14);
+}
+
+.dwa-pv-card video {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  display: block;
+  background: #040208;
+}
+
+.dwa-pv-info {
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 23, 68, 0.35);
+}
+
+.dwa-pv-tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff1744, #9333ea);
+}
+
+.dwa-pv-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #f3e8ff;
+}

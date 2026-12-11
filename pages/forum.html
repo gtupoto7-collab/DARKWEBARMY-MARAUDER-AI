@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARAUDER FORUM</title>
+
+<style>
+body{
+background:#070b14;
+color:white;
+font-family:Segoe UI,sans-serif;
+margin:0;
+}
+
+header{
+background:#121826;
+padding:20px;
+border-bottom:2px solid #ff1736;
+}
+
+h1{
+margin:0;
+color:#ff1736;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.post{
+background:#111827;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px;
+border:1px solid #222;
+}
+
+textarea,input{
+width:100%;
+background:#0b1220;
+color:white;
+padding:10px;
+border:1px solid #333;
+border-radius:8px;
+margin-bottom:10px;
+}
+
+button{
+background:#ff1736;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MARAUDER FORUM</h1>
+</header>
+
+<div class="container">
+
+<h2>Нова тема</h2>
+
+<input id="title" placeholder="Заглавие">
+
+<textarea id="content" rows="5"
+placeholder="Напиши темата"></textarea>
+
+<button onclick="addPost()">Публикувай</button>
+
+<hr>
+
+<div id="forum"></div>
+
+</div>
+
+<script>
+
+async function loadForum(){
+
+const r=await fetch('/api/forum');
+const data=await r.json();
+
+const box=document.getElementById('forum');
+
+box.innerHTML=data.map(x=>`
+<div class="post">
+<h3>${x.title||''}</h3>
+<p>${x.content||''}</p>
+</div>
+`).join('');
+
+}
+
+async function addPost(){
+
+const title=document.getElementById('title').value;
+const content=document.getElementById('content').value;
+
+await fetch('/api/forum',{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify({
+title,
+content
+})
+});
+
+loadForum();
+
+}
+
+loadForum();
+
+</script>
+
+</body>
+</html>

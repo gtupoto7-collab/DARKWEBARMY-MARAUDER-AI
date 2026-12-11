@@ -1,0 +1,60 @@
+
+/* === LENTADARKWEBARMY FON V LENTATA === */
+.top-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/LENTADARKWEBARMY.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.banner-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 12, 0.65);
+  z-index: 1;
+}
+
+.top-banner > *:not(.banner-bg) {
+  position: relative;
+  z-index: 2;
+}
+
+/* === LENTADARKWEBARMY FON ZAD LENTATA === */
+.banner-selector {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.banner-selector .banner-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/ИМЕ_НА_ФАЙЛА.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.banner-selector .banner-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 12, 0.55);
+  z-index: 1;
+}
+
+.banner-selector > *:not(.banner-bg) {
+  position: relative;
+  z-index: 2;
+}

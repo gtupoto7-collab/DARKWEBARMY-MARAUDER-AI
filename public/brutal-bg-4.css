@@ -1,0 +1,40 @@
+#dwa-bg4-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, rgba(12, 4, 24, 0.22) 0%, rgba(18, 5, 32, 0.35) 55%, rgba(10, 3, 18, 0.45) 100%),
+    url("/bg-under-banners.jpg?v=4");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0.98;
+}
+
+/* Всичко над фона остава активно и неблокирано */
+body > *:not(#dwa-bg4-fixed) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Правим плътните черни фонове под горната лента полупрозрачни, за да изпъкне снимка 4 */
+#dwa-brutal-zone > div,
+#dwa-brutal-zone > section,
+#dwa-brutal-zone [class*="panel"],
+#dwa-brutal-zone [class*="card"],
+#dwa-brutal-zone [class*="box"],
+#dwa-brutal-zone [class*="section"] {
+  background-color: rgba(10, 4, 20, 0.34) !important;
+}
+
+#dwa-brutal-zone button,
+#dwa-brutal-zone a,
+#dwa-brutal-zone input,
+#dwa-brutal-zone select,
+#dwa-brutal-zone textarea,
+#dwa-brutal-zone video {
+  position: relative;
+  z-index: 4;
+  pointer-events: auto;
+}

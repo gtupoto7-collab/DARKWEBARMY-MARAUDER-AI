@@ -1,0 +1,139 @@
+/* Брутални анимации за горния червен банер (MARAUDER) и долния лилав банер (MARAUDER-AI) */
+@keyframes dwaRedSurge {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+    filter: contrast(1.08) saturate(1.25) brightness(1);
+    box-shadow: 0 0 22px rgba(255, 23, 68, 0.55), 0 0 46px rgba(220, 38, 38, 0.32);
+  }
+  25% {
+    transform: scale(1.008) translateY(-1px);
+    filter: contrast(1.18) saturate(1.42) brightness(1.09);
+    box-shadow: 0 0 32px rgba(255, 23, 68, 0.85), 0 0 65px rgba(255, 60, 0, 0.45);
+  }
+  50% {
+    transform: scale(1.004) translateX(1.5px);
+    filter: contrast(1.12) saturate(1.32) brightness(1.03);
+    box-shadow: 0 0 26px rgba(255, 23, 68, 0.68), 0 0 54px rgba(190, 24, 93, 0.38);
+  }
+  75% {
+    transform: scale(1.01) translateX(-1.5px);
+    filter: contrast(1.22) saturate(1.48) brightness(1.12);
+    box-shadow: 0 0 36px rgba(255, 23, 68, 0.92), 0 0 72px rgba(239, 68, 68, 0.5);
+  }
+}
+
+@keyframes dwaPurplePulse {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+    filter: contrast(1.08) saturate(1.25) brightness(1);
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.58), 0 0 48px rgba(109, 40, 217, 0.34);
+  }
+  30% {
+    transform: scale(1.009) translateX(-1.5px);
+    filter: contrast(1.18) saturate(1.44) brightness(1.1);
+    box-shadow: 0 0 34px rgba(192, 132, 252, 0.86), 0 0 68px rgba(147, 51, 234, 0.48);
+  }
+  65% {
+    transform: scale(1.006) translateX(1.5px);
+    filter: contrast(1.15) saturate(1.36) brightness(1.05);
+    box-shadow: 0 0 28px rgba(168, 85, 247, 0.72), 0 0 56px rgba(217, 70, 239, 0.4);
+  }
+}
+
+@keyframes dwaSweepBeam {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes dwaScanLines {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 24px;
+  }
+}
+
+.dwa-live-banner-red {
+  position: relative;
+  overflow: hidden !important;
+  border-radius: 10px;
+  animation: dwaRedSurge 2.8s ease-in-out infinite;
+  will-change: transform, filter, box-shadow;
+}
+
+.dwa-live-banner-purple {
+  position: relative;
+  overflow: hidden !important;
+  border-radius: 10px;
+  animation: dwaPurplePulse 3.2s ease-in-out infinite;
+  will-change: transform, filter, box-shadow;
+}
+
+.dwa-live-fx-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none !important;
+  z-index: 4;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  animation: dwaScanLines 1.4s linear infinite;
+}
+
+.dwa-live-fx-overlay::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 23, 68, 0.22),
+    transparent
+  );
+  animation: dwaSweepBeam 3.4s ease-in-out infinite;
+}
+
+.dwa-live-banner-purple .dwa-live-fx-overlay::after {
+  animation-delay: 1.5s;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(233, 213, 255, 0.26),
+    rgba(168, 85, 247, 0.24),
+    transparent
+  );
+}
+
+/* Гарантираме, че бутоните и менюто под банерите не се влияят */
+nav,
+header,
+button,
+a,
+input,
+select,
+textarea {
+  pointer-events: auto;
+}

@@ -1,0 +1,27 @@
+/* Zaden fon na otdelno otvaryashti se prozorci / modali / sektsii v tselia sayt */
+.dwa-modal-bg-target {
+  position: relative;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+.dwa-modal-bg-target::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, rgba(6, 3, 12, 0.58) 0%, rgba(10, 4, 20, 0.72) 100%),
+    url("/bg-under-banners.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.68;
+  filter: contrast(1.08) saturate(1.15);
+}
+
+.dwa-modal-bg-target > * {
+  position: relative;
+  z-index: 1;
+}

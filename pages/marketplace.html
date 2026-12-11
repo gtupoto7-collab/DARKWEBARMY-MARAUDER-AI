@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARAUDER MARKETPLACE</title>
+
+<style>
+
+body{
+background:#070b14;
+color:white;
+font-family:Segoe UI,sans-serif;
+margin:0;
+}
+
+header{
+background:#121826;
+padding:20px;
+border-bottom:2px solid #ff1736;
+}
+
+h1{
+margin:0;
+color:#ff1736;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#111827;
+padding:15px;
+border-radius:10px;
+border:1px solid #222;
+margin-bottom:15px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+background:#0b1220;
+border:1px solid #333;
+color:white;
+border-radius:8px;
+}
+
+button{
+background:#ff1736;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.price{
+color:#00ff88;
+font-weight:bold;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>MARAUDER MARKETPLACE</h1>
+</header>
+
+<div class="container">
+
+<h2>Добави продукт</h2>
+
+<input id="title" placeholder="Име">
+
+<input id="price" placeholder="Цена">
+
+<textarea id="desc"></textarea>
+
+<button onclick="addProduct()">
+Публикувай
+</button>
+
+<hr>
+
+<div id="products"></div>
+
+</div>
+
+<script>
+
+async function loadProducts(){
+
+const r=await fetch('/api/marketplace');
+const items=await r.json();
+
+document.getElementById('products').innerHTML=items.map(x=>`
+
+<div class="card">
+<h3>${x.title}</h3>
+<div class="price">
+${x.price}
+</div>
+<p>${x.desc}</p>
+</div>
+
+`).join('');
+
+}
+
+async function addProduct(){
+
+await fetch('/api/marketplace',{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify({
+title:document.getElementById('title').value,
+price:document.getElementById('price').value,
+desc:document.getElementById('desc').value
+})
+});
+
+loadProducts();
+
+}
+
+loadProducts();
+
+</script>
+
+</body>
+</html>

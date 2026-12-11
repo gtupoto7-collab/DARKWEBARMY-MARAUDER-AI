@@ -1,0 +1,31 @@
+.top-banner,
+.header-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.top-banner .banner-bg,
+.header-banner .banner-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/LENTADARKWEBARMY.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.top-banner .banner-bg::after,
+.header-banner .banner-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 12, 0.65);
+  z-index: 1;
+}
+
+.top-banner > *:not(.banner-bg),
+.header-banner > *:not(.banner-bg) {
+  position: relative;
+  z-index: 2;
+}

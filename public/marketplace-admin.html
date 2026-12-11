@@ -1,0 +1,495 @@
+<section id="darkwebarms-hub" class="dwa-wrap">
+  <!-- Brutalna vizia mejdu gornite tabove i sekciite -->
+  <div class="dwa-divider">
+    <span class="dwa-pulse"></span>
+    <span class="dwa-divider-text">BRUTAL CORE // MARKETPLACE & ADMIN ENGINE</span>
+    <span class="dwa-pulse"></span>
+  </div>
+
+  <!-- ADMIN PANEL: Kachvane na produkt (Kod, Opisanie, Snimka, Video) + Upravlenie/Iztivane -->
+  <div id="admin-panel-box" class="dwa-panel dwa-admin-border">
+    <div class="dwa-panel-head">
+      <h2>👑 ADMIN PANEL — KACHVANE I UPRAVLENIE NA PRODUKTI</h2>
+      <span class="dwa-badge">ROOT CONTROL</span>
+    </div>
+
+    <form id="admin-product-form" class="dwa-form-grid">
+      <div class="dwa-field">
+        <label for="prod-code">KOD NA PRODUKTA (SKU / ID)</label>
+        <input id="prod-code" name="code" type="text" placeholder="napr. DWA-9001" required />
+      </div>
+
+      <div class="dwa-field">
+        <label for="prod-title">ZAGLAVIE / CENA</label>
+        <input id="prod-title" name="title" type="text" placeholder="napr. Marauder Node Pro — 50 EUR" required />
+      </div>
+
+      <div class="dwa-field dwa-field-full">
+        <label for="prod-desc">OPISANIE NA PRODUKTA</label>
+        <textarea id="prod-desc" name="description" rows="3" placeholder="Pulno opisanie, harakteristiki, usloviq..." required></textarea>
+      </div>
+
+      <div class="dwa-field">
+        <label for="prod-image-file">REALNA SNIMKA (FAYL)</label>
+        <input id="prod-image-file" name="imageFile" type="file" accept="image/*" />
+      </div>
+
+      <div class="dwa-field">
+        <label for="prod-image-url">ILI LINK KUM SNIMKA (URL)</label>
+        <input id="prod-image-url" name="imageUrl" type="url" placeholder="https://..." />
+      </div>
+
+      <div class="dwa-field">
+        <label for="prod-video-file">REALNO VIDEO (MP4 / WEBM FAYL)</label>
+        <input id="prod-video-file" name="videoFile" type="file" accept="video/*" />
+      </div>
+
+      <div class="dwa-field">
+        <label for="prod-video-url">ILI LINK KUM VIDEO (URL)</label>
+        <input id="prod-video-url" name="videoUrl" type="url" placeholder="https://...mp4" />
+      </div>
+
+      <div class="dwa-actions dwa-field-full">
+        <button type="submit" class="dwa-btn-crimson">⚡ PUBLIKUVAY V MARKETPLACE</button>
+        <button type="button" id="btn-seed-demo" class="dwa-btn-ghost">🧪 TEST PRODUKT</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Brutalna razdelitelna liniq mejdu Admin Panel i Marketplace -->
+  <div class="dwa-divider dwa-divider-heavy">
+    <span class="dwa-slash">///</span>
+    <span class="dwa-divider-text">LIVE MARKETPLACE FEED // ALL USERS</span>
+    <span class="dwa-slash">///</span>
+  </div>
+
+  <!-- MARKETPLACE: Golemi realni snimki, video, kod i opisanie + buton za iztrivane -->
+  <div id="marketplace-box" class="dwa-panel dwa-market-border">
+    <div class="dwa-panel-head">
+      <h2>🛒 MARKETPLACE — REALNI PRODUKTI</h2>
+      <span id="product-count" class="dwa-badge">0 PRODUKTA</span>
+    </div>
+
+    <div id="marketplace-grid" class="dwa-grid"></div>
+  </div>
+</section>
+
+<style>
+  .dwa-wrap {
+    max-width: 1240px;
+    margin: 20px auto 48px;
+    padding: 0 14px;
+    font-family: "Segoe UI", Roboto, Consolas, monospace;
+    color: #f6eaff;
+  }
+
+  /* Brutalna vizia mejdu vidata / sekciite */
+  .dwa-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 26px 0;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, transparent, rgba(255, 23, 68, 0.22), rgba(181, 23, 255, 0.22), transparent);
+    border-top: 1px solid rgba(255, 23, 68, 0.45);
+    border-bottom: 1px solid rgba(181, 23, 255, 0.45);
+  }
+
+  .dwa-divider-heavy {
+    margin: 34px 0;
+    background: linear-gradient(90deg, rgba(255, 23, 68, 0.35), rgba(12, 6, 20, 0.95), rgba(181, 23, 255, 0.35));
+    box-shadow: 0 0 26px rgba(255, 23, 68, 0.28);
+  }
+
+  .dwa-divider-text {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ff6b8b;
+    white-space: nowrap;
+  }
+
+  .dwa-slash {
+    color: #ff1744;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  .dwa-pulse {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #ff1744, #b517ff);
+    box-shadow: 0 0 12px rgba(255, 23, 68, 0.8);
+  }
+
+  .dwa-panel {
+    background: linear-gradient(155deg, rgba(20, 7, 28, 0.97), rgba(7, 4, 12, 0.99));
+    border-radius: 14px;
+    padding: 22px;
+  }
+
+  .dwa-admin-border {
+    border: 1.5px solid rgba(255, 23, 68, 0.65);
+    box-shadow: 0 0 30px rgba(255, 23, 68, 0.2), inset 0 0 22px rgba(255, 23, 68, 0.07);
+  }
+
+  .dwa-market-border {
+    border: 1.5px solid rgba(181, 23, 255, 0.65);
+    box-shadow: 0 0 32px rgba(181, 23, 255, 0.2), inset 0 0 24px rgba(255, 23, 68, 0.06);
+  }
+
+  .dwa-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 23, 68, 0.28);
+  }
+
+  .dwa-panel-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #ff4d6d;
+    text-shadow: 0 0 14px rgba(255, 23, 68, 0.55);
+  }
+
+  .dwa-badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff1744, #9d4edd);
+  }
+
+  .dwa-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .dwa-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .dwa-field-full {
+    grid-column: 1 / -1;
+  }
+
+  .dwa-field label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #d8b4fe;
+  }
+
+  .dwa-field input,
+  .dwa-field textarea {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 23, 68, 0.45);
+    background: #090511;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: inherit;
+  }
+
+  .dwa-field input:focus,
+  .dwa-field textarea:focus {
+    outline: none;
+    border-color: #ff1744;
+    box-shadow: 0 0 14px rgba(255, 23, 68, 0.45);
+  }
+
+  .dwa-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .dwa-btn-crimson {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff1744, #9d4edd);
+    box-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
+  }
+
+  .dwa-btn-ghost {
+    padding: 13px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #ffd6e0;
+    background: rgba(255, 23, 68, 0.12);
+    border: 1px solid rgba(255, 23, 68, 0.5);
+  }
+
+  /* Golemi realni karti v Marketplace */
+  .dwa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 22px;
+  }
+
+  .dwa-card {
+    background: #090510;
+    border: 1.5px solid rgba(255, 23, 68, 0.55);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 23, 68, 0.18);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dwa-media-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #ff1744;
+  }
+
+  .dwa-card-img,
+  .dwa-card-video {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    display: block;
+    background: #050308;
+  }
+
+  .dwa-card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .dwa-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .dwa-code {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #ff6b8b;
+    background: rgba(255, 23, 68, 0.15);
+    border: 1px solid rgba(255, 23, 68, 0.45);
+  }
+
+  .dwa-card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .dwa-card-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #d8c7e8;
+    white-space: pre-line;
+  }
+
+  .dwa-card-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .dwa-btn-delete {
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    color: #fff;
+    background: linear-gradient(135deg, #b00020, #ff1744);
+    border: none;
+  }
+
+  @media (max-width: 768px) {
+    .dwa-form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const form = document.getElementById("admin-product-form");
+    const grid = document.getElementById("marketplace-grid");
+    const countEl = document.getElementById("product-count");
+    const seedBtn = document.getElementById("btn-seed-demo");
+
+    // Ako ima aktiven /api/products backend, izpolzva nego; inače lokalno keshirane za test
+    const API_BASE = "/api/products";
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderProducts(items) {
+      countEl.textContent = `${items.length} PRODUKTA`;
+      if (!items.length) {
+        grid.innerHTML = `<div class="dwa-card-desc">Nqma publikuvani produkti vse oshte. Kachvi ot ADMIN PANEL.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items
+        .map((p) => {
+          const mediaHtml = [
+            p.image
+              ? `<img class="dwa-card-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" />`
+              : "",
+            p.video
+              ? `<video class="dwa-card-video" src="${escapeHtml(p.video)}" controls playsinline preload="metadata"></video>`
+              : ""
+          ]
+            .filter(Boolean)
+            .join("");
+
+          return `
+            <article class="dwa-card" data-id="${escapeHtml(p.id)}">
+              ${mediaHtml ? `<div class="dwa-media-stack">${mediaHtml}</div>` : ""}
+              <div class="dwa-card-body">
+                <div class="dwa-card-top">
+                  <span class="dwa-code">KOD: ${escapeHtml(p.code)}</span>
+                </div>
+                <h3 class="dwa-card-title">${escapeHtml(p.title)}</h3>
+                <p class="dwa-card-desc">${escapeHtml(p.description)}</p>
+                <div class="dwa-card-footer">
+                  <button type="button" class="dwa-btn-delete" data-delete-id="${escapeHtml(p.id)}">
+                    🗑 IZTRIY PRODUKTA
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    async function loadProducts() {
+      try {
+        const res = await fetch(API_BASE);
+        if (res.ok) {
+          const data = await res.json();
+          renderProducts(Array.isArray(data) ? data : data.products || []);
+          return;
+        }
+      } catch (_) {}
+
+      const local = JSON.parse(localStorage.getItem("dwa_marketplace_products") || "[]");
+      renderProducts(local);
+    }
+
+    async function saveProduct(payload) {
+      try {
+        const res = await fetch(API_BASE, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          await loadProducts();
+          return;
+        }
+      } catch (_) {}
+
+      const local = JSON.parse(localStorage.getItem("dwa_marketplace_products") || "[]");
+      local.unshift({ ...payload, id: String(Date.now()) });
+      localStorage.setItem("dwa_marketplace_products", JSON.stringify(local));
+      renderProducts(local);
+    }
+
+    async function deleteProduct(id) {
+      try {
+        const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, { method: "DELETE" });
+        if (res.ok) {
+          await loadProducts();
+          return;
+        }
+      } catch (_) {}
+
+      const local = JSON.parse(localStorage.getItem("dwa_marketplace_products") || "[]").filter(
+        (x) => String(x.id) !== String(id)
+      );
+      localStorage.setItem("dwa_marketplace_products", JSON.stringify(local));
+      renderProducts(local);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = document.getElementById("prod-code").value.trim();
+      const title = document.getElementById("prod-title").value.trim();
+      const description = document.getElementById("prod-desc").value.trim();
+      const imgFile = document.getElementById("prod-image-file").files[0];
+      const imgUrl = document.getElementById("prod-image-url").value.trim();
+      const vidFile = document.getElementById("prod-video-file").files[0];
+      const vidUrl = document.getElementById("prod-video-url").value.trim();
+
+      const image = imgFile ? await fileToDataUrl(imgFile) : imgUrl;
+      const video = vidFile ? await fileToDataUrl(vidFile) : vidUrl;
+
+      await saveProduct({ code, title, description, image, video });
+      form.reset();
+    });
+
+    grid.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-delete-id]");
+      if (!btn) return;
+      await deleteProduct(btn.getAttribute("data-delete-id"));
+    });
+
+    seedBtn.addEventListener("click", async () => {
+      await saveProduct({
+        code: "DWA-BRUTAL-01",
+        title: "DARKWEBARMY Custom Node — 50 EUR",
+        description: "Pulna konfiguraciq, barza dostavka i poddruzhka.",
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+        video: ""
+      });
+    });
+
+    loadProducts();
+  })();
+</script>

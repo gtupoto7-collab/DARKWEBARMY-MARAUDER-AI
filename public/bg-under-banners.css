@@ -1,0 +1,50 @@
+/* Zaden fon ot snimka 4 tochno pod menyuto i 2-te lenti */
+#dwa-under-2bars-bg {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+#dwa-under-2bars-bg > .dwa-bg4-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, rgba(10, 4, 20, 0.25) 0%, rgba(16, 5, 28, 0.38) 55%, rgba(8, 3, 15, 0.5) 100%),
+    url("/bg-under-banners.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  opacity: 0.98;
+}
+
+#dwa-under-2bars-bg > :not(.dwa-bg4-photo) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Lek polupryzrachen sloy za kartite/panelite, za da se vijda snimka 4 otzad */
+#dwa-under-2bars-bg > div:not(.dwa-bg4-photo),
+#dwa-under-2bars-bg > section,
+#dwa-under-2bars-bg [class*="panel"],
+#dwa-under-2bars-bg [class*="card"],
+#dwa-under-2bars-bg [class*="box"] {
+  background-color: rgba(9, 4, 18, 0.36) !important;
+  border-color: rgba(255, 23, 68, 0.55) !important;
+}
+
+/* Butoni, linkove, poleta i videa ostavat raboteshti i klikvaemi */
+#dwa-under-2bars-bg button,
+#dwa-under-2bars-bg a,
+#dwa-under-2bars-bg input,
+#dwa-under-2bars-bg select,
+#dwa-under-2bars-bg textarea,
+#dwa-under-2bars-bg label,
+#dwa-under-2bars-bg video {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+}

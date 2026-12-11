@@ -1,0 +1,121 @@
+#dwa-under-menu-media {
+  max-width: 1320px;
+  margin: 16px auto 32px;
+  padding: 0 14px;
+  color: #f5e9ff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.dwa-brutal-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 9px 14px;
+  background: linear-gradient(90deg, rgba(255, 23, 68, 0.08), rgba(255, 23, 68, 0.35), rgba(168, 85, 247, 0.35), rgba(255, 23, 68, 0.08));
+  border-top: 2px solid #ff1744;
+  border-bottom: 2px solid #a855f7;
+  box-shadow: 0 0 20px rgba(255, 23, 68, 0.3);
+  color: #ff758f;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.dwa-brutal-bar::before,
+.dwa-brutal-bar::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff1744, #d946ef);
+}
+
+.dwa-under-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+.dwa-media-slot {
+  background: linear-gradient(160deg, rgba(22, 7, 30, 0.96), rgba(7, 4, 12, 0.99));
+  border: 1.5px solid rgba(255, 23, 68, 0.65);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 22px rgba(255, 23, 68, 0.18);
+}
+
+.dwa-media-slot img,
+.dwa-media-slot video {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  background: #05020a;
+}
+
+.dwa-media-slot-body {
+  padding: 12px 14px;
+}
+
+.dwa-media-slot-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.dwa-media-slot-desc {
+  margin: 0;
+  font-size: 13px;
+  color: #e9d5ff;
+  white-space: pre-line;
+}
+
+.dwa-quick-bar {
+  margin-top: 16px;
+  background: rgba(12, 5, 20, 0.95);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.dwa-quick-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dwa-quick-form input,
+.dwa-quick-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 23, 68, 0.45);
+  background: #07030e;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.dwa-quick-full {
+  grid-column: 1 / -1;
+}
+
+.dwa-quick-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff1744, #9333ea);
+}
+
+@media (max-width: 720px) {
+  .dwa-quick-form {
+    grid-template-columns: 1fr;
+  }
+}

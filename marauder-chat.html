@@ -1,0 +1,369 @@
+<section id="marauder-section" class="marauder-wrap">
+  <div class="marauder-topbar">
+    <a href="#top" class="btn-back-red">← НАЗАД КЪМ НАЧАЛО</a>
+    <div class="marauder-brand">🤖 MARAUDER-AI</div>
+  </div>
+
+  <div class="marauder-subbar">
+    <span>Секция:</span>
+    <strong>🤖 MARAUDER-AI</strong>
+    <span class="status-pill"><i class="dot"></i> ONLINE // ROOT-MODE</span>
+  </div>
+
+  <div class="marauder-terminal">
+    <div class="terminal-header">
+      <div class="terminal-title">
+        <span class="skull-icon">☠</span>
+        <span>MARAUDER-AI CHAT // BRUTAL CONSOLE</span>
+      </div>
+      <div class="terminal-meta">NODE: RENDER-PROD | LATENCY: 14ms</div>
+    </div>
+
+    <div id="marauder-log" class="marauder-log" aria-live="polite">
+      <div class="log-entry system">
+        <span class="tag">[SYS]</span>
+        <span>[AI] MARAUDER-AI е онлайн. Напиши команда или въпрос.</span>
+      </div>
+    </div>
+
+    <div class="input-zone">
+      <input
+        id="marauder-input"
+        type="text"
+        class="marauder-input"
+        placeholder="Напиши съобщение или команда към MARAUDER-AI..."
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="action-row">
+      <button id="btn-send-marauder" type="button" class="btn-brutal-send">
+        ⚡ ИЗПРАТИ КЪМ MARAUDER-AI
+      </button>
+      <button id="btn-clear-marauder" type="button" class="btn-brutal-clear">
+        🗑 ИЗЧИСТИ ЧАТА
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  :root {
+    --bg-void: #050508;
+    --panel-dark: #0c0711;
+    --panel-box: #120816;
+    --crimson: #ff1744;
+    --crimson-deep: #8b001b;
+    --neon-purple: #b517ff;
+    --neon-violet: #7b2cbf;
+    --text-main: #f5e9ff;
+    --text-muted: #b89ec9;
+  }
+
+  .marauder-wrap {
+    max-width: 1120px;
+    margin: 24px auto;
+    padding: 0 14px;
+    font-family: "Segoe UI", Roboto, Consolas, monospace;
+    color: var(--text-main);
+  }
+
+  .marauder-topbar,
+  .marauder-subbar,
+  .marauder-terminal {
+    background: linear-gradient(145deg, rgba(22, 7, 24, 0.96), rgba(8, 5, 13, 0.98));
+    border: 1px solid rgba(255, 23, 68, 0.45);
+    border-radius: 14px;
+    box-shadow:
+      0 0 22px rgba(255, 23, 68, 0.16),
+      inset 0 0 18px rgba(181, 23, 255, 0.08);
+  }
+
+  .marauder-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+
+  .btn-back-red {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ff1744, #b00020);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 0 16px rgba(255, 23, 68, 0.55);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-back-red:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 0 24px rgba(255, 23, 68, 0.85);
+  }
+
+  .marauder-brand {
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 1.4px;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(255, 23, 68, 0.7);
+  }
+
+  .marauder-subbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    border-color: rgba(181, 23, 255, 0.35);
+  }
+
+  .status-pill {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ff6b8b;
+    background: rgba(255, 23, 68, 0.12);
+    border: 1px solid rgba(255, 23, 68, 0.5);
+  }
+
+  .status-pill .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff1744;
+    box-shadow: 0 0 10px #ff1744;
+    animation: pulseRed 1.3s infinite;
+  }
+
+  .marauder-terminal {
+    padding: 22px;
+    border: 1.5px solid rgba(255, 23, 68, 0.7);
+    box-shadow:
+      0 0 32px rgba(255, 23, 68, 0.25),
+      0 0 60px rgba(181, 23, 255, 0.12),
+      inset 0 0 24px rgba(255, 23, 68, 0.08);
+  }
+
+  .terminal-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 23, 68, 0.3);
+  }
+
+  .terminal-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    color: #ff4d6d;
+    text-shadow: 0 0 14px rgba(255, 23, 68, 0.65);
+  }
+
+  .terminal-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.7px;
+  }
+
+  .marauder-log {
+    min-height: 150px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 16px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background: #07040c;
+    border: 1px solid rgba(255, 23, 68, 0.45);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9);
+  }
+
+  .log-entry {
+    display: flex;
+    gap: 10px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+    border-left: 3px solid var(--neon-purple);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .log-entry:last-child {
+    margin-bottom: 0;
+  }
+
+  .log-entry.system {
+    border-left-color: #c77dff;
+    color: #e0aaff;
+  }
+
+  .log-entry.user {
+    border-left-color: #ff1744;
+    background: rgba(255, 23, 68, 0.08);
+    color: #ffffff;
+  }
+
+  .log-entry.ai {
+    border-left-color: #ff4d6d;
+    background: rgba(181, 23, 255, 0.09);
+    color: #ffd6e0;
+  }
+
+  .log-entry .tag {
+    font-weight: 800;
+    font-size: 12px;
+    opacity: 0.9;
+    white-space: nowrap;
+  }
+
+  .input-zone {
+    margin-bottom: 16px;
+  }
+
+  .marauder-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 16px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(181, 23, 255, 0.45);
+    background: #090510;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .marauder-input::placeholder {
+    color: #8f79a3;
+  }
+
+  .marauder-input:focus {
+    border-color: #ff1744;
+    box-shadow:
+      0 0 0 3px rgba(255, 23, 68, 0.2),
+      0 0 18px rgba(255, 23, 68, 0.45);
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-brutal-send {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: linear-gradient(135deg, #9d4edd, #ff1744);
+    box-shadow: 0 0 20px rgba(255, 23, 68, 0.45);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  }
+
+  .btn-brutal-send:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+    box-shadow: 0 0 28px rgba(255, 23, 68, 0.75);
+  }
+
+  .btn-brutal-clear {
+    padding: 13px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffb3c1;
+    background: rgba(255, 23, 68, 0.1);
+    border: 1.5px solid rgba(255, 23, 68, 0.55);
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-brutal-clear:hover {
+    background: rgba(255, 23, 68, 0.25);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(255, 23, 68, 0.45);
+  }
+
+  @keyframes pulseRed {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.25); }
+  }
+</style>
+
+<script>
+  (function () {
+    const inputEl = document.getElementById("marauder-input");
+    const sendBtn = document.getElementById("btn-send-marauder");
+    const clearBtn = document.getElementById("btn-clear-marauder");
+    const logEl = document.getElementById("marauder-log");
+
+    function appendLog(type, tag, text) {
+      const row = document.createElement("div");
+      row.className = `log-entry ${type}`;
+
+      const tagSpan = document.createElement("span");
+      tagSpan.className = "tag";
+      tagSpan.textContent = tag;
+
+      const msgSpan = document.createElement("span");
+      msgSpan.textContent = text;
+
+      row.appendChild(tagSpan);
+      row.appendChild(msgSpan);
+      logEl.appendChild(row);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    async function sendCommand() {
+      const raw = inputEl.value.trim();
+      if (!raw) return;
+
+      appendLog("user", "[YOU]", raw);
+      inputEl.value = "";
+      inputEl.focus();
+
+      appendLog("ai", "[MARAUDER]", `Команда приета: "${raw}" — системата е готова за изпълнение.`);
+    }
+
+    sendBtn.addEventListener("click", sendCommand);
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendCommand();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      logEl.innerHTML = "";
+      appendLog("system", "[SYS]", "[AI] MARAUDER-AI е онлайн. Напиши команда или въпрос.");
+    });
+  })();
+</script>

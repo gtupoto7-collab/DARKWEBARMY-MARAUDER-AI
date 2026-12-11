@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DARKWEBARMY — MARAUDER-AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #050507;
+      --bg-panel: #0c0d12;
+      --bg-card: #12141c;
+      --neon-red: #ff1738;
+      --neon-crimson: #b80822;
+      --neon-ember: #ff5500;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-brutal: #272a38;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(255, 23, 56, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(255, 85, 0, 0.10), transparent 40%),
+        linear-gradient(180deg, #07080c 0%, #040406 100%);
+      min-height: 100vh;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .brutal-box {
+      background: linear-gradient(180deg, rgba(18, 20, 28, 0.96) 0%, rgba(10, 11, 16, 0.98) 100%);
+      border: 1px solid rgba(255, 23, 56, 0.35);
+      box-shadow: 0 0 24px rgba(255, 23, 56, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+    }
+
+    .brutal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .brutal-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .brutal-btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-neon-red {
+      background: linear-gradient(135deg, #ff1e3e 0%, #99061c 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 110, 130, 0.55);
+      box-shadow: 0 0 16px rgba(255, 23, 56, 0.35);
+    }
+
+    .btn-neon-red:hover {
+      box-shadow: 0 0 24px rgba(255, 23, 56, 0.65);
+    }
+
+    .btn-dark-steel {
+      background: rgba(18, 21, 30, 0.92);
+      color: #f3f4f6;
+      border: 1px solid rgba(255, 23, 56, 0.38);
+    }
+
+    .btn-dark-steel:hover {
+      border-color: #ff1738;
+      background: rgba(34, 14, 20, 0.95);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-overlay.is-open,
+    .modal-overlay:target {
+      display: flex;
+    }
+
+    .skull-slot {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 23, 56, 0.75);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 65, 20, 0.28), rgba(10, 10, 14, 0.96) 75%);
+      box-shadow: 0 0 24px rgba(255, 23, 56, 0.35), 0 0 40px rgba(255, 85, 0, 0.2);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .skull-slot {
+        width: 136px;
+        height: 136px;
+      }
+    }
+
+    .skull-flame-badge {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      right: 4px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 3;
+      font-size: 13px;
+      filter: drop-shadow(0 0 6px rgba(255, 85, 0, 0.9));
+    }
+
+    .skull-overlay-icon {
+      position: absolute;
+      bottom: 4px;
+      right: 6px;
+      z-index: 3;
+      font-size: 18px;
+      filter: drop-shadow(0 0 8px rgba(255, 23, 56, 0.95));
+      pointer-events: none;
+    }
+
+    .darkwebarmy-neon-title {
+      color: #ff2442;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-shadow:
+        0 0 10px rgba(255, 23, 56, 0.9),
+        0 0 24px rgba(255, 23, 56, 0.65),
+        0 0 42px rgba(190, 0, 28, 0.55);
+    }
+
+    .model-red-pill {
+      color: #ff3350 !important;
+      border-color: rgba(255, 35, 64, 0.65) !important;
+      background: rgba(38, 7, 13, 0.85) !important;
+      box-shadow: 0 0 12px rgba(255, 23, 56, 0.22);
+    }
+
+    .model-red-pill.active-model {
+      background: linear-gradient(135deg, rgba(255, 23, 56, 0.35), rgba(120, 4, 22, 0.85)) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 18px rgba(255, 23, 56, 0.6);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #090a0f;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #331018;
+      border-radius: 999px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #ff1738;
+    }
+  </style>
+</head>
+<body id="top" class="min-h-screen flex flex-col justify-between selection:bg-rose-600 selection:text-white">
+  <header class="w-full border-b border-rose-900/50 bg-[#07080d]/95 backdrop-blur sticky top-0 z-30">
+    <div class="w-full px-3 sm:px-6 py-3 space-y-2.5">
+      <div class="w-full flex flex-col lg:flex-row items-center justify-between gap-3 rounded-2xl border border-rose-800/50 bg-[#0b0c12] p-2.5 sm:p-3 shadow-[0_0_28px_rgba(255,23,56,0.14)]">
+        <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
+          <div class="skull-slot" title="Снимка #1 от лентата (сменя се от ADMIN PANEL)">
+            <div class="skull-flame-badge">
+              <span>🔥</span>
+              <span>💀</span>
+              <span>🔥</span>
+            </div>
+            <img
+              id="ribbonLeftImg"
+              src="https://placehold.co/300x300/16060a/ff2442?text=SKULL+LEFT"
+              alt="Снимка #1 от лентата"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/300x300/16060a/ff2442?text=DARK+1'"
+            />
+            <div class="skull-overlay-icon">☠️</div>
+          </div>
+
+          <div class="flex-1 text-center px-2 space-y-1.5">
+            <div class="flex items-center justify-center gap-2 sm:gap-3">
+              <span class="text-2xl sm:text-3xl select-none" aria-hidden="true">💀</span>
+
+              <h1 class="darkwebarmy-neon-title text-xl sm:text-3xl xl:text-4xl font-black tracking-wider flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap">
+                <span class="text-base sm:text-xl text-rose-400 select-none" title="Автоматче & Ножче">🔫🗡️</span>
+                <span>DARKWEBARMY</span>
+                <span class="text-base sm:text-xl text-rose-400 select-none" title="Ножче & Автоматче">🗡️🔫</span>
+              </h1>
+
+              <span class="text-2xl sm:text-3xl select-none" aria-hidden="true">💀</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs font-mono-code text-rose-300/90">
+              <img
+                id="ribbonCenterImg"
+                src="https://placehold.co/140x42/14070b/ff2442?text=RIBBON+2"
+                alt="Снимка #2 от лентата"
+                class="w-16 h-7 rounded-md object-cover border border-rose-600/60 shrink-0"
+                onerror="this.src='https://placehold.co/140x42/14070b/ff2442?text=RIBBON+2'"
+              />
+              <span class="px-2 py-0.5 rounded-md bg-rose-950/70 border border-rose-700/50">24/7 ONLINE</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-950/60 border border-amber-600/40 text-amber-300">TOR + PAYPAL + STARS + CRYPTO</span>
+              <span id="ribbonCaptionText" class="text-gray-300 truncate max-w-md">
+                DARKWEBARMY • MARAUDER-AI • 7 ОБУЧЕНИ МОДЕЛА + LLAMA3.2 • 24/7
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            <div class="flex items-center gap-1.5 rounded-lg bg-[#14070c] border border-rose-600/70 px-2 py-1 shadow-[0_0_12px_rgba(255,23,56,0.3)]" title="Автоматичен превод на всички езици (работи и в Tor Browser)">
+              <label for="torAutoTranslateToggle" class="flex items-center gap-1.5 cursor-pointer select-none text-[10px] sm:text-xs font-mono-code font-bold text-rose-300">
+                <input id="torAutoTranslateToggle" type="checkbox" class="accent-rose-500 w-3.5 h-3.5 cursor-pointer" />
+                <span>🧅 AUTO-TRANSLATE</span>
+              </label>
+              <select id="torLanguageSelect" aria-label="Избери език за превод"
+                class="rounded bg-[#090a0f] border border-rose-800/70 px-1.5 py-0.5 text-[10px] sm:text-xs font-mono-code text-white focus:outline-none focus:border-rose-500">
+                <option value="bg">🇧🇬 BG (Български)</option>
+                <option value="en">🇬🇧 EN (English)</option>
+                <option value="ru">🇷🇺 RU (Русский)</option>
+                <option value="de">🇩🇪 DE (Deutsch)</option>
+                <option value="fr">🇫🇷 FR (Français)</option>
+                <option value="es">🇪🇸 ES (Español)</option>
+                <option value="it">🇮🇹 IT (Italiano)</option>
+                <option value="tr">🇹🇷 TR (Türkçe)</option>
+                <option value="ro">🇷🇴 RO (Română)</option>
+                <option value="el">🇬🇷 EL (Ελληνικά)</option>
+                <option value="ar">🇸🇦 AR (العربية)</option>
+                <option value="zh">🇨🇳 ZH (中文)</option>
+                <option value="ja">🇯🇵 JA (日本語)</option>
+                <option value="ko">🇰🇷 KO (한국어)</option>
+                <option value="pt">🇵🇹 PT (Português)</option>
+                <option value="nl">🇳🇱 NL (Nederlands)</option>
+                <option value="pl">🇵🇱 PL (Polski)</option>
+                <option value="uk">🇺🇦 UK (Українська)</option>
+              </select>
+            </div>
+
+            <div class="skull-slot" title="Снимка #3 от лентата (сменя се от ADMIN PANEL)">
+              <div class="skull-flame-badge">
+                <span>🔥</span>
+                <span>💀</span>
+                <span>🔥</span>
+              </div>
+              <img
+                id="ribbonRightImg"
+                src="https://placehold.co/300x300/16060a/ff2442?text=SKULL+RIGHT"
+                alt="Снимка #3 от лентата"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/300x300/16060a/ff2442?text=DARK+3'"
+              />
+              <div class="skull-overlay-icon">☠️</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2">
+        <nav class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2 w-full sm:w-auto">
+          <a id="openFreeBtn" href="#collectionModal" data-action="collection" data-filter="FREE" class="brutal-btn btn-dark-steel px-3 py-2 text-xs sm:text-sm text-emerald-300 border-emerald-500/40">
+            🎁 FREE
+          </a>
+          <a id="openMarauderBtn" href="#marauderModal" data-action="open-modal" data-modal="marauderModal" class="brutal-btn btn-neon-red px-3 py-2 text-xs sm:text-sm">
+            🤖 MARAUDER-AI
+          </a>
+          <a id="openForumBtn" href="#forumModal" data-action="open-modal" data-modal="forumModal" class="brutal-btn btn-dark-steel px-3 py-2 text-xs sm:text-sm">
+            ☠️ FORUM
+          </a>
+          <a id="openMarketBtn" href="#collectionModal" data-action="collection" data-filter="MARKETPLACE" class="brutal-btn btn-dark-steel px-3 py-2 text-xs sm:text-sm text-amber-300 border-amber-500/40">
+            🛒 MARKETPLACE
+          </a>
+          <a id="openLoginModalBtn" href="#loginModal" data-action="open-modal" data-modal="loginModal" class="brutal-btn btn-dark-steel px-3 py-2 text-xs sm:text-sm">
+            🔑 LOGIN
+          </a>
+          <a id="openPaymentModalBtn" href="#paymentModal" data-action="payment" data-pay-title="💳 ПЛАЩАНИЯ" class="brutal-btn btn-dark-steel px-3 py-2 text-xs sm:text-sm text-rose-300">
+            💳 ПЛАЩАНИЯ
+          </a>
+          <a id="openTopDarenjeBtn" href="#paymentModal" data-action="payment" data-pay-title="💎 DARENIE" class="brutal-btn btn-neon-red px-3 py-2 text-xs sm:text-sm">
+            💎 DARENIE
+          </a>
+          <a id="openAdminGateBtn" href="#adminGateModal" data-action="admin-gate" class="brutal-btn btn-dark-steel px-3 py-2 text-xs sm:text-sm border-rose-500 text-rose-200">
+            🛡️ ADMIN PANEL
+          </a>
+        </nav>
+
+        <div id="portalMessageBox" class="w-full sm:w-auto px-3 py-1 rounded-lg border border-rose-700/60 bg-rose-950/60 text-rose-200 font-mono-code text-xs">
+          СИСТЕМАТА Е ГОТОВА — TOR / HTML+JS РЕЖИМ АКТИВЕН
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-4 flex-1">
+    <div class="flex flex-wrap items-center justify-between gap-2 brutal-box p-2">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <a href="#mainTabReg" data-main-tab="reg" class="main-tab-btn brutal-btn btn-neon-red px-3 py-1.5 text-xs">
+          1. РЕГИСТРАЦИЯ
+        </a>
+        <a href="#mainTabInfo" data-main-tab="info" class="main-tab-btn brutal-btn btn-dark-steel px-3 py-1.5 text-xs">
+          2. ОПИСАНИЕ, СНИМКИ, ВИДЕО &amp; ПОСТОВЕ
+        </a>
+        <a href="#mainTabForum" data-main-tab="forum" class="main-tab-btn brutal-btn btn-dark-steel px-3 py-1.5 text-xs">
+          3. ФОРУМ НА ЖИВО
+        </a>
+        <a href="#forumModal" data-action="open-modal" data-modal="forumModal" class="brutal-btn btn-dark-steel px-3 py-1.5 text-xs text-rose-300">
+          ☠️ ОТВОРИ ФОРУМ ПРОЗОРЕЦ
+        </a>
+      </div>
+      <div class="text-[11px] font-mono-code text-gray-400 px-2">
+        АКТИВЕН ПОТРЕБИТЕЛ: <span id="currentUserBadge" class="text-rose-400 font-bold">ГОСТ</span>
+        <span id="adminSessionBadge" class="hidden ml-2 px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-600/60">ADMIN ACTIVE</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+      <section id="mainTabReg" class="xl:col-span-5 brutal-box p-4 space-y-3">
+        <div class="flex items-center justify-between border-b border-rose-900/40 pb-2">
+          <h2 class="text-sm sm:text-base font-black tracking-wide text-rose-400 uppercase">
+            📝 РЕГИСТРАЦИЯ В DARKWEBARMY
+          </h2>
+          <span class="text-[11px] font-mono-code text-emerald-400">МОМЕНТАЛНА</span>
+        </div>
+
+        <form id="registerForm" class="space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-mono-code text-gray-400 mb-1">ПОТРЕБИТЕЛСКО ИМЕ *</label>
+              <input id="regUsername" type="text" required placeholder="напр. shadow_ops"
+                class="w-full rounded-lg bg-[#090a0f] border border-rose-900/50 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-rose-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono-code text-gray-400 mb-1">ИМЕЙЛ / TELEGRAM *</label>
+              <input id="regContact" type="text" required placeholder="user@dark.io или @handle"
+                class="w-full rounded-lg bg-[#090a0f] border border-rose-900/50 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-rose-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-mono-code text-gray-400 mb-1">ПАРОЛА *</label>
+              <input id="regPassword" type="password" required placeholder="••••••••"
+                class="w-full rounded-lg bg-[#090a0f] border border-rose-900/50 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-rose-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono-code text-gray-400 mb-1">РОЛЯ / НИВО</label>
+              <select id="regRole"
+                class="w-full rounded-lg bg-[#090a0f] border border-rose-900/50 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-rose-500">
+                <option value="OPERATOR">OPERATOR</option>
+                <option value="RESEARCHER">RESEARCHER</option>
+                <option value="TRADER">TRADER</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-mono-code text-gray-400 mb-1">КРАТКО ОПИСАНИЕ / БЕЛЕЖКА</label>
+            <input id="regBio" type="text" placeholder="Интереси, умения, въпрос..."
+              class="w-full rounded-lg bg-[#090a0f] border border-rose-900/50 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-rose-500" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="submit" class="brutal-btn btn-neon-red px-4 py-2 text-xs sm:text-sm flex-1">
+              ⚡ РЕГИСТРИРАЙ АКАУНТ
+            </button>
+            <a href="#loginModal" data-action="open-modal" data-modal="loginModal" class="brutal-btn btn-dark-steel px-3 py-2 text-xs">
+              ВХОД
+            </a>
+            <button type="button" id="logoutBtn" data-action="logout" class="hidden brutal-btn btn-dark-steel px-3 py-2 text-xs text-rose-300">
+              ИЗХОД
+            </button>
+          </div>
+        </form>
+
+        <div class="pt-2 border-t border-rose-950/60">
+          <div class="flex items-center justify-between text-[11px] font-mono-code text-gray-400 mb-1.5">
+            <span>РЕГИСТРИРАНИ ПОТРЕБИТЕЛИ:</span>
+            <span id="registeredCountLabel" class="text-rose-400 font-bold">0</span>
+          </div>
+          <div id="registeredUsersList" class="max-h-28 overflow-y-auto custom-scroll space-y-1 text-xs"></div>
+        </div>
+      </section>
+
+      <section id="mainTabInfo" class="xl:col-span-7 brutal-box p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-900/40 pb-2">
+          <h2 id="publicInfoTitle" class="text-sm sm:text-base font-black tracking-wide text-rose-400 uppercase">
+            📡 DARKWEBARMY — ОПЕРАТИВЕН ЦЕНТЪР 24/7
+          </h2>
+          <span class="text-[11px] font-mono-code text-amber-300">ПУБЛИЧЕН КАНАЛ</span>
+        </div>
+
+        <p id="publicInfoBody" class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+          Добре дошли в DARKWEBARMY &amp; MARAUDER-AI. Тук се публикуват безплатни ресурси във FREE, артикули в MARKETPLACE, локални AI модели (llama3.2 + 7 обучени модела) и теми на живо във ФОРУМА.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-[#090a0f] border border-rose-900/40 p-2">
+            <div class="text-[10px] font-mono-code text-rose-400 mb-1">ПУБЛИЧНА СНИМКА</div>
+            <img
+              id="publicInfoImage"
+              src="https://placehold.co/640x260/12060a/ff2442?text=DARKWEBARMY+LIVE+FEED"
+              alt="Публична снимка"
+              class="w-full h-32 sm:h-36 object-cover rounded-lg"
+              onerror="this.src='https://placehold.co/640x260/12060a/ff2442?text=DARKWEBARMY+FEED'"
+            />
+          </div>
+          <div class="rounded-xl bg-[#090a0f] border border-rose-900/40 p-2">
+            <div class="text-[10px] font-mono-code text-amber-400 mb-1">ПУБЛИЧНО ВИДЕО</div>
+            <div id="publicInfoVideoContainer" class="w-full h-32 sm:h-36 rounded-lg bg-[#050609] border border-gray-800 flex items-center justify-center text-xs font-mono-code text-gray-400 overflow-hidden">
+              Няма зададено видео (качва се от ADMIN PANEL).
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+          <div class="rounded-xl bg-[#090a0f] border border-rose-900/40 p-3 space-y-2">
+            <div class="text-xs font-black text-rose-300 uppercase">📢 ПОСТОВЕ ОТ АДМИН ПАНЕЛА</div>
+            <div id="adminPostsList" class="max-h-36 overflow-y-auto custom-scroll space-y-2 text-xs"></div>
+          </div>
+
+          <div class="rounded-xl bg-[#090a0f] border border-rose-900/40 p-3 space-y-2">
+            <div class="text-xs font-black text-amber-300 uppercase">✉️ БЪРЗА ЗАЯВКА КЪМ АДМИНА</div>
+            <form id="userRequestForm" class="space-y-2">
+              <input id="reqAuthor" type="text" placeholder="Твоето име / ник"
+                class="w-full rounded-lg bg-[#0d0f17] border border-gray-800 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-rose-500" />
+              <input id="reqSubject" type="text" required placeholder="Тема на заявката..."
+                class="w-full rounded-lg bg-[#0d0f17] border border-gray-800 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-rose-500" />
+              <textarea id="reqMessage" rows="2" required placeholder="Съобщение..."
+                class="w-full rounded-lg bg-[#0d0f17] border border-gray-800 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-rose-500"></textarea>
+              <button type="submit" class="brutal-btn btn-neon-red w-full py-1.5 text-xs">
+                ИЗПРАТИ ЗАЯВКА
+              </button>
+            </form>
+            <div id="userRequestsList" class="max-h-24 overflow-y-auto custom-scroll space-y-1 text-[11px]"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="brutal-box p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-900/40 pb-2">
+        <div>
+          <h2 class="text-sm sm:text-lg font-black text-rose-400 uppercase tracking-wide">
+            🔥 КОЛЕКЦИЯ НА ЖИВО: FREE &amp; MARKETPLACE (СНИМКИ &amp; ВИДЕА)
+          </h2>
+          <p class="text-[11px] sm:text-xs text-gray-400">
+            Всичко качено във <span class="text-emerald-400 font-bold">FREE</span> и <span class="text-amber-300 font-bold">MARKETPLACE</span> се вижда директно тук на главната страница.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#collectionModal" data-action="collection" data-filter="FREE" class="brutal-btn btn-dark-steel px-3 py-1.5 text-xs text-emerald-300">
+            🎁 ВСИЧКИ FREE
+          </a>
+          <a href="#collectionModal" data-action="collection" data-filter="MARKETPLACE" class="brutal-btn btn-dark-steel px-3 py-1.5 text-xs text-amber-300">
+            🛒 ВСИЧКИ MARKETPLACE
+          </a>
+        </div>
+      </div>
+
+      <div id="mainCollectionGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+    </section>
+
+    <section id="mainTabForum" class="brutal-box p-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-900/40 pb-2">
+        <div>
+          <h2 class="text-sm sm:text-lg font-black text-rose-400 uppercase tracking-wide">
+            ☠️ ФОРУМ НА ЖИВО — DARKWEBARMY (ОПИСАНИЕ ОТГОРЕ • ВЪПРОС ОТДОЛУ)
+          </h2>
+          <p class="text-[11px] sm:text-xs text-gray-400">
+            Публикациите на регистрирани потребители, платените теми и безплатните постове от Admin Panel излизат тук веднага.
+          </p>
+        </div>
+        <a href="#forumModal" data-action="open-modal" data-modal="forumModal" class="brutal-btn btn-neon-red px-3 py-1.5 text-xs">
+          + ПЪЛЕН ФОРУМ ПРОЗОРЕЦ
+        </a>
+      </div>
+
+      <form id="forumPostForm" class="rounded-xl bg-[#090a0f] border border-rose-900/50 p-3 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-black text-rose-300 uppercase">ИЗБЕРИ БРУТАЛНА ИКОНКА / ЕМОТИКОН:</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-emblem="☠️" class="quick-emblem-btn px-2 py-1 rounded bg-[#141722] border border-rose-700/50 hover:border-rose-400 text-sm">☠️</button>
+            <button type="button" data-emblem="💀" class="quick-emblem-btn px-2 py-1 rounded bg-[#141722] border border-rose-700/50 hover:border-rose-400 text-sm">💀</button>
+            <button type="button" data-emblem="🧅" class="quick-emblem-btn px-2 py-1 rounded bg-[#141722] border border-rose-700/50 hover:border-rose-400 text-sm">🧅</button>
+            <button type="button" data-emblem="🛡️" class="quick-emblem-btn px-2 py-1 rounded bg-[#141722] border border-rose-700/50 hover:border-rose-400 text-sm">🛡️</button>
+            <button type="button" data-emblem="🥷" class="quick-emblem-btn px-2 py-1 rounded bg-[#141722] border border-rose-700/50 hover:border-rose-400 text-sm">🥷</button>
+            <button type="button" data-emblem="🔥" class="quick-emblem-btn px-2 py-1 rounded bg-[#141722] border border-rose-700/50 hover:border-rose-400 text-sm">🔥</button>
+            <button type="button" data-emblem="⚡" class="quick-emblem-btn px-2 py-1 rounded bg-[#141722] border border-rose-700/50 hover:border-rose-400 text-sm">⚡</button>
+            <button type="button" data-emblem="💻" class="quick-emblem-btn px-2 py-1 rounded bg-[#141722] border border-rose-700/50 hover:border-rose-400 text-sm">💻</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-mono-code text-gray-400 mb-1">ИКОНКА / EMOJI</label>
+            <div class="flex gap-1.5">
+              <input id="forumEmblemInput" type="text" value="☠️" maxlength="8"
+                class="w-16 text-center rounded-lg bg-[#0d1018] border border-rose-800/60 px-2 py-1.5 text-sm text-white focus:outline-none focus:border-rose-500" />
+              <select id="forumEmblemSelect"
+                class="flex-1 rounded-lg bg-[#0d1018] border border-rose-800/60 px-2 py-1.5 text-xs text-white focus:outline-none focus:border-rose-500">
+                <option value="☠️">☠️ Черепче (Skull)</option>
+                <option value="💀">💀 Брутален Череп</option>
+                <option value="🧅">🧅 Torче (Tor Onion)</option>
+                <option value="🛡️">🛡️ Емблемка (Emblem)</option>
+                <option value="🥷">🥷 Хакерче (Hacker)</option>
+                <option value="🔥">🔥 Огън (Fire)</option>
+                <option value="⚡">⚡ Светкавица (Lightning)</option>
+                <option value="💻">💻 Терминал (Terminal)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-mono-code text-gray-400 mb-1">ДОСТЪП</label>
+            <select id="forumAccessType"
+              class="w-full rounded-lg bg-[#0d1018] border border-rose-800/60 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-rose-500">
+              <option value="FREE">БЕЗПЛАТЕН (FREE)</option>
+              <option value="PAID">ПЛАТЕН (PAID)</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-mono-code text-gray-400 mb-1">ЦЕНА (АКО Е ПЛАТЕН, НАПР. 20.00 EUR)</label>
+            <input id="forumPriceInput" type="text" placeholder="20.00 EUR"
+              class="w-full rounded-lg bg-[#0d1018] border border-rose-800/60 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-rose-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono-code text-rose-300 mb-1">ОПИСАНИЕ ОТГОРЕ *</label>
+          <textarea id="forumTopDescInput" rows="2" required placeholder="Напиши описанието отгоре..."
+            class="w-full rounded-lg bg-[#0d1018] border border-rose-800/60 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-rose-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono-code text-amber-300 mb-1">ВЪПРОС ОТДОЛУ *</label>
+          <input id="forumBottomQuestionInput" type="text" required placeholder="Напиши въпроса отдолу..."
+            class="w-full rounded-lg bg-[#0d1018] border border-rose-800/60 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-rose-500" />
+        </div>
+
+        <button type="submit" class="brutal-btn btn-neon-red px-4 py-2 text-xs sm:text-sm">
+          ☠️ ПУБЛИКУВАЙ ВЪВ ФОРУМА
+        </button>
+      </form>
+
+      <div id="directForumPostsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </main>
+
+  <footer class="w-full border-t border-rose-900/50 bg-[#07080d] mt-6">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-[11px] sm:text-xs font-mono-code text-gray-400 text-center sm:text-left">
+        DARKWEBARMY • MARAUDER-AI • СМЕТКА: <span class="text-amber-300 font-bold">BWG4AH3MMH8T6 (100 000,00 € EUR)</span>
+      </div>
+
+      <a href="#paymentModal" data-action="payment" data-pay-title="💎 DARENIE" class="brutal-btn btn-neon-red px-5 py-2.5 text-xs sm:text-sm">
+        💎 DARENIE
+      </a>
+    </div>
+  </footer>
+
+  <div id="loginModal" class="modal-overlay">
+    <div class="brutal-box w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-rose-900/40 pb-2">
+        <h3 class="text-base font-black text-rose-400 uppercase">🔑 ВХОД В АКАУНТ (LOGIN)</h3>
+        <a href="#" data-close-modal="loginModal" class="brutal-btn btn-dark-steel px-2.5 py-1 text-xs">✕</a>
+      </div>
+      <form id="loginForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-mono-code text-gray-400 mb-1">ПОТРЕБИТЕЛСКО ИМЕ</label>
+          <input id="loginUsername" type="text" required placeholder="Въведи потребителско име"
+            class="w-full rounded-lg bg-[#090a0f] border border-rose-900/60 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono-code text-gray-400 mb-1">ПАРОЛА</label>
+          <input id="loginPassword" type="password" required placeholder="Въведи парола"
+            class="w-full rounded-lg bg-[#090a0f] border border-rose-900/60 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-500" />
+        </div>
+        <button type="submit" class="brutal-btn btn-neon-red w-full py-2.5 text-sm">
+          ВЛЕЗ В СИСТЕМАТА
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminGateModal" class="modal-overlay">
+    <div class="brutal-box w-full max-w-md p-5 space-y-4 border-rose-500">
+      <div class="flex items-center justify-between border-b border-rose-900/50 pb-2">
+        <h3 class="text-base font-black text-rose-400 uppercase">🛡️ ADMIN GATE — АВТОРИЗАЦИЯ</h3>
+        <a href="#" data-close-modal="adminGateModal" class="brutal-btn btn-dark-steel px-2.5 py-1 text-xs">✕</a>
+      </div>
+      <p class="text-xs text-gray-400 font-mono-code">
+        Изисква се при всяко ново влизане в сайта. След вход оставаш активен, докато си на страницата.
+      </p>
+      <form id="adminGateForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-mono-code text-rose-300 mb-1">ACCAUNT</label>
+          <input id="gateAccountInput" type="text" required placeholder="ACCAUNT"
+            class="w-full rounded-lg bg-[#090a0f] border border-rose-800/70 px-3 py-2 text-sm text-white font-mono-code focus:outline-none focus:border-rose-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono-code text-rose-300 mb-1">TOKEN</label>
+          <input id="gateTokenInput" type="password" required placeholder="TOKEN"
+            class="w-full rounded-lg bg-[#090a0f] border border-rose-800/70 px-3 py-2 text-sm text-white font-mono-code focus:outline-none focus:border-rose-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono-code text-rose-300 mb-1">ПАРОЛА</label>
+          <input id="gatePasswordInput" type="password" required placeholder="ПАРОЛА"
+            class="w-full rounded-lg bg-[#090a0f] border border-rose-800/70 px-3 py-2 text-sm text-white font-mono-code focus:outline-none focus:border-rose-500" />
+        </div>
+        <button type="submit" class="brutal-btn btn-neon-red w-full py-2.5 text-sm">
+          ОТВОРИ ADMIN PANEL
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminPanelModal" class="modal-overlay">
+    <div class="brutal-box w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scroll p-5 space-y-4 border-rose-500">
+      <div class="flex items-center justify-between border-b border-rose-900/50 pb-2">
+        <h3 class="text-base sm:text-lg font-black text-rose-400 uppercase">🛡️ ADMIN PANEL — КОНТРОЛ НА ЖИВО</h3>
+        <a href="#" data-close-modal="adminPanelModal" class="brutal-btn btn-dark-steel px-2.5 py-1 text-xs">✕</a>
+      </div>
+
+      <form id="adminRibbonForm" class="rounded-xl bg-[#090a0f] border border-rose-900/40 p-3 space-y-2.5">
+        <div class="text-xs font-black text-rose-300 uppercase">🖼️ СНИМКИ В ГОРНАТА ЛЕНТА &amp; ПУБЛИЧНО ОПИСАНИЕ</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="adminRibbonLeftInput" type="url" placeholder="URL снимка #1 (лява)"
+            class="rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white" />
+          <input id="adminRibbonCenterInput" type="url" placeholder="URL снимка #2 (централна)"
+            class="rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white" />
+          <input id="adminRibbonRightInput" type="url" placeholder="URL снимка #3 (дясна)"
+            class="rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white" />
+        </div>
+        <input id="adminRibbonCaptionInput" type="text" placeholder="Текст под заглавието в лентата..."
+          class="w-full rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white" />
+        <input id="adminPublicTitleInput" type="text" placeholder="Заглавие на публичния канал..."
+          class="w-full rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white" />
+        <textarea id="adminPublicBodyInput" rows="2" placeholder="Описание на публичния канал..."
+          class="w-full rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white"></textarea>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="adminPublicImageInput" type="url" placeholder="URL на публична снимка..."
+            class="rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white" />
+          <input id="adminPublicVideoInput" type="url" placeholder="URL на видео (MP4/WebM или YouTube embed)..."
+            class="rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white" />
+        </div>
+        <button type="submit" class="brutal-btn btn-neon-red px-4 py-1.5 text-xs">ЗАПАЗИ ЛЕНТА И ОПИСАНИЕ</button>
+      </form>
+
+      <form id="adminCatalogForm" class="rounded-xl bg-[#090a0f] border border-rose-900/40 p-3 space-y-2.5">
+        <div class="text-xs font-black text-amber-300 uppercase">➕ ДОБАВИ В FREE / MARKETPLACE / АДМИН ПОСТ</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <select id="adminItemType" class="rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white">
+            <option value="FREE">FREE КОЛЕКЦИЯ</option>
+            <option value="MARKETPLACE">MARKETPLACE</option>
+            <option value="POST">АДМИН ПОСТ</option>
+          </select>
+          <input id="adminItemTitle" type="text" required placeholder="Заглавие..."
+            class="rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white" />
+          <input id="adminItemPrice" type="text" placeholder="Цена (напр. FREE или 25.00 EUR)"
+            class="rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white" />
+        </div>
+        <input id="adminItemMedia" type="url" placeholder="URL на снимка или видео (по избор)"
+          class="w-full rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white" />
+        <textarea id="adminItemDesc" rows="2" required placeholder="Описание..."
+          class="w-full rounded-lg bg-[#0d1018] border border-gray-800 px-2.5 py-1.5 text-xs text-white"></textarea>
+        <button type="submit" class="brutal-btn btn-neon-red px-4 py-1.5 text-xs">ПУБЛИКУВАЙ ЕЛЕМЕНТА</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="marauderModal" class="modal-overlay">
+    <div class="brutal-box w-full max-w-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-rose-900/40 pb-2">
+        <h3 class="text-base font-black text-rose-400 uppercase">🤖 MARAUDER-AI — КОНЗОЛА</h3>
+        <a href="#" data-close-modal="marauderModal" class="brutal-btn btn-dark-steel px-2.5 py-1 text-xs">✕</a>
+      </div>
+      <div id="marauderModelPills" class="flex flex-wrap gap-1.5">
+        <button type="button" data-model="llama3.2:latest" class="model-pill model-red-pill active-model px-2.5 py-1 rounded-full border text-xs font-mono-code">llama3.2:latest</button>
+        <button type="button" data-model="marauder-redteam-v1" class="model-pill model-red-pill px-2.5 py-1 rounded-full border text-xs font-mono-code">marauder-redteam-v1</button>
+        <button type="button" data-model="marauder-osint-v2" class="model-pill model-red-pill px-2.5 py-1 rounded-full border text-xs font-mono-code">marauder-osint-v2</button>
+        <button type="button" data-model="marauder-code-v3" class="model-pill model-red-pill px-2.5 py-1 rounded-full border text-xs font-mono-code">marauder-code-v3</button>
+        <button type="button" data-model="marauder-net-v4" class="model-pill model-red-pill px-2.5 py-1 rounded-full border text-xs font-mono-code">marauder-net-v4</button>
+        <button type="button" data-model="marauder-forensics-v5" class="model-pill model-red-pill px-2.5 py-1 rounded-full border text-xs font-mono-code">marauder-forensics-v5</button>
+        <button type="button" data-model="marauder-script-v6" class="model-pill model-red-pill px-2.5 py-1 rounded-full border text-xs font-mono-code">marauder-script-v6</button>
+        <button type="button" data-model="marauder-ops-v7" class="model-pill model-red-pill px-2.5 py-1 rounded-full border text-xs font-mono-code">marauder-ops-v7</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input id="marauderApiUrlInput" type="text" value="http://127.0.0.1:11434/api/chat" placeholder="http://127.0.0.1:11434/api/chat или /api/marauder"
+          class="rounded-lg bg-[#090a0f] border border-rose-800/60 px-2.5 py-1.5 text-xs font-mono-code text-white focus:outline-none focus:border-rose-500" />
+        <input id="marauderApiKeyInput" type="password" placeholder="API Key (по избор)"
+          class="rounded-lg bg-[#090a0f] border border-rose-800/60 px-2.5 py-1.5 text-xs font-mono-code text-white focus:outline-none focus:border-rose-500" />
+      </div>
+      <div id="marauderLog" class="h-52 overflow-y-auto custom-scroll rounded-xl bg-[#07080d] border border-rose-900/40 p-3 space-y-2 text-xs font-mono-code">
+        <div class="text-rose-400">[MARAUDER-AI] Готов за команди. Избран модел: llama3.2:latest</div>
+      </div>
+      <form id="marauderForm" class="flex gap-2">
+        <input id="marauderPromptInput" type="text" required placeholder="Въведи задача или команда..."
+          class="flex-1 rounded-lg bg-[#090a0f] border border-rose-800/60 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-rose-500" />
+        <button type="submit" class="brutal-btn btn-neon-red px-4 py-2 text-xs sm:text-sm">ИЗПРАТИ</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="collectionModal" class="modal-overlay">
+    <div class="brutal-box w-full max-w-3xl max-h-[85vh] overflow-y-auto custom-scroll p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-rose-900/40 pb-2">
+        <h3 id="collectionModalTitle" class="text-base font-black text-rose-400 uppercase">КОЛЕКЦИЯ</h3>
+        <a href="#" data-close-modal="collectionModal" class="brutal-btn btn-dark-steel px-2.5 py-1 text-xs">✕</a>
+      </div>
+      <div id="collectionModalGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <div id="forumModal" class="modal-overlay">
+    <div class="brutal-box w-full max-w-3xl max-h-[85vh] overflow-y-auto custom-scroll p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-rose-900/40 pb-2">
+        <h3 class="text-base font-black text-rose-400 uppercase">☠️ ПЪЛЕН ФОРУМ — DARKWEBARMY</h3>
+        <a href="#" data-close-modal="forumModal" class="brutal-btn btn-dark-steel px-2.5 py-1 text-xs">✕</a>
+      </div>
+      <div id="modalForumPostsList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <div id="paymentModal" class="modal-overlay">
+    <div class="brutal-box w-full max-w-lg p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-rose-900/40 pb-2">
+        <h3 id="paymentModalTitle" class="text-base font-black text-rose-400 uppercase">💳 ПЛАЩАНИЯ &amp; DARENIE</h3>
+        <a href="#" data-close-modal="paymentModal" class="brutal-btn btn-dark-steel px-2.5 py-1 text-xs">✕</a>
+      </div>
+      <div class="rounded-xl bg-[#090a0f] border border-rose-900/40 p-3 space-y-2 text-xs font-mono-code">
+        <div>КАНАЛИ: <span class="text-amber-300">TOR + PAYPAL + STARS + CRYPTO</span></div>
+        <div>СМЕТКА: <span class="text-rose-300">BWG4AH3MMH8T6 (100 000,00 € EUR)</span></div>
+      </div>
+      <form id="donationForm" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-mono-code text-gray-400 mb-1">МЕТОД</label>
+            <select id="donationMethod" class="w-full rounded-lg bg-[#090a0f] border border-rose-900/60 px-3 py-2 text-xs text-white">
+              <option value="CRYPTO (BTC / XMR / USDT)">CRYPTO (BTC / XMR / USDT)</option>
+              <option value="PAYPAL">PAYPAL</option>
+              <option value="TELEGRAM STARS">TELEGRAM STARS</option>
+              <option value="TOR ONION TRANSFER">TOR ONION TRANSFER</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono-code text-gray-400 mb-1">СУМА (EUR)</label>
+            <input id="donationAmount" type="number" min="1" step="0.01" value="25.00" required
+              class="w-full rounded-lg bg-[#090a0f] border border-rose-900/60 px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+        <button type="submit" class="brutal-btn btn-neon-red w-full py-2 text-xs sm:text-sm">
+          💎 ПОТВЪРДИ ЗАЯВКА ЗА ПЛАЩАНЕ / DARENIE
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'darkwebarmy_marauder_state_v1';
+
+      var DEFAULT_STATE = {
+        currentUser: null,
+        adminSessionActive: false,
+        activeTab: 'reg',
+        selectedModel: 'llama3.2:latest',
+        autoTranslate: {
+          enabled: false,
+          lang: 'bg'
+        },
+        ribbon: {
+          leftImg: 'https://placehold.co/300x300/16060a/ff2442?text=SKULL+LEFT',
+          centerImg: 'https://placehold.co/140x42/14070b/ff2442?text=RIBBON+2',
+          rightImg: 'https://placehold.co/300x300/16060a/ff2442?text=SKULL+RIGHT',
+          caption: 'DARKWEBARMY • MARAUDER-AI • 7 ОБУЧЕНИ МОДЕЛА + LLAMA3.2 • 24/7',
+          publicTitle: '📡 DARKWEBARMY — ОПЕРАТИВЕН ЦЕНТЪР 24/7',
+          publicBody: 'Добре дошли в DARKWEBARMY & MARAUDER-AI. Тук се публикуват безплатни ресурси във FREE, артикули в MARKETPLACE, локални AI модели (llama3.2 + 7 обучени модела) и теми на живо във ФОРУМА.',
+          publicImage: 'https://placehold.co/640x260/12060a/ff2442?text=DARKWEBARMY+LIVE+FEED',
+          publicVideo: ''
+        },
+        users: [],
+        adminPosts: [
+          {
+            id: 'post-init-1',
+            title: 'MARAUDER-AI v7 онлайн',
+            desc: 'Активни са llama3.2:latest и 7 специализирани модела за анализ и автоматизация.'
+          }
+        ],
+        items: [
+          {
+            id: 'item-free-1',
+            type: 'FREE',
+            title: 'Tor & OpSec Starter Pack',
+            price: 'FREE',
+            desc: 'Базов контролен списък за хигиена в браузър и изолирани среди.',
+            media: 'https://placehold.co/480x220/14070b/ff2442?text=FREE+OPSEC+PACK'
+          },
+          {
+            id: 'item-mkt-1',
+            type: 'MARKETPLACE',
+            title: 'Marauder Local Prompt Kit',
+            price: '20.00 EUR',
+            desc: 'Структурирани системни шаблони за локални модели и аналитични задачи.',
+            media: 'https://placehold.co/480x220/1a0905/ff5500?text=MARKETPLACE+KIT'
+          }
+        ],
+        forumPosts: [
+          {
+            id: 'forum-init-1',
+            emblem: '☠️',
+            access: 'FREE',
+            price: '',
+            topDesc: 'Стартова тема за обмен на опит около локални AI модели и сигурност.',
+            bottomQuestion: 'Кой модел от серията Marauder използвате най-често за код и анализ?',
+            author: 'SYSTEM'
+          }
+        ],
+        requests: []
+      };
+
+      function makeFreshDefault() {
+        return {
+          currentUser: null,
+          adminSessionActive: false,
+          activeTab: 'reg',
+          selectedModel: 'llama3.2:latest',
+          autoTranslate: { enabled: false, lang: 'bg' },
+          ribbon: {
+            leftImg: DEFAULT_STATE.ribbon.leftImg,
+            centerImg: DEFAULT_STATE.ribbon.centerImg,
+            rightImg: DEFAULT_STATE.ribbon.rightImg,
+            caption: DEFAULT_STATE.ribbon.caption,
+            publicTitle: DEFAULT_STATE.ribbon.publicTitle,
+            publicBody: DEFAULT_STATE.ribbon.publicBody,
+            publicImage: DEFAULT_STATE.ribbon.publicImage,
+            publicVideo: DEFAULT_STATE.ribbon.publicVideo
+          },
+          users: [],
+          adminPosts: DEFAULT_STATE.adminPosts.slice(),
+          items: DEFAULT_STATE.items.slice(),
+          forumPosts: DEFAULT_STATE.forumPosts.slice(),
+          requests: []
+        };
+      }
+
+      function safeGetStorage() {
+        try {
+          return window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(val) {
+        try {
+          if (window.localStorage) window.localStorage.setItem(STORAGE_KEY, val);
+        } catch (e) {}
+      }
+
+      function loadState() {
+        var base = makeFreshDefault();
+        try {
+          var raw = safeGetStorage();
+          if (!raw) return base;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return base;
+          base.currentUser = parsed.currentUser || null;
+          base.adminSessionActive = Boolean(parsed.adminSessionActive);
+          base.activeTab = parsed.activeTab || 'reg';
+          base.selectedModel = parsed.selectedModel || 'llama3.2:latest';
+          if (parsed.autoTranslate) {
+            base.autoTranslate.enabled = Boolean(parsed.autoTranslate.enabled);
+            base.autoTranslate.lang = parsed.autoTranslate.lang || 'bg';
+          }
+          if (parsed.ribbon) {
+            base.ribbon.leftImg = parsed.ribbon.leftImg || base.ribbon.leftImg;
+            base.ribbon.centerImg = parsed.ribbon.centerImg || base.ribbon.centerImg;
+            base.ribbon.rightImg = parsed.ribbon.rightImg || base.ribbon.rightImg;
+            base.ribbon.caption = parsed.ribbon.caption || base.ribbon.caption;
+            base.ribbon.publicTitle = parsed.ribbon.publicTitle || base.ribbon.publicTitle;
+            base.ribbon.publicBody = parsed.ribbon.publicBody || base.ribbon.publicBody;
+            base.ribbon.publicImage = parsed.ribbon.publicImage || base.ribbon.publicImage;
+            base.ribbon.publicVideo = parsed.ribbon.publicVideo || '';
+          }
+          if (parsed.users && parsed.users.length) base.users = parsed.users;
+          if (parsed.adminPosts && parsed.adminPosts.length) base.adminPosts = parsed.adminPosts;
+          if (parsed.items && parsed.items.length) base.items = parsed.items;
+          if (parsed.forumPosts && parsed.forumPosts.length) base.forumPosts = parsed.forumPosts;
+          if (parsed.requests && parsed.requests.length) base.requests = parsed.requests;
+          return base;
+        } catch (e) {
+          return base;
+        }
+      }
+
+      var state = loadState();
+
+      function saveState() {
+        safeSetStorage(JSON.stringify(state));
+      }
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showMessage(text, tone) {
+        var box = document.getElementById('portalMessageBox');
+        if (!box) return;
+        var cls = 'border-rose-600/70 bg-rose-950/75 text-rose-200';
+        if (tone === 'success') cls = 'border-emerald-500/70 bg-emerald-950/75 text-emerald-200';
+        if (tone === 'error') cls = 'border-red-500 bg-red-950/85 text-red-200';
+        box.className = 'w-full sm:w-auto px-3 py-1 rounded-lg border font-mono-code text-xs ' + cls;
+        box.textContent = text;
+      }
+
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.className = el.className.replace(/\bis-open\b/g, '').trim() + ' is-open';
+      }
+
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.className = el.className.replace(/\bis-open\b/g, '').trim();
+      }
+
+      function setMainTab(tabName) {
+        state.activeTab = tabName || 'reg';
+        saveState();
+        var btns = document.querySelectorAll('.main-tab-btn');
+        for (var i = 0; i < btns.length; i++) {
+          var isCurrent = btns[i].getAttribute('data-main-tab') === state.activeTab;
+          btns[i].className = 'main-tab-btn brutal-btn px-3 py-1.5 text-xs ' + (isCurrent ? 'btn-neon-red' : 'btn-dark-steel');
+        }
+      }
+
+      function renderVideoBlock(url) {
+        var container = document.getElementById('publicInfoVideoContainer');
+        if (!container) return;
+        var clean = (url || '').replace(/^\s+|\s+$/g, '');
+        if (!clean) {
+          container.innerHTML = 'Няма зададено видео (качва се от ADMIN PANEL).';
+          return;
+        }
+        var safeUrl = escapeHtml(clean);
+        var ytMatch = clean.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+        if (ytMatch && ytMatch[1]) {
+          container.innerHTML = '<iframe src="https://www.youtube.com/embed/' + escapeHtml(ytMatch[1]) + '" class="w-full h-full" allowfullscreen></iframe>';
+          return;
+        }
+        container.innerHTML = '<video src="' + safeUrl + '" controls class="w-full h-full object-cover"></video>';
+      }
+
+      function renderRibbonAndInfo() {
+        var r = state.ribbon;
+        document.getElementById('ribbonLeftImg').src = r.leftImg;
+        document.getElementById('ribbonCenterImg').src = r.centerImg;
+        document.getElementById('ribbonRightImg').src = r.rightImg;
+        document.getElementById('ribbonCaptionText').textContent = r.caption;
+        document.getElementById('publicInfoTitle').textContent = r.publicTitle;
+        document.getElementById('publicInfoBody').textContent = r.publicBody;
+        document.getElementById('publicInfoImage').src = r.publicImage;
+        renderVideoBlock(r.publicVideo);
+      }
+
+      function renderUsers() {
+        var badge = document.getElementById('currentUserBadge');
+        var logoutBtn = document.getElementById('logoutBtn');
+        var adminBadge = document.getElementById('adminSessionBadge');
+        badge.textContent = state.currentUser ? (state.currentUser.username + ' (' + state.currentUser.role + ')') : 'ГОСТ';
+        logoutBtn.className = (state.currentUser ? '' : 'hidden ') + 'brutal-btn btn-dark-steel px-3 py-2 text-xs text-rose-300';
+        adminBadge.className = (state.adminSessionActive ? '' : 'hidden ') + 'ml-2 px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-600/60';
+
+        document.getElementById('registeredCountLabel').textContent = String(state.users.length);
+        var list = document.getElementById('registeredUsersList');
+        if (!state.users.length) {
+          list.innerHTML = '<div class="text-gray-500 font-mono-code">Все още няма регистрирани акаунти.</div>';
+          return;
+        }
+        var rows = [];
+        for (var i = 0; i < state.users.length; i++) {
+          var u = state.users[i];
+          rows.push('<div class="flex items-center justify-between rounded bg-[#0c0e16] border border-gray-800/80 px-2.5 py-1">' +
+            '<span class="font-bold text-rose-300">' + escapeHtml(u.username) + '</span>' +
+            '<span class="text-[10px] font-mono-code text-amber-300">' + escapeHtml(u.role) + '</span>' +
+            '</div>');
+        }
+        list.innerHTML = rows.join('');
+      }
+
+      function renderAdminPosts() {
+        var list = document.getElementById('adminPostsList');
+        if (!state.adminPosts.length) {
+          list.innerHTML = '<div class="text-gray-500">Няма публикувани постове.</div>';
+          return;
+        }
+        var rows = [];
+        for (var i = 0; i < state.adminPosts.length; i++) {
+          var p = state.adminPosts[i];
+          rows.push('<div class="rounded-lg bg-[#0d1018] border border-rose-900/30 p-2 space-y-0.5">' +
+            '<div class="font-bold text-rose-300">' + escapeHtml(p.title) + '</div>' +
+            '<div class="text-gray-300">' + escapeHtml(p.desc) + '</div>' +
+            '</div>');
+        }
+        list.innerHTML = rows.join('');
+      }
+
+      function renderRequests() {
+        var list = document.getElementById('userRequestsList');
+        if (!state.requests.length) {
+          list.innerHTML = '<div class="text-gray-500">Няма изпратени заявки.</div>';
+          return;
+        }
+        var rows = [];
+        for (var i = 0; i < state.requests.length; i++) {
+          var r = state.requests[i];
+          rows.push('<div class="rounded bg-[#0d1018] border border-gray-800 px-2 py-1 text-gray-300">' +
+            '<span class="text-amber-300 font-bold">' + escapeHtml(r.author || 'Анонимен') + ':</span> ' + escapeHtml(r.subject) +
+            '</div>');
+        }
+        list.innerHTML = rows.join('');
+      }
+
+      function itemCardHtml(item) {
+        var isFree = item.type === 'FREE';
+        var badgeClass = isFree
+          ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
+          : 'bg-amber-950/80 text-amber-300 border-amber-500/40';
+        var mediaHtml = item.media
+          ? '<img src="' + escapeHtml(item.media) + '" alt="' + escapeHtml(item.title) + '" class="w-full h-28 object-cover rounded-lg border border-gray-800" onerror="this.style.display=\'none\'" />'
+          : '';
+        return '<article class="rounded-xl bg-[#090a0f] border border-rose-900/40 p-3 flex flex-col justify-between gap-2">' +
+          '<div class="space-y-2">' +
+          mediaHtml +
+          '<div class="flex items-center justify-between gap-2">' +
+          '<span class="px-2 py-0.5 rounded border text-[10px] font-mono-code font-bold ' + badgeClass + '">' + escapeHtml(item.type) + '</span>' +
+          '<span class="text-xs font-mono-code text-rose-300 font-bold">' + escapeHtml(item.price || (isFree ? 'FREE' : 'PAID')) + '</span>' +
+          '</div>' +
+          '<h3 class="text-sm font-black text-white">' + escapeHtml(item.title) + '</h3>' +
+          '<p class="text-xs text-gray-400">' + escapeHtml(item.desc) + '</p>' +
+          '</div></article>';
+      }
+
+      function renderCollectionGrid() {
+        var grid = document.getElementById('mainCollectionGrid');
+        var cards = [];
+        for (var i = 0; i < state.items.length; i++) {
+          var it = state.items[i];
+          if (it.type === 'FREE' || it.type === 'MARKETPLACE') {
+            cards.push(itemCardHtml(it));
+          }
+        }
+        grid.innerHTML = cards.length ? cards.join('') : '<div class="text-xs text-gray-500 col-span-full">Няма налични елементи.</div>';
+      }
+
+      function forumCardHtml(post) {
+        var isPaid = post.access === 'PAID';
+        var badgeClass = isPaid
+          ? 'bg-amber-950/70 text-amber-300 border-amber-500/40'
+          : 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40';
+        return '<article class="rounded-xl bg-[#090a0f] border border-rose-900/40 p-3 space-y-2">' +
+          '<div class="flex items-center justify-between gap-2 text-xs font-mono-code">' +
+          '<span class="text-base">' + escapeHtml(post.emblem || '☠️') + ' <strong class="text-rose-300">' + escapeHtml(post.author || 'OPERATOR') + '</strong></span>' +
+          '<span class="px-2 py-0.5 rounded border ' + badgeClass + '">' +
+          escapeHtml(post.access) + (isPaid && post.price ? (' • ' + escapeHtml(post.price)) : '') +
+          '</span></div>' +
+          '<p class="text-xs sm:text-sm text-gray-200">' + escapeHtml(post.topDesc) + '</p>' +
+          '<div class="rounded-lg bg-[#0d1018] border border-amber-900/40 px-2.5 py-1.5 text-xs text-amber-200">' +
+          '<strong>ВЪПРОС:</strong> ' + escapeHtml(post.bottomQuestion) +
+          '</div></article>';
+      }
+
+      function renderForumPosts() {
+        var cards = [];
+        for (var i = 0; i < state.forumPosts.length; i++) {
+          cards.push(forumCardHtml(state.forumPosts[i]));
+        }
+        var html = cards.length ? cards.join('') : '<div class="text-xs text-gray-500">Няма публикации във форума.</div>';
+        document.getElementById('directForumPostsList').innerHTML = html;
+        document.getElementById('modalForumPostsList').innerHTML = html;
+      }
+
+      function syncTranslateControls() {
+        var toggle = document.getElementById('torAutoTranslateToggle');
+        var select = document.getElementById('torLanguageSelect');
+        toggle.checked = Boolean(state.autoTranslate.enabled);
+        select.value = state.autoTranslate.lang || 'bg';
+        document.documentElement.lang = state.autoTranslate.lang || 'bg';
+      }
+
+      function openFilteredCollection(filterType) {
+        var isFree = filterType === 'FREE';
+        document.getElementById('collectionModalTitle').textContent = isFree ? '🎁 FREE КОЛЕКЦИЯ' : '🛒 MARKETPLACE';
+        var cards = [];
+        for (var i = 0; i < state.items.length; i++) {
+          if (state.items[i].type === filterType) cards.push(itemCardHtml(state.items[i]));
+        }
+        document.getElementById('collectionModalGrid').innerHTML = cards.length
+          ? cards.join('')
+          : '<div class="text-xs text-gray-500 col-span-full">Няма елементи в тази секция.</div>';
+        openModal('collectionModal');
+      }
+
+      function openPayment(title) {
+        document.getElementById('paymentModalTitle').textContent = title || '💳 ПЛАЩАНИЯ & DARENIE';
+        openModal('paymentModal');
+      }
+
+      function openAdminFlow() {
+        if (state.adminSessionActive) {
+          openModal('adminPanelModal');
+        } else {
+          openModal('adminGateModal');
+        }
+      }
+
+      function findInteractiveTarget(el) {
+        var curr = el;
+        while (curr && curr !== document.body) {
+          if (curr.tagName === 'BUTTON' || curr.tagName === 'A' || curr.getAttribute('data-close-modal') || curr.getAttribute('data-action') || curr.getAttribute('data-main-tab') || curr.getAttribute('data-emblem') || curr.getAttribute('data-model')) {
+            return curr;
+          }
+          curr = curr.parentNode;
+        }
+        return null;
+      }
+
+      document.addEventListener('click', function (event) {
+        var target = findInteractiveTarget(event.target);
+        if (!target) return;
+
+        var closeId = target.getAttribute('data-close-modal');
+        if (closeId) {
+          closeModal(closeId);
+          showMessage('Прозорецът е затворен.', 'info');
+          return;
+        }
+
+        var tabName = target.getAttribute('data-main-tab');
+        if (tabName) {
+          setMainTab(tabName);
+          showMessage('Активен таб: ' + tabName.toUpperCase(), 'info');
+          return;
+        }
+
+        var emblem = target.getAttribute('data-emblem');
+        if (emblem) {
+          document.getElementById('forumEmblemInput').value = emblem;
+          document.getElementById('forumEmblemSelect').value = emblem;
+          showMessage('Избрана иконка: ' + emblem, 'info');
+          return;
+        }
+
+        var model = target.getAttribute('data-model');
+        if (model) {
+          var pills = document.querySelectorAll('.model-pill');
+          for (var i = 0; i < pills.length; i++) {
+            pills[i].className = 'model-pill model-red-pill px-2.5 py-1 rounded-full border text-xs font-mono-code';
+          }
+          target.className = 'model-pill model-red-pill active-model px-2.5 py-1 rounded-full border text-xs font-mono-code';
+          state.selectedModel = model;
+          saveState();
+          var log = document.getElementById('marauderLog');
+          log.innerHTML += '<div class="text-amber-300">[MODEL] Активен модел: ' + escapeHtml(model) + '</div>';
+          log.scrollTop = log.scrollHeight;
+          return;
+        }
+
+        var action = target.getAttribute('data-action');
+        if (action === 'open-modal') {
+          var modalId = target.getAttribute('data-modal');
+          if (modalId) {
+            openModal(modalId);
+            showMessage('Отворен прозорец: ' + modalId, 'info');
+          }
+        } else if (action === 'collection') {
+          var flt = target.getAttribute('data-filter') || 'FREE';
+          openFilteredCollection(flt);
+          showMessage('Отворена секция: ' + flt, 'info');
+        } else if (action === 'payment') {
+          var pTitle = target.getAttribute('data-pay-title') || '💳 ПЛАЩАНИЯ & DARENIE';
+          openPayment(pTitle);
+          showMessage('Отворено меню: ' + pTitle, 'info');
+        } else if (action === 'admin-gate') {
+          openAdminFlow();
+          showMessage('Отворен административен достъп.', 'info');
+        } else if (action === 'logout') {
+          state.currentUser = null;
+          saveState();
+          renderUsers();
+          showMessage('Излязохте от потребителския акаунт.', 'info');
+        }
+      });
+
+      document.getElementById('forumEmblemSelect').addEventListener('change', function (e) {
+        document.getElementById('forumEmblemInput').value = e.target.value;
+      });
+
+      document.getElementById('registerForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var username = document.getElementById('regUsername').value.replace(/^\s+|\s+$/g, '');
+        var contact = document.getElementById('regContact').value.replace(/^\s+|\s+$/g, '');
+        var password = document.getElementById('regPassword').value;
+        var role = document.getElementById('regRole').value;
+        var bio = document.getElementById('regBio').value.replace(/^\s+|\s+$/g, '');
+
+        if (!username || !contact || !password) {
+          showMessage('Попълни задължителните полета за регистрация.', 'error');
+          return;
+        }
+        for (var i = 0; i < state.users.length; i++) {
+          if (state.users[i].username.toLowerCase() === username.toLowerCase()) {
+            showMessage('Това потребителско име вече е заето.', 'error');
+            return;
+          }
+        }
+        state.users.push({ username: username, contact: contact, password: password, role: role, bio: bio });
+        state.currentUser = { username: username, role: role };
+        saveState();
+        renderUsers();
+        e.target.reset();
+        showMessage('Регистриран и влязъл като ' + username + '.', 'success');
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var username = document.getElementById('loginUsername').value.replace(/^\s+|\s+$/g, '');
+        var password = document.getElementById('loginPassword').value;
+        var found = null;
+        for (var i = 0; i < state.users.length; i++) {
+          if (state.users[i].username.toLowerCase() === username.toLowerCase() && state.users[i].password === password) {
+            found = state.users[i];
+            break;
+          }
+        }
+        if (!found) {
+          showMessage('Невалидно потребителско име или парола.', 'error');
+          return;
+        }
+        state.currentUser = { username: found.username, role: found.role };
+        saveState();
+        renderUsers();
+        closeModal('loginModal');
+        e.target.reset();
+        showMessage('Добре дошъл, ' + found.username + '.', 'success');
+      });
+
+      document.getElementById('adminGateForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var acc = document.getElementById('gateAccountInput').value.replace(/^\s+|\s+$/g, '');
+        var tok = document.getElementById('gateTokenInput').value.replace(/^\s+|\s+$/g, '');
+        var pass = document.getElementById('gatePasswordInput').value;
+        if (!acc || !tok || !pass) {
+          showMessage('Въведи ACCAUNT, TOKEN и парола.', 'error');
+          return;
+        }
+        if (acc !== 'ADMIRALERROR' || tok !== '961228' || pass !== '931223AASS@') {
+          showMessage('Невалиден ACCAUNT, TOKEN или парола.', 'error');
+          return;
+        }
+        state.adminSessionActive = true;
+        saveState();
+        renderUsers();
+
+        document.getElementById('adminRibbonLeftInput').value = state.ribbon.leftImg || '';
+        document.getElementById('adminRibbonCenterInput').value = state.ribbon.centerImg || '';
+        document.getElementById('adminRibbonRightInput').value = state.ribbon.rightImg || '';
+        document.getElementById('adminRibbonCaptionInput').value = state.ribbon.caption || '';
+        document.getElementById('adminPublicTitleInput').value = state.ribbon.publicTitle || '';
+        document.getElementById('adminPublicBodyInput').value = state.ribbon.publicBody || '';
+        document.getElementById('adminPublicImageInput').value = state.ribbon.publicImage || '';
+        document.getElementById('adminPublicVideoInput').value = state.ribbon.publicVideo || '';
+
+        closeModal('adminGateModal');
+        openModal('adminPanelModal');
+      });
+
+      document.getElementById('adminRibbonForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!state.adminSessionActive) {
+          showMessage('Първо премини през ADMIN GATE.', 'error');
+          return;
+        }
+        state.ribbon = {
+          leftImg: document.getElementById('adminRibbonLeftInput').value.replace(/^\s+|\s+$/g, '') || state.ribbon.leftImg,
+          centerImg: document.getElementById('adminRibbonCenterInput').value.replace(/^\s+|\s+$/g, '') || state.ribbon.centerImg,
+          rightImg: document.getElementById('adminRibbonRightInput').value.replace(/^\s+|\s+$/g, '') || state.ribbon.rightImg,
+          caption: document.getElementById('adminRibbonCaptionInput').value.replace(/^\s+|\s+$/g, '') || state.ribbon.caption,
+          publicTitle: document.getElementById('adminPublicTitleInput').value.replace(/^\s+|\s+$/g, '') || state.ribbon.publicTitle,
+          publicBody: document.getElementById('adminPublicBodyInput').value.replace(/^\s+|\s+$/g, '') || state.ribbon.publicBody,
+          publicImage: document.getElementById('adminPublicImageInput').value.replace(/^\s+|\s+$/g, '') || state.ribbon.publicImage,
+          publicVideo: document.getElementById('adminPublicVideoInput').value.replace(/^\s+|\s+$/g, '')
+        };
+        saveState();
+        renderRibbonAndInfo();
+        showMessage('Лентата и публичното описание са обновени.', 'success');
+      });
+
+      document.getElementById('adminCatalogForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!state.adminSessionActive) {
+          showMessage('Първо премини през ADMIN GATE.', 'error');
+          return;
+        }
+        var type = document.getElementById('adminItemType').value;
+        var title = document.getElementById('adminItemTitle').value.replace(/^\s+|\s+$/g, '');
+        var price = document.getElementById('adminItemPrice').value.replace(/^\s+|\s+$/g, '');
+        var media = document.getElementById('adminItemMedia').value.replace(/^\s+|\s+$/g, '');
+        var desc = document.getElementById('adminItemDesc').value.replace(/^\s+|\s+$/g, '');
+
+        if (type === 'POST') {
+          state.adminPosts.unshift({ id: 'post-' + (new Date().getTime()), title: title, desc: desc });
+          renderAdminPosts();
+        } else {
+          state.items.unshift({
+            id: 'item-' + (new Date().getTime()),
+            type: type,
+            title: title,
+            price: price || (type === 'FREE' ? 'FREE' : 'PAID'),
+            desc: desc,
+            media: media
+          });
+          renderCollectionGrid();
+        }
+        saveState();
+        e.target.reset();
+        showMessage('Публикувано в ' + type + '.', 'success');
+      });
+
+      document.getElementById('forumPostForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var emblem = document.getElementById('forumEmblemInput').value.replace(/^\s+|\s+$/g, '') || '☠️';
+        var access = document.getElementById('forumAccessType').value;
+        var price = document.getElementById('forumPriceInput').value.replace(/^\s+|\s+$/g, '');
+        var topDesc = document.getElementById('forumTopDescInput').value.replace(/^\s+|\s+$/g, '');
+        var bottomQuestion = document.getElementById('forumBottomQuestionInput').value.replace(/^\s+|\s+$/g, '');
+
+        if (!topDesc || !bottomQuestion) {
+          showMessage('Попълни описанието отгоре и въпроса отдолу.', 'error');
+          return;
+        }
+        state.forumPosts.unshift({
+          id: 'forum-' + (new Date().getTime()),
+          emblem: emblem,
+          access: access,
+          price: price,
+          topDesc: topDesc,
+          bottomQuestion: bottomQuestion,
+          author: state.currentUser ? state.currentUser.username : 'ГОСТ'
+        });
+        saveState();
+        renderForumPosts();
+        e.target.reset();
+        document.getElementById('forumEmblemInput').value = '☠️';
+        document.getElementById('forumEmblemSelect').value = '☠️';
+        showMessage('Темата е публикувана във форума.', 'success');
+      });
+
+      document.getElementById('userRequestForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var author = document.getElementById('reqAuthor').value.replace(/^\s+|\s+$/g, '') || (state.currentUser && state.currentUser.username) || 'Анонимен';
+        var subject = document.getElementById('reqSubject').value.replace(/^\s+|\s+$/g, '');
+        var message = document.getElementById('reqMessage').value.replace(/^\s+|\s+$/g, '');
+        if (!subject || !message) return;
+
+        state.requests.unshift({ id: 'req-' + (new Date().getTime()), author: author, subject: subject, message: message });
+        saveState();
+        renderRequests();
+        e.target.reset();
+        showMessage('Заявката е записана.', 'success');
+      });
+
+      document.getElementById('marauderForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('marauderPromptInput');
+        var apiUrlEl = document.getElementById('marauderApiUrlInput');
+        var apiKeyEl = document.getElementById('marauderApiKeyInput');
+        var prompt = input.value.replace(/^\s+|\s+$/g, '');
+        if (!prompt) return;
+
+        var apiUrl = (apiUrlEl && apiUrlEl.value ? apiUrlEl.value : 'http://127.0.0.1:11434/api/chat').replace(/^\s+|\s+$/g, '');
+        var apiKey = apiKeyEl && apiKeyEl.value ? apiKeyEl.value : '';
+        var log = document.getElementById('marauderLog');
+
+        log.innerHTML += '<div class="text-white">&gt; ' + escapeHtml(prompt) + '</div>';
+        var pendingId = 'ai-pending-' + (new Date().getTime());
+        log.innerHTML += '<div id="' + pendingId + '" class="text-amber-300">[' + escapeHtml(state.selectedModel) + '] Свързва се с ' + escapeHtml(apiUrl) + '...</div>';
+        log.scrollTop = log.scrollHeight;
+        input.value = '';
+
+        var headers = { 'Content-Type': 'application/json' };
+        if (apiKey) headers['Authorization'] = 'Bearer ' + apiKey;
+
+        var isOllamaChat = /\/api\/chat/i.test(apiUrl);
+        var isServerProxy = /^\/api\/marauder/i.test(apiUrl);
+        var payload = isServerProxy
+          ? {
+              model: state.selectedModel,
+              prompt: prompt,
+              apiKey: apiKey
+            }
+          : (isOllamaChat
+              ? {
+                  model: state.selectedModel,
+                  stream: false,
+                  messages: [{ role: 'user', content: prompt }]
+                }
+              : {
+                  model: state.selectedModel,
+                  prompt: prompt,
+                  stream: false
+                });
+
+        var timedOut = false;
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timerId = setTimeout(function () {
+          timedOut = true;
+          if (controller) controller.abort();
+        }, 15000);
+
+        var fetchOpts = {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify(payload)
+        };
+        if (controller) fetchOpts.signal = controller.signal;
+
+        fetch(apiUrl, fetchOpts)
+          .then(function (res) {
+            clearTimeout(timerId);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            var reply = '';
+            if (data && typeof data.reply === 'string') reply = data.reply;
+            else if (data && data.message && typeof data.message.content === 'string') reply = data.message.content;
+            else if (data && typeof data.response === 'string') reply = data.response;
+            else if (data && data.choices && data.choices[0] && data.choices[0].message && typeof data.choices[0].message.content === 'string') {
+              reply = data.choices[0].message.content;
+            } else {
+              reply = JSON.stringify(data);
+            }
+
+            var pendingEl = document.getElementById(pendingId);
+            if (pendingEl) {
+              pendingEl.className = 'text-emerald-300';
+              pendingEl.innerHTML = '<strong>[' + escapeHtml(state.selectedModel) + ']</strong> ' + escapeHtml(reply);
+            }
+            log.scrollTop = log.scrollHeight;
+          })
+          .catch(function (err) {
+            clearTimeout(timerId);
+            var reason = timedOut ? 'Timeout (15s)' : (err && err.message ? err.message : 'Network error');
+            var pendingEl = document.getElementById(pendingId);
+            if (pendingEl) {
+              pendingEl.className = 'text-rose-300';
+              pendingEl.innerHTML = '[' + escapeHtml(state.selectedModel) + '] Няма връзка с ' + escapeHtml(apiUrl) + ' (' + escapeHtml(reason) + '). Провери дали локалният сървър е пуснат и позволява CORS.';
+            }
+            log.scrollTop = log.scrollHeight;
+          });
+      });
+
+      document.getElementById('donationForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var method = document.getElementById('donationMethod').value;
+        var amount = document.getElementById('donationAmount').value;
+        closeModal('paymentModal');
+        showMessage('Записана заявка за ' + amount + ' EUR чрез ' + method + '.', 'success');
+      });
+
+      document.getElementById('torAutoTranslateToggle').addEventListener('change', function (e) {
+        state.autoTranslate.enabled = e.target.checked;
+        saveState();
+        showMessage(
+          state.autoTranslate.enabled
+            ? ('AUTO-TRANSLATE включен (' + state.autoTranslate.lang.toUpperCase() + ').')
+            : 'AUTO-TRANSLATE изключен.',
+          'info'
+        );
+      });
+
+      document.getElementById('torLanguageSelect').addEventListener('change', function (e) {
+        state.autoTranslate.lang = e.target.value;
+        document.documentElement.lang = state.autoTranslate.lang;
+        saveState();
+        showMessage('Избран език: ' + state.autoTranslate.lang.toUpperCase() + '.', 'info');
+      });
+
+      renderRibbonAndInfo();
+      renderUsers();
+      renderAdminPosts();
+      renderRequests();
+      renderCollectionGrid();
+      renderForumPosts();
+      syncTranslateControls();
+      setMainTab(state.activeTab || 'reg');
+    })();
+  </script>
+</body>
+</html>

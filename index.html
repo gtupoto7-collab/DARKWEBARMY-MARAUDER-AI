@@ -5357,7 +5357,15 @@ setInterval(pullCloudState, 15000);
 
 
 
-<!-- DARKWEBSITE_BUTTONS_FIX_START -->
+
+
+
+
+
+
+
+
+<!-- DWA_EXACT_FUNCTION_ROUTING_START -->
 <script>
 (function () {
   var ALL_MODALS = [
@@ -5371,10 +5379,10 @@ setInterval(pullCloudState, 15000);
     "marketModal"
   ];
 
-  function hideOthers(keepId) {
+  function closeAllModals(exceptId) {
     for (var i = 0; i < ALL_MODALS.length; i++) {
       var id = ALL_MODALS[i];
-      if (id === keepId) continue;
+      if (id === exceptId) continue;
       var el = document.getElementById(id);
       if (el) {
         el.style.setProperty("display", "none", "important");
@@ -5382,25 +5390,25 @@ setInterval(pullCloudState, 15000);
     }
   }
 
-  function ensureModal(id, title, bodyHtml) {
+  function ensureModalBox(id, title, bodyHtml) {
     var el = document.getElementById(id);
     if (!el) {
       el = document.createElement("div");
       el.id = id;
       el.innerHTML =
         '<div style="background:#0b1120;color:#f8fafc;border:1px solid #38bdf8;border-radius:12px;padding:22px;max-width:740px;width:100%;max-height:86vh;overflow:auto;position:relative;">' +
-          '<button type="button" data-dw-close="1" style="position:absolute;top:10px;right:12px;background:#1e293b;color:#fff;border:1px solid #64748b;border-radius:6px;padding:4px 10px;cursor:pointer;">X</button>' +
+          '<button type="button" data-dwa-exact-close="1" style="position:absolute;top:10px;right:12px;background:#1e293b;color:#fff;border:1px solid #64748b;border-radius:6px;padding:4px 10px;cursor:pointer;">X</button>' +
           '<h3 style="margin:0 0 12px 0;">' + title + '</h3>' +
-          '<div id="' + id + '_content">' + bodyHtml + '</div>' +
+          '<div id="' + id + '_body">' + bodyHtml + '</div>' +
         '</div>';
       document.body.appendChild(el);
     }
     return el;
   }
 
-  function openSingle(id, title, bodyHtml) {
-    hideOthers(id);
-    var el = ensureModal(id, title, bodyHtml || ("Опция: " + title));
+  function showOnlyModal(id, title, bodyHtml) {
+    closeAllModals(id);
+    var el = ensureModalBox(id, title, bodyHtml || ("Опция: " + title));
     el.classList.remove("hidden", "hide", "d-none", "closed");
     el.removeAttribute("hidden");
     el.style.setProperty("display", "flex", "important");
@@ -5425,18 +5433,18 @@ setInterval(pullCloudState, 15000);
       ch.style.setProperty("z-index", "2147483647", "important");
     }
 
-    if (!el.dataset.dwCloseBound) {
-      el.dataset.dwCloseBound = "1";
+    if (!el.dataset.dwaExactCloseBound) {
+      el.dataset.dwaExactCloseBound = "1";
       el.addEventListener("click", function (ev) {
-        if (ev.target === el || (ev.target && ev.target.closest && ev.target.closest("[data-dw-close='1']"))) {
+        if (ev.target === el || (ev.target && ev.target.closest && ev.target.closest("[data-dwa-exact-close='1']"))) {
           el.style.setProperty("display", "none", "important");
         }
       });
-      el.querySelectorAll("button").forEach(function (b) {
-        var t = (((b.innerText || b.textContent) || "")).trim().toUpperCase();
-        var oc = (b.getAttribute("onclick") || "").toLowerCase();
+      el.querySelectorAll("button").forEach(function (btn) {
+        var t = (((btn.innerText || btn.textContent) || "")).trim().toUpperCase();
+        var oc = (btn.getAttribute("onclick") || "").toLowerCase();
         if (t === "X" || t === "✕" || t === "×" || t === "CLOSE" || t === "ЗАТВОРИ" || oc.indexOf("closemodal") !== -1) {
-          b.addEventListener("click", function (ev) {
+          btn.addEventListener("click", function (ev) {
             ev.preventDefault();
             el.style.setProperty("display", "none", "important");
           });
@@ -5446,73 +5454,71 @@ setInterval(pullCloudState, 15000);
     return el;
   }
 
-  function applyCyberOptionAuto() {
-    window.__DW_CYBER_OPTION_ACTIVE = true;
-    var sec = ensureModal(
+  function attachCyberOptionAutomatically() {
+    window.__DWA_CYBER_OPTION_ENABLED = true;
+    var sec = ensureModalBox(
       "securityModal",
       "Cyber Security — Автоматично добавена опция от Админ",
-      '<div id="cyberAutoBadge" style="padding:10px 12px;border-radius:8px;background:#0f172a;border:1px solid #22c55e;color:#86efac;margin-bottom:12px;">' +
+      '<div id="dwaCyberAutoNotice" style="padding:10px 12px;border-radius:8px;background:#0f172a;border:1px solid #22c55e;color:#86efac;margin-bottom:12px;">' +
         'Cyber опцията е автоматично добавена и активирана след админ входа.' +
       '</div>' +
       '<label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">' +
-        '<input type="checkbox" id="cyberAutoOptionToggle" checked />' +
-        '<span>Cyber опция: Активна (SSU / Защити / Скриптове)</span>' +
+        '<input type="checkbox" id="dwaCyberOptionActive" checked />' +
+        '<span>Cyber опция: Активна</span>' +
       '</label>'
     );
-    var toggle = sec.querySelector("#cyberAutoOptionToggle");
-    if (toggle) toggle.checked = true;
+    var cb = sec.querySelector("#dwaCyberOptionActive");
+    if (cb) cb.checked = true;
     return sec;
   }
 
-  function openAdminThenAttachCyber() {
-    var adminModal = openSingle(
+  function runAdminThenCyberFlow() {
+    var adm = showOnlyModal(
       "adminLoginModal",
       "Админ вход — Автоматично добавяне на Cyber опцията",
       '<p style="margin:0 0 12px 0;">Влез като администратор — Cyber опцията се добавя автоматично.</p>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">' +
-        '<input id="dwAdminUserInput" type="text" placeholder="Admin user" style="padding:8px 10px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff;" />' +
-        '<input id="dwAdminPassInput" type="password" placeholder="Admin pass" style="padding:8px 10px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff;" />' +
-        '<button id="dwAdminConfirmBtn" type="button" style="padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;border:0;cursor:pointer;">Влез и отвори Cyber</button>' +
+        '<input id="dwaAdmUser" type="text" placeholder="Admin user" style="padding:8px 10px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff;" />' +
+        '<input id="dwaAdmPass" type="password" placeholder="Admin pass" style="padding:8px 10px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff;" />' +
+        '<button id="dwaAdmLoginGo" type="button" style="padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;border:0;cursor:pointer;">Влез и активирай Cyber</button>' +
       '</div>' +
-      '<div id="dwAdminCyberStatus" style="color:#86efac;font-size:13px;">Cyber опцията е готова и закачена автоматично.</div>'
+      '<div style="color:#86efac;font-size:13px;">Cyber опцията е автоматично закачена.</div>'
     );
 
-    // Веднага подготвяме и активираме Cyber опцията във фона
-    applyCyberOptionAuto();
-    // Връщаме фокуса върху админ прозореца първо, за да влезе потребителят
-    openSingle("adminLoginModal", "Админ вход — Автоматично добавяне на Cyber опцията");
+    attachCyberOptionAutomatically();
+    showOnlyModal("adminLoginModal", "Админ вход — Автоматично добавяне на Cyber опцията");
 
-    var confirmBtn = adminModal.querySelector("#dwAdminConfirmBtn");
-    if (confirmBtn && !confirmBtn.dataset.bound) {
-      confirmBtn.dataset.bound = "1";
-      confirmBtn.addEventListener("click", function () {
-        applyCyberOptionAuto();
-        openSingle("securityModal", "Cyber Security — Автоматично добавена опция от Админ");
+    var goBtn = adm.querySelector("#dwaAdmLoginGo");
+    if (goBtn && !goBtn.dataset.dwaBound) {
+      goBtn.dataset.dwaBound = "1";
+      goBtn.addEventListener("click", function () {
+        attachCyberOptionAutomatically();
+        showOnlyModal("securityModal", "Cyber Security — Автоматично добавена опция от Админ");
       });
     }
   }
 
-  function resolveOption(id, txt) {
+  function detectExactFunction(id, txt) {
     if (id === "AUTHNAVBTN" || txt === "REGISTER / LOGIN" || txt === "REGISTER" || txt === "LOGIN" || txt.indexOf("РЕГИСТРАЦИЯ") !== -1 || txt.indexOf("ЛОГИН") !== -1) {
-      return { action: "auth", modalId: "authModal", title: "Регистрация / Логин" };
+      return { kind: "single", modalId: "authModal", title: "Регистрация / Логин" };
     }
-    if (txt.indexOf("FORUM") !== -1 || txt.indexOf("ФОРУМ") !== -1) {
-      return { action: "modal", modalId: "forumModal", title: "Форум" };
+    if (txt === "FORUM" || txt === "ФОРУМ" || txt.indexOf("FORUM") === 0 || txt.indexOf("ФОРУМ") === 0) {
+      return { kind: "single", modalId: "forumModal", title: "Форум" };
     }
     if (txt.indexOf("FREE") !== -1 || txt.indexOf("CARD GEN") !== -1) {
-      return { action: "modal", modalId: "freeModal", title: "Free Card Gen" };
+      return { kind: "single", modalId: "freeModal", title: "Free Card Gen" };
     }
     if (txt.indexOf("ADMIN") !== -1 || txt.indexOf("АДМИН") !== -1) {
-      return { action: "admin_cyber" };
+      return { kind: "admin_cyber" };
     }
     if (txt.indexOf("MARAUDER") !== -1 || txt.indexOf("МАРОДЕР") !== -1) {
-      return { action: "modal", modalId: "aiModal", title: "Marauder-AI" };
+      return { kind: "single", modalId: "aiModal", title: "Marauder-AI" };
     }
     if (txt.indexOf("CYBER") !== -1 || txt.indexOf("SECYRITY") !== -1 || txt.indexOf("SSU") !== -1 || txt.indexOf("КИБЕРСИГУРНОСТ") !== -1) {
-      return { action: "cyber_direct", modalId: "securityModal", title: "Cyber Security" };
+      return { kind: "cyber" };
     }
     if (txt.indexOf("MARKET") !== -1 || txt.indexOf("МАРКЕТПЛЕЙС") !== -1) {
-      return { action: "modal", modalId: "marketModal", title: "Marketplace" };
+      return { kind: "single", modalId: "marketModal", title: "Marketplace" };
     }
     return null;
   }
@@ -5529,28 +5535,28 @@ setInterval(pullCloudState, 15000);
       if (href.indexOf("t.me") !== -1 || txtU.indexOf("TELEGRAM") !== -1 || txtU.indexOf("STARS BOT") !== -1) return;
       if (idU.indexOf("LANG") !== -1 || txtU.indexOf("БЪЛГАРСКИ") !== -1 || txtU.indexOf("ENGLISH") !== -1) return;
 
-      var opt = resolveOption(idU, txtU);
-      if (opt) {
+      var fn = detectExactFunction(idU, txtU);
+      if (fn) {
         var tag = (cur.tagName || "").toLowerCase();
-        var clickable =
+        var isInteractive =
           tag === "button" ||
           cur.getAttribute("role") === "button" ||
           cur.classList.contains("card") ||
           cur.classList.contains("btn") ||
           cur.hasAttribute("onclick") ||
-          opt.action === "admin_cyber" ||
-          opt.action === "cyber_direct";
+          fn.kind === "admin_cyber" ||
+          fn.kind === "cyber";
 
-        if (clickable) {
+        if (isInteractive) {
           ev.preventDefault();
           ev.stopPropagation();
-          if (opt.action === "admin_cyber") {
-            openAdminThenAttachCyber();
-          } else if (opt.action === "cyber_direct") {
-            applyCyberOptionAuto();
-            openSingle("securityModal", opt.title);
+          if (fn.kind === "admin_cyber") {
+            runAdminThenCyberFlow();
+          } else if (fn.kind === "cyber") {
+            attachCyberOptionAutomatically();
+            showOnlyModal("securityModal", "Cyber Security");
           } else {
-            openSingle(opt.modalId, opt.title);
+            showOnlyModal(fn.modalId, fn.title);
           }
           return;
         }
@@ -5560,6 +5566,6 @@ setInterval(pullCloudState, 15000);
   }, true);
 })();
 </script>
-<!-- DARKWEBSITE_BUTTONS_FIX_END -->
+<!-- DWA_EXACT_FUNCTION_ROUTING_END -->
 </body>
 </html>
